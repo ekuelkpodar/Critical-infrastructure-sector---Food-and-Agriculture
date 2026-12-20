@@ -1,4 +1,4 @@
-"""Chemical Intelligence Atlas API."""
+"""Food and Agriculture Intelligence Atlas API."""
 from __future__ import annotations
 
 import json
@@ -41,9 +41,9 @@ log = configure_logging()
 settings = get_settings()
 
 app = FastAPI(
-    title="Chemical Intelligence Atlas API",
+    title="Food and Agriculture Intelligence Atlas API",
     version="0.1.0",
-    description=("Public, educational and statistical data about the U.S. Chemical Sector. Every statistical observation carries its "
+    description=("Public, educational and statistical data about the U.S. Food and Agriculture Sector (Sector 10). Every statistical observation carries its "
                  "source, reporting period and limitations. Public endpoints return only published records with a public classification."),
     docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None,
 )

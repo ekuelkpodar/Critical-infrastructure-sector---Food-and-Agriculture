@@ -4,7 +4,7 @@ import { getList } from "@/components/content";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { CourseGrid } from "./CourseGrid";
 
-export const metadata: Metadata = { title: "Learning Academy", description: "Free interactive courses on the chemical sector, from first principles to industrial cybersecurity and resilience, with quizzes and progress tracking." };
+export const metadata: Metadata = { title: "Learning Academy", description: "Free interactive courses on the Food and Agriculture Sector, from farm-to-table basics to food safety, biosecurity, cybersecurity and resilience, with quizzes and progress tracking." };
 export default async function Page() {
   const list = await getList("learning_courses");
   const lessons = list.items.reduce((a, c: any) => a + (c.lessons ?? 0), 0), questions = list.items.reduce((a, c: any) => a + (c.questions ?? 0), 0);

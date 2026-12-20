@@ -147,7 +147,7 @@ export function SimulationLab() {
                   return (
                     <Card key={name}>
                       <CardTitle sub={band.p5 ? "Line: median of all runs. Shaded band: 5th to 95th percentile." : "Deterministic result"}>{humanize(name)}</CardTitle>
-                      <LineChart title={`${humanize(name)} — synthetic simulation output`} xName={xName} height={260} zeroBased source="Synthetic model output, Chemical Intelligence Atlas (fictional system)"
+                      <LineChart title={`${humanize(name)} — synthetic simulation output`} xName={xName} height={260} zeroBased source="Synthetic model output, Food and Agriculture Intelligence Atlas (fictional system)"
                         series={[{ name: base ? "Current scenario" : humanize(name), slot: 0, data: result.time.map((t, i) => [t, cut(median)[i]] as [number, number | null]), band: band.p5 && band.p95 ? { low: cut(band.p5), high: cut(band.p95) } : undefined },
                           ...(base ? [{ name: "Scenario A", slot: 1, dashed: true, data: baseline!.time.map((t, i) => [t, (base.p50 ?? base.mean)[i]] as [number, number | null]) }] : [])]} />
                     </Card>

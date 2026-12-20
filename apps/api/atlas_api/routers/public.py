@@ -13,6 +13,7 @@ from atlas_analytics import observations as obs
 from atlas_research.index import get_index
 from sector_core import models as m
 from sector_core.disclosure import public_filter, scrub
+from sector_core.profile import sector_profile
 from sector_core.registry import CONTENT_TYPES, PREFIX_TO_TYPE, parse_related
 from sector_core.settings import get_settings
 
@@ -55,6 +56,11 @@ def _list_item(ct, rec) -> dict:
         d["questions"] = len(rec.quizzes)
     if ct.table == "organizations":
         d["parent"] = rec.parent_slug
+    if ct.table == "commodities":
+        d["naics"] = (rec.extra or {}).get("naics") or []
+        d["data_key"] = f"commodity:{rec.slug}"
+    if ct.table == "food_journeys":
+        d["stages"] = len((rec.extra or {}).get("stages") or [])
     return d
 
 
@@ -132,6 +138,10 @@ def get_content(table: str, slug: str, db: Db) -> dict:
                             for c in db.scalars(select(m.IndustryClassification).where(m.IndustryClassification.industry_category_id == rec.id))]
     elif table == "segments":
         out["naics"] = (rec.extra or {}).get("naics") or []
+    elif table == "commodities":
+        out.update({k: (rec.extra or {}).get(k) or [] for k in ("faostat_items", "ers_receipts", "naics")})
+    elif table == "food_journeys":
+        out["stages"] = (rec.extra or {}).get("stages") or []
     return scrub(out)
 
 
@@ -175,41 +185,13 @@ def overview(db: Db) -> dict:
             return None
         return {"id": id_, "label": label, "group": group, "note": note, "observation": obs.full(o, regions)}
 
-    specs = [
-        ("ecn-estab-2022", "Chemical manufacturing establishments", "establishments", "naics:325", dict(dataset="census-story-2026-figures", period="2022", note="Economic Census count. County Business Patterns reports a different count for the same year because the programs differ.")),
-        ("ecn-estab-2017", "Chemical manufacturing establishments", "establishments", "naics:325", dict(dataset="census-story-2026-figures", period="2017")),
-        ("ecn-estab-growth", "Change in establishments", "establishment-growth", "naics:325", dict(dataset="census-story-2026-figures", note="All manufacturing fell 1.7% over the same period (see comparison).")),
-        ("ecn-shipments-2022", "Value of shipments", "value-of-shipments", "naics:325", dict(dataset="census-story-2026-figures", period="2022")),
-        ("ecn-shipments-growth", "Change in value of shipments", "value-of-shipments-growth", "naics:325", dict(dataset="census-story-2026-figures")),
-        ("cbp-estab", "Establishments with paid employees", "establishments", "naics:325", dict(dataset="census-cbp-naics325")),
-        ("cbp-emp", "Employment (mid-March)", "employment", "naics:325", dict(dataset="census-cbp-naics325")),
-        ("cbp-pay", "Annual payroll", "annual-payroll", "naics:325", dict(dataset="census-cbp-naics325")),
-        ("ces-emp", "Employment (monthly estimate)", "employment", "naics:325", dict(dataset="bls-chemical-series")),
-        ("ppi", "Producer price index", "producer-price-index", "naics:325", dict(dataset="bls-chemical-series")),
-        ("cdr", "Chemicals reported to EPA (CDR)", "cdr-chemicals-reported", "cdr:2024", dict(group="Production", note="Chemicals above reporting thresholds at reporting sites - not all chemicals in commerce.")),
-        ("fert-n-prod", "Nitrogen fertilizer production", "fertilizer-production", "nutrient:N", dict(group="Production")),
-        ("fert-n-imp", "Nitrogen fertilizer imports", "fertilizer-imports", "nutrient:N", dict(group="Trade")),
-        ("fert-k-imp", "Potash fertilizer imports", "fertilizer-imports", "nutrient:K2O", dict(group="Trade")),
-        ("tri-fac", "TRI reporting facilities (NAICS 325)", "tri-reporting-facilities", "naics:325", dict(group="Environment")),
-        ("tri-rel", "Reported releases (TRI)", "tri-total-releases", "naics:325", dict(group="Environment", note="A reported quantity is not a measure of exposure, toxicity, harm or violation.")),
-        ("tri-rec", "Production-related waste recycled (TRI)", "tri-waste-recycled", "naics:325", dict(group="Environment")),
-        ("tri-trt", "Production-related waste treated (TRI)", "tri-waste-treated", "naics:325", dict(group="Environment")),
-    ]
-    kpis = [k for k in (kpi(i, l, mt, e, **kw) for i, l, mt, e, kw in specs) if k]
-
-    comparison = [obs.full(o, regions) for o in obs.fetch(db, dataset="census-story-2026-figures", region="US")
-                  if o.metric.slug in ("establishments", "establishment-growth") and o.entity_key in ("naics:325", "naics:31-33")]
-
-    not_available = [
-        {"label": "Chemical manufacturing companies (firms)", "reason": "Not ingested. Available from the Economic Census and Statistics of U.S. Businesses.", "source": "census-ecn"},
-        {"label": "Manufacturing value added", "reason": "Not ingested. Available from the Economic Census / Annual Integrated Economic Survey through the Census Data API (key required).", "source": "census-ecn"},
-        {"label": "Capital expenditures", "reason": "Not ingested. Available from the Economic Census / Annual Integrated Economic Survey through the Census Data API (key required).", "source": "census-ecn"},
-        {"label": "Exports and imports of chemical products", "reason": "Adapter implemented; needs a free Census API key (ATLAS_CENSUS_API_KEY) and has not been run.", "source": "census-trade"},
-        {"label": "CDR production volumes", "reason": "Only the count of reported chemicals is stored. Volume data requires the CDR bulk files and CBI-aware aggregation.", "source": "epa-cdr"},
-    ]
+    prof = sector_profile()
+    kpis = [k for k in (kpi(x["id"], x["label"], x["metric"], x["entity"], dataset=x.get("dataset"), period=x.get("period"),
+                            group=x.get("group", "Economy"), note=x.get("note")) for x in prof["overview_kpis"]) if k]
     have = {k["id"] for k in kpis}
-    if "tri-rel" not in have:
-        not_available.append({"label": "Environmental releases and waste management (TRI)", "reason": "TRI snapshot not loaded in this database.", "source": "epa-tri"})
+    not_available = list(prof["not_available"]) + [
+        {"label": x["label"], "reason": "Referenced by the sector profile, but no observation is loaded in this database.", "source": x.get("dataset")}
+        for x in prof["overview_kpis"] if x["id"] not in have]
 
     dims = obs.distinct_dimensions(db)
     years = sorted({d["period"][:4] for d in dims if d["period"][:4].isdigit()})
@@ -223,12 +205,13 @@ def overview(db: Db) -> dict:
     industries = db.scalar(select(func.count()).select_from(m.Industry)) or 0
     return {
         "sector": {"slug": sector.slug, "name": sector.name, "number": sector.number, "description": sector.description, "srma": sector.srma,
-                   "sources": _sources(db, ["cisa-chemical-sector", "cisa-sectors"])},
-        "kpis": kpis, "comparison": comparison, "not_available": not_available,
+                   "sources": _sources(db, prof["profile_sources"]), "srma_note": prof.get("srma_note")},
+        "kpis": kpis, "not_available": not_available,
         "coverage": {
             "industry_categories": industries,
             "industry_groups": db.scalar(select(func.count()).select_from(m.Industry).where(m.Industry.level == 4)) or 0,
-            "chemicals_profiled": db.scalar(select(func.count()).select_from(m.Chemical).where(public_filter(m.Chemical))) or 0,
+            "commodities_profiled": db.scalar(select(func.count()).select_from(m.Commodity).where(public_filter(m.Commodity))) or 0,
+            "journeys": db.scalar(select(func.count()).select_from(m.FoodJourney).where(public_filter(m.FoodJourney))) or 0,
             "observations": sum(d["n"] for d in dims),
             "first_year": years[0] if years else None, "last_year": years[-1] if years else None,
             "datasets_loaded": sum(1 for d in datasets if d["loaded"]), "datasets_registered": len(datasets),
@@ -298,10 +281,12 @@ def observation(obs_id: int, db: Db) -> dict:
 def industries(db: Db) -> dict:
     est: dict[str, Any] = {}
     period = None
-    latest = obs.latest(db, "establishments", "naics:325", dataset="census-cbp-naics325")
+    cfg = sector_profile()["industries"]
+    ds = cfg.get("establishments_dataset")
+    latest = obs.latest(db, "establishments", cfg.get("default_entity", ""), dataset=ds)
     if latest is not None:
         period = latest.period
-        for o in obs.fetch(db, metric="establishments", region="US", dataset="census-cbp-naics325", period=period):
+        for o in obs.fetch(db, metric="establishments", region="US", dataset=ds, period=period):
             est[o.entity_key.split(":")[1]] = o.value
     rows = list(db.scalars(select(m.Industry).order_by(m.Industry.code)))
     cats = list(db.scalars(select(m.IndustryCategory).where(public_filter(m.IndustryCategory)).order_by(m.IndustryCategory.id)))
@@ -315,7 +300,7 @@ def industries(db: Db) -> dict:
                         "establishments": est.get(r.code)} for r in rows],
         "establishments_period": period, "establishments_provenance": prov,
         "ecosystem": [{"slug": c.slug, "name": c.name, "summary": c.summary, "details": c.details, "crosswalk": cw.get(c.id, []), "route": f"/ecosystem/{c.slug}"} for c in cats],
-        "note": "NAICS 325 is the statistical footprint of chemical manufacturing. The ecosystem categories are classified elsewhere in NAICS and are not NAICS 325 establishments.",
+        "note": cfg.get("note"),
         "sources": _sources(db, ["census-naics"]),
     }
 
@@ -342,14 +327,15 @@ def industry(code: str, db: Db) -> dict:
         last = [r for r in rows if r.value is not None][-1:] or rows[-1:]
         stats.append({"metric": rows[0].metric.slug, "dataset": rows[0].dataset_version.dataset.slug, "latest": obs.full(last[0], regions),
                       "series": [{"period": r.period, "value": r.value, "suppression_status": r.suppression_status, "quality_flag": r.quality_flag} for r in rows]})
-    chems = [{"slug": c.slug, "name": c.name, "summary": c.summary, "formula": c.molecular_formula}
-             for c in db.scalars(select(m.Chemical).where(public_filter(m.Chemical)))
-             if any(str(x) == code or str(x).startswith(code) or code.startswith(str(x)) for x in (c.details or {}).get("industries") or [])]
+    commodities = [{"slug": c.slug, "name": c.name, "summary": c.summary, "route": CONTENT_TYPES["commodities"].route_for(c)}
+                   for c in db.scalars(select(m.Commodity).where(public_filter(m.Commodity)))
+                   if any(str(x).startswith(code) for x in (c.extra or {}).get("naics") or [])]
     segs = [{"slug": s.slug, "name": s.name, "route": CONTENT_TYPES["segments"].route_for(s)} for s in db.scalars(select(m.Segment).where(public_filter(m.Segment)))
             if any(str(n) == code or code.startswith(str(n)) for n in (s.extra or {}).get("naics") or [])]
     return {"code": ind.code, "title": ind.title, "level": ind.level, "classification_system": ind.classification_system, "description": ind.description,
             "examples": ind.examples, "ancestors": chain, "children": [{"code": c.code, "title": c.title, "description": c.description} for c in children],
-            "statistics": stats, "chemicals": chems[:40], "segments": segs, "has_state_data": len(code) <= 5 and any(s["dataset"] == "census-cbp-naics325" for s in stats),
+            "statistics": stats, "commodities": commodities[:40], "segments": segs,
+            "has_state_data": any(s["dataset"] == sector_profile()["industries"].get("establishments_dataset") for s in stats),
             "sources": _sources(db, ind.source_refs or [])}
 
 
@@ -370,23 +356,29 @@ def atlas_options(db: Db) -> dict:
         layer["periods"] = sorted(layer["periods"])
         layer["entities"] = [{"key": k, "label": v} for k, v in sorted(layer["entities"].items())]
         out.append(layer)
+    acfg = sector_profile()["atlas"]
     derived = [{"metric": "establishment-change", "name": "Change in establishments between two years", "unit": "percent", "domain": "economic",
                 "definition": "Percentage change in CBP establishments between the two selected years, computed by the Atlas from County Business Patterns counts.",
                 "limitations": "Computed only where both years are published. Small states can show large percentage swings from small absolute changes.",
-                "derived": True}] if "establishments" in layers and len(layers["establishments"]["periods"]) > 1 else []
+                "derived": True, "default_entity": acfg.get("change_default_entity")}] if "establishments" in layers and len(layers["establishments"]["periods"]) > 1 else []
     return {"layers": sorted(out, key=lambda x: (x["domain"], x["name"])), "derived": derived,
             "geography": "States and the District of Columbia. The Atlas does not publish statistics below state level.",
-            "planned_layers": ["Research and education ecosystems", "Aggregated transportation and trade statistics", "Agricultural chemical demand", "Regional sustainability indicators"]}
+            "default": {"metric": acfg.get("default_metric"), "entity": acfg.get("default_entity")},
+            "planned_layers": acfg.get("planned_layers") or []}
 
 
 @router.get("/atlas/data", tags=["atlas"])
-def atlas_data(db: Db, metric: str, period: str, entity: str = "naics:325", base_period: str | None = None) -> dict:
+def atlas_data(db: Db, metric: str, period: str, entity: str | None = None, base_period: str | None = None) -> dict:
     regions = obs.region_names(db)
+    acfg = sector_profile()["atlas"]
+    change_ds = acfg.get("change_dataset")
+    if entity is None:
+        entity = acfg.get("change_default_entity") if metric == "establishment-change" else acfg.get("default_entity")
     if metric == "establishment-change":
         if not base_period:
             raise HTTPException(422, "base_period is required for change metrics")
-        new = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=period, dataset="census-cbp-naics325")}
-        old = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=base_period, dataset="census-cbp-naics325")}
+        new = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=period, dataset=change_ds)}
+        old = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=base_period, dataset=change_ds)}
         if not new:
             raise HTTPException(404, "No data for this selection")
         rows, national, sample = [], None, next(iter(new.values()))
@@ -432,37 +424,36 @@ def atlas_region(code: str, db: Db) -> dict:
     by: dict[tuple[str, str], list] = defaultdict(list)
     for o in data:
         by[(o.metric.slug, o.entity_key)].append(o)
+    acfg = sector_profile()["atlas"]
+    heads = acfg.get("headline_entities") or []
+    comp = acfg.get("composition") or {}
     headline, composition, history = [], [], []
     for (metric, entity), rows in by.items():
         last = rows[-1]
-        if entity == "naics:325":
-            headline.append(obs.full(last, regions))
-            history.append({"metric": metric, "name": last.metric.name, "unit": last.unit, "dataset": last.dataset_version.dataset.slug,
+        if entity in heads:
+            headline.append(obs.full(last, regions) | {"entity_label": last.entity_label})
+            history.append({"metric": metric, "name": f"{last.metric.name}: {last.entity_label}", "unit": last.unit, "dataset": last.dataset_version.dataset.slug,
                             "series": [{"period": x.period, "value": x.value, "suppression_status": x.suppression_status} for x in rows]})
-        elif metric == "establishments" and len(entity.split(":")[1]) == 4:
-            composition.append({"entity_key": entity, "label": last.entity_label, "period": last.period, "value": last.value,
-                                "suppression_status": last.suppression_status})
+        elif comp and metric == comp.get("metric") and entity.startswith(comp.get("prefix", "")) and entity not in (comp.get("exclude") or []):
+            composition.append(rows)
+    # Composition is shown for one year only (the latest any entry has), so values from different years are never listed side by side.
+    comp_period = max((x.period for rows in composition for x in rows), default=None)
+    comp_rows = []
+    for rows in composition:
+        hit = next((x for x in rows if x.period == comp_period), None)
+        comp_rows.append({"entity_key": rows[0].entity_key, "label": rows[0].entity_label, "period": comp_period,
+                          "value": hit.value if hit else None, "suppression_status": hit.suppression_status if hit else "not_available"})
+    composition = comp_rows
     return {"region": {"code": r.code, "abbrev": r.abbrev, "name": r.name, "level": r.level, "census_region": r.census_region},
+            "composition_metric": comp.get("metric"),
             "headline": sorted(headline, key=lambda x: (x["metric"]["domain"], x["metric"]["name"])),
             "composition": sorted(composition, key=lambda x: x["entity_key"]), "history": history,
             "note": "Blank cells are withheld or unavailable values, not zeros."}
 
 
 # ----------------------------------------------------------------------------- knowledge graph
-GUIDED_PATHS = [
-    {"slug": "from-gas-to-food", "title": "From natural gas to the dinner table",
-     "description": "How a feedstock becomes fertilizer, and why agriculture depends on the chemical sector.",
-     "keys": ["material:natural-gas", "chemical:ammonia", "chemical:urea", "segment:fertilizers", "industry:3253", "sector:food-and-agriculture"]},
-    {"slug": "defending-the-control-room", "title": "Defending the control room",
-     "description": "Follow one threat category to the controls that address it and the standards behind them.",
-     "keys": ["threat:ransomware", "control:offline-backups", "control:network-segmentation", "control:it-ot-separation", "regulation:nist-sp-800-82", "regulation:isa-iec-62443", "technology:dcs"]},
-    {"slug": "learning-from-incidents", "title": "Learning from incidents",
-     "description": "From a documented investigation to the process-safety practices it reinforced.",
-     "keys": ["incident:bp-texas-city-2005", "safety:moc", "safety:pha", "safety:safety-culture", "regulation:osha-psm", "org:csb"]},
-    {"slug": "clean-water", "title": "Chemistry behind clean water",
-     "description": "The substances and sectors that connect chemical manufacturing to drinking water.",
-     "keys": ["chemical:chlorine", "chemical:sodium-hypochlorite", "family:water-treatment-chemicals", "sector:water-and-wastewater", "sector:chemical"]},
-]
+def _guided_paths() -> list[dict]:
+    return sector_profile()["guided_paths"]
 
 
 def _graph_payload(db, nodes: list[m.KnowledgeGraphNode], edges: list[m.KnowledgeGraphEdge]) -> dict:
@@ -481,7 +472,7 @@ def graph(db: Db, types: str | None = None, rels: str | None = None, q: str | No
     all_edges = list(db.scalars(select(m.KnowledgeGraphEdge).where(public_filter(m.KnowledgeGraphEdge))))
     meta = {"types": dict(Counter(n.type for n in all_nodes)), "rels": dict(Counter(e.rel_type for e in all_edges)),
             "total_nodes": len(all_nodes), "total_edges": len(all_edges),
-            "guided_paths": [{k: p[k] for k in ("slug", "title", "description")} for p in GUIDED_PATHS]}
+            "guided_paths": [{k: p[k] for k in ("slug", "title", "description")} for p in _guided_paths()]}
     by_key = {n.key: n for n in all_nodes}
     type_set = set(types.split(",")) if types else None
     rel_set = set(rels.split(",")) if rels else None
@@ -492,7 +483,7 @@ def graph(db: Db, types: str | None = None, rels: str | None = None, q: str | No
 
     highlight: list[str] = []
     if path:
-        gp = next((p for p in GUIDED_PATHS if p["slug"] == path), None)
+        gp = next((p for p in _guided_paths() if p["slug"] == path), None)
         if gp is None:
             raise HTTPException(404, "Unknown guided path")
         highlight = [k for k in gp["keys"] if k in by_key]
@@ -535,7 +526,7 @@ def graph(db: Db, types: str | None = None, rels: str | None = None, q: str | No
         must = set(highlight) | ({center} if center else set())
         nodes = sorted(nodes, key=lambda n: (n.key not in must, -deg[n.key]))[:limit]
     return _graph_payload(db, nodes, edges) | {"meta": meta, "truncated": truncated, "highlight": highlight,
-                                              "path": next((p for p in GUIDED_PATHS if p["slug"] == path), None) if path else None}
+                                              "path": next((p for p in _guided_paths() if p["slug"] == path), None) if path else None}
 
 
 @router.get("/graph/node", tags=["knowledge graph"])
@@ -570,10 +561,16 @@ def graph_export(db: Db, types: str | None = None, rels: str | None = None) -> R
     keys = {n.key for n in nodes}
     edges = [e for e in db.scalars(select(m.KnowledgeGraphEdge).where(public_filter(m.KnowledgeGraphEdge)))
              if e.source_key in keys and e.target_key in keys and (not rel_set or e.rel_type in rel_set)]
-    payload = {"title": "Chemical Intelligence Atlas - public knowledge graph", "publisher": "Applied Insight",
+    prof = sector_profile()
+    ns = prof["integrations"]["graph_namespace"]
+
+    def gk(key: str) -> str:  # sector entities are namespaced; shared sector and source nodes are not
+        return key if key.startswith(("sector:", "source:", "dataset:")) else f"{ns}/{key}"
+    payload = {"title": f"{prof['title']} - public knowledge graph", "publisher": "Applied Insight", "schema_version": "1.1",
+               "sector_slug": prof["slug"], "sector_number": _sector_number(), "namespace": ns,
                "notice": "Sector-, industry- and concept-level entities only. Contains no facility-level data.",
-               "nodes": [{"key": n.key, "type": n.type, "label": n.label, "summary": n.summary} for n in nodes],
-               "edges": [{"source": e.source_key, "target": e.target_key, "type": e.rel_type, "source_identifier": e.source_slug, "citation_url": e.citation_url,
+               "nodes": [{"key": n.key, "global_key": gk(n.key), "type": n.type, "label": n.label, "summary": n.summary} for n in nodes],
+               "edges": [{"source": e.source_key, "target": e.target_key, "source_global": gk(e.source_key), "target_global": gk(e.target_key), "type": e.rel_type, "source_identifier": e.source_slug, "citation_url": e.citation_url,
                           "evidence": e.evidence, "confidence": e.confidence, "verification_status": e.verification_status,
                           "review_date": e.review_date.isoformat() if e.review_date else None} for e in edges]}
     return Response(json.dumps(scrub(payload), indent=1), media_type="application/json",
@@ -584,6 +581,7 @@ def graph_export(db: Db, types: str | None = None, rels: str | None = None) -> R
 @router.get("/cross-sector", tags=["relationships"])
 def cross_sector(db: Db) -> dict:
     sectors = list(db.scalars(select(m.Sector).order_by(m.Sector.number)))
+    primary = next((s.slug for s in sectors if s.is_primary), "")
     rels = list(db.scalars(select(m.IndustryRelationship).where(m.IndustryRelationship.kind == "cross_sector", public_filter(m.IndustryRelationship)).order_by(m.IndustryRelationship.id)))
     by: dict[str, dict] = {}
     for r in rels:
@@ -591,14 +589,14 @@ def cross_sector(db: Db) -> dict:
         e = by.setdefault(slug, {"flows": [], "profile": {}, "confidence": r.confidence, "evidence_status": r.evidence_status, "sources": _sources(db, r.source_refs or [])})
         e["flows"].append({"from": r.from_key.split(":")[1], "to": r.to_key.split(":")[1], "from_label": r.from_label, "to_label": r.to_label,
                            "type": r.rel_type, "exchanged": r.exchanged, "description": r.description,
-                           "direction": "to_chemical" if r.to_key.endswith(":chemical") else "from_chemical"})
+                           "direction": "to_primary" if r.to_key == f"sector:{primary}" else "from_primary"})
         if r.details.get("profile"):
             prof = dict(r.details["profile"])
             prof["public_research"] = _sources(db, prof.get("public_research") or [])
             e["profile"] = prof
     return {"sectors": [{"slug": s.slug, "name": s.name, "number": s.number, "srma": s.srma, "is_primary": s.is_primary, **by.get(s.slug, {"flows": []})} for s in sectors],
             "note": "Sector-level relationships only. The Atlas does not describe dependency chains of specific facilities.",
-            "sources": _sources(db, ["cisa-sectors", "cisa-chemical-sector"])}
+            "primary": primary, "sources": _sources(db, sector_profile()["profile_sources"])}
 
 
 @router.get("/supply-chain", tags=["relationships"])
@@ -611,7 +609,7 @@ def supply_chain(db: Db) -> dict:
                   for g in db.scalars(select(m.GuidanceTopic).where(m.GuidanceTopic.category == "Supply chain strategy", public_filter(m.GuidanceTopic)))]
     return {"nodes": nodes, "links": links, "strategies": strategies,
             "note": "Industry-level categories only. Link widths in diagrams are uniform: no quantities are implied. Confidence and evidence status are shown for each link.",
-            "quantitative_status": "Input-output matrices (BEA) and trade-flow quantities are not yet ingested."}
+            "quantitative_status": "Input-output matrices (BEA) and trade-flow quantities are not yet ingested. The Food Dollar Explorer shows how ERS attributes the food dollar to industry groups."}
 
 
 # ----------------------------------------------------------------------------- search, data registry, research, route resolution
@@ -692,6 +690,251 @@ def resolve(db: Db, paths: str = Query(..., max_length=4000)) -> dict:
                     item["sources"] = _sources(db, rec.source_refs or [])
         out.append(item)
     return {"items": out}
+
+
+# ----------------------------------------------------------------------------- food and agriculture modules
+def _entity_stats(db, entity_key: str, regions) -> list[dict]:
+    """All national series for one entity, grouped by metric and dataset (never merged across programmes)."""
+    series: dict[str, list] = defaultdict(list)
+    for o in obs.fetch(db, entity_key=entity_key, region="US"):
+        series[f"{o.metric.slug}|{o.dataset_version.dataset.slug}"].append(o)
+    out = []
+    for rows in series.values():
+        last = [r for r in rows if r.value is not None][-1:] or rows[-1:]
+        out.append({"metric": rows[0].metric.slug, "metric_name": rows[0].metric.name, "dataset": rows[0].dataset_version.dataset.slug,
+                    "label": rows[0].entity_label, "latest": obs.full(last[0], regions),
+                    "series": [{"period": r.period, "value": r.value, "suppression_status": r.suppression_status, "quality_flag": r.quality_flag} for r in rows]})
+    return sorted(out, key=lambda x: (x["metric"], x["dataset"]))
+
+
+@router.get("/commodities/{slug}/statistics", tags=["statistics"])
+def commodity_statistics(slug: str, db: Db) -> dict:
+    rec = db.scalar(select(m.Commodity).where(m.Commodity.slug == slug, public_filter(m.Commodity)))
+    if rec is None:
+        raise HTTPException(404, "Not found")
+    regions = obs.region_names(db)
+    stats = _entity_stats(db, f"commodity:{slug}", regions)
+    states = []
+    latest_receipts = obs.latest(db, "farm-cash-receipts", f"commodity:{slug}")
+    if latest_receipts is not None:
+        for o in obs.fetch(db, metric="farm-cash-receipts", entity_key=f"commodity:{slug}", period=latest_receipts.period, region_level="state"):
+            states.append({"code": o.region_code, "name": regions[o.region_code].name, "value": o.value, "suppression_status": o.suppression_status})
+    return {"slug": slug, "entity_key": f"commodity:{slug}", "statistics": stats,
+            "state_receipts": {"period": latest_receipts.period if latest_receipts else None, "rows": states,
+                               "provenance": obs.provenance(latest_receipts) if latest_receipts else None},
+            "note": "Series from different programmes (ERS cash receipts, FAOSTAT production and trade) are shown separately and never added together. "
+                    "A dash means the value is not available, not zero."}
+
+
+@router.get("/journeys/{slug}", tags=["content"])
+def journey(slug: str, db: Db) -> dict:
+    """A farm-to-table journey with each stage's data references resolved to the latest published observation."""
+    rec = db.scalar(select(m.FoodJourney).where(m.FoodJourney.slug == slug, public_filter(m.FoodJourney)))
+    if rec is None:
+        raise HTTPException(404, "Not found")
+    regions = obs.region_names(db)
+    nodes = _node_lookup(db, [k.split(" ")[-1] for st in (rec.extra or {}).get("stages") or [] for k in st.get("links") or []])
+    stages = []
+    for st in (rec.extra or {}).get("stages") or []:
+        data = []
+        for ref in st.get("data") or []:
+            o = obs.latest(db, ref["metric"], ref["entity"], dataset=ref.get("dataset"))
+            data.append({"label": ref.get("label"), "metric": ref["metric"], "entity": ref["entity"],
+                         "status": "available" if o is not None else "not_available",
+                         "observation": obs.full(o, regions) if o is not None else None})
+        links = []
+        for k in st.get("links") or []:
+            n = nodes.get(k.split(" ")[-1])
+            if n is not None:
+                links.append({"key": n.key, "label": n.label, "type": n.type, "route": n.route})
+        stages.append({k: st.get(k) for k in ("key", "kind", "title", "description")} | {"data": data, "links": links})
+    return scrub({"slug": rec.slug, "name": rec.name, "category": rec.category, "summary": rec.summary, "details": rec.details or {},
+                  "stages": stages, "sources": _sources(db, rec.source_refs or []),
+                  "notice": "A simplified, generic path for learning. It describes no real company, facility or route."})
+
+
+@router.get("/food-dollar", tags=["statistics"])
+def food_dollar(db: Db, account: str = "Xf1000", year: str | None = None) -> dict:
+    """ERS Food Dollar: where each domestic food dollar goes, by industry group and primary factor."""
+    regions = obs.region_names(db)
+    shares = obs.fetch(db, metric="food-dollar-farm-share", region="US")
+    if not shares:
+        raise HTTPException(404, "The ERS Food Dollar dataset is not loaded")
+    accounts: dict[str, dict] = {}
+    for o in shares:
+        code = o.entity_key.split(":")[1]
+        accounts.setdefault(code, {"code": code, "label": o.entity_label, "has_industry_groups": False})
+    ig_rows = obs.fetch(db, metric="food-dollar-industry-share", region="US")
+    for o in ig_rows:
+        code = o.entity_key.split(":")[1]
+        if code in accounts:
+            accounts[code]["has_industry_groups"] = True
+    if account not in accounts:
+        raise HTTPException(404, "Unknown food dollar account")
+    years = sorted({o.period for o in shares if o.entity_key == f"fd:{account}"})
+    year = year or (years[-1] if years else None)
+    if year not in years:
+        raise HTTPException(404, "No data for this year")
+
+    def one(metric: str, key: str) -> dict | None:
+        rows = obs.fetch(db, metric=metric, entity_key=key, region="US", period=year)
+        return obs.full(rows[0], regions) if rows else None
+
+    groups = []
+    acct_ig = [o for o in ig_rows if o.entity_key.startswith(f"fd:{account}:ig")]
+    factors = defaultdict(list)
+    for o in obs.fetch(db, metric="food-dollar-factor-share", region="US", period=year):
+        parts = o.entity_key.split(":")
+        if parts[1] == account and len(parts) == 4:
+            factors[parts[2]].append({"factor": parts[3], "label": o.entity_label.split(" - ")[-1], "value": o.value,
+                                      "suppression_status": o.suppression_status})
+    for o in [x for x in acct_ig if x.period == year]:
+        ig = o.entity_key.split(":")[2]
+        groups.append({"key": ig, "label": o.entity_label.split(" - ", 1)[-1], "value": o.value, "suppression_status": o.suppression_status,
+                       "factors": factors.get(ig, [])})
+    groups.sort(key=lambda g: int(g["key"][2:]))
+    history: dict[str, list] = defaultdict(list)
+    for o in acct_ig:
+        history[o.entity_key.split(":")[2]].append({"period": o.period, "value": o.value})
+    farm_series = [{"period": o.period, "value": o.value} for o in shares if o.entity_key == f"fd:{account}"]
+    sample = next((o for o in acct_ig), None) or next(o for o in shares if o.entity_key == f"fd:{account}")
+    return {
+        "account": accounts[account], "year": year, "years": years,
+        "accounts": sorted(accounts.values(), key=lambda a: a["code"]),
+        "farm_share": one("food-dollar-farm-share", f"fd:{account}"),
+        "marketing_share": one("food-dollar-marketing-share", f"fd:{account}"),
+        "spending": {k: one("food-dollar-spending", f"fd:{account}:{k}") for k in ("total", "domestic", "imported")},
+        "industry_groups": groups,
+        "industry_group_history": [{"key": k, "label": next((g["label"] for g in groups if g["key"] == k), k), "series": v} for k, v in sorted(history.items(), key=lambda kv: int(kv[0][2:]))],
+        "farm_share_history": farm_series,
+        "provenance": obs.provenance(sample) | {"metric": None},
+        "notes": [
+            "Shares are cents per domestic food dollar from the ERS Food Dollar Series (nominal). They are model-based estimates, not accounting records.",
+            "The farm share is what farms receive for raw commodities. It is not farm profit: farms buy inputs from other industries, which the industry-group view counts separately.",
+            "Output taxes are net of subsidies and can be negative.",
+            "Primary-factor detail (salaries, property income, taxes, imported inputs) is published for the top-level accounts only.",
+        ],
+        "sources": _sources(db, ["ers-food-dollar"]),
+    }
+
+
+# ----------------------------------------------------------------------------- platform manifest and integrations
+def _sector_number() -> int:
+    from sector_core.sectors import sector_number
+    return sector_number(get_settings().sector)
+
+
+def _gk(key: str) -> str:
+    ns = sector_profile()["integrations"]["graph_namespace"]
+    return key if key.startswith(("sector:", "source:", "dataset:")) else f"{ns}/{key}"
+
+
+@router.get("/sector/manifest", tags=["platform"])
+def sector_manifest(db: Db) -> dict:
+    """Machine-readable description of this sector deployment for the unified Critical Infrastructure platform."""
+    prof = sector_profile()
+    sector = db.scalar(select(m.Sector).where(m.Sector.is_primary.is_(True)))
+    counts = {ct.table: db.scalar(select(func.count()).select_from(ct.model).where(public_filter(ct.model))) or 0 for ct in CONTENT_TYPES.values()}
+    datasets = [{"slug": ds.slug, "name": ds.name, "loaded": any(v.status == "published" for v in ds.versions)} for ds in db.scalars(select(m.Dataset).order_by(m.Dataset.slug))]
+    return {
+        "manifest_version": "1.0", "platform": "Critical Infrastructure Intelligence", "publisher": "Applied Insight",
+        "sector": {"slug": sector.slug, "name": sector.name, "number": _sector_number(), "srma": sector.srma, "title": prof["title"]},
+        "graph_namespace": prof["integrations"]["graph_namespace"],
+        "content_counts": {k: v for k, v in counts.items() if v},
+        "datasets": datasets,
+        "finest_geography": "state",
+        "contracts": {
+            "knowledge_graph": "/api/v1/graph/export",
+            "network_dynamics": "/api/v1/integrations/network-dynamics",
+            "market_analytics": "/api/v1/integrations/market-analytics",
+            "regulatory_knowledge_graph": "/api/v1/integrations/regulatory",
+            "cyber_defense": "/api/v1/integrations/cyber-defense",
+            "observations": "/api/v1/observations",
+            "search": "/api/v1/search",
+        },
+        "notice": "Public, published, state-level-or-coarser information only. Private assessments are never exposed through these contracts.",
+    }
+
+
+@router.get("/integrations/network-dynamics", tags=["platform"])
+def integration_network(db: Db) -> dict:
+    """Structural (non-quantitative) dependency network for the Network Dynamics Engine."""
+    sc = supply_chain(db)
+    cs = cross_sector(db)
+    primary = cs["primary"]
+    nodes = [{"id": _gk(f"supply:{n['key']}"), "label": n["label"], "kind": "value_chain_stage", "layer": n["layer"]} for n in sc["nodes"]]
+    edges = [{"source": _gk(f"supply:{l['from']}"), "target": _gk(f"supply:{l['to']}"), "kind": "supplies", "exchanged": l["exchanged"],
+              "confidence": l["confidence"], "evidence_status": l["evidence_status"]} for l in sc["links"]]
+    for s in cs["sectors"]:
+        nodes.append({"id": f"sector:{s['slug']}", "label": f"{s['name']} Sector", "kind": "sector", "number": s["number"]})
+        for f in s.get("flows") or []:
+            edges.append({"source": f"sector:{f['from']}", "target": f"sector:{f['to']}", "kind": "cross_sector_flow", "exchanged": f["exchanged"],
+                          "confidence": s.get("confidence"), "evidence_status": s.get("evidence_status")})
+    for j in db.scalars(select(m.FoodJourney).where(public_filter(m.FoodJourney))):
+        prev = None
+        for st in (j.extra or {}).get("stages") or []:
+            nid = _gk(f"journey:{j.slug}/{st['key']}")
+            nodes.append({"id": nid, "label": f"{j.name}: {st['title']}", "kind": "journey_stage", "stage_kind": st.get("kind")})
+            if prev:
+                edges.append({"source": prev, "target": nid, "kind": "journey_step", "confidence": "illustrative", "evidence_status": "illustrative"})
+            prev = nid
+    return {"schema_version": "1.0", "sector_slug": primary, "nodes": nodes, "edges": edges,
+            "weights": None, "notice": "Edges are categorical. No quantities, capacities or facility locations are implied; supply weights must come from a quantitative source."}
+
+
+@router.get("/integrations/market-analytics", tags=["platform"])
+def integration_market(db: Db) -> dict:
+    """Catalogue of price, spending, trade and industry series for MarketAnalytics360 (data stays at its source endpoints)."""
+    dims = obs.distinct_dimensions(db)
+    metrics_ = {x.slug: x for x in db.scalars(select(m.Metric))}
+    series: dict[tuple[str, str], dict] = {}
+    for d in dims:
+        if d["level"] != "nation" or metrics_[d["metric"]].domain != "economic":
+            continue
+        e = series.setdefault((d["metric"], d["entity_key"]), {"metric": d["metric"], "metric_name": metrics_[d["metric"]].name, "unit": metrics_[d["metric"]].unit,
+                                                               "entity_key": d["entity_key"], "entity_label": d["entity_label"], "periods": []})
+        e["periods"].append(d["period"])
+    out = []
+    for e in series.values():
+        ps = sorted(e.pop("periods"))
+        out.append(e | {"first_period": ps[0], "last_period": ps[-1], "n_periods": len(ps),
+                        "csv": f"/api/v1/observations?metric={e['metric']}&entity={e['entity_key']}&region=US&format=csv"})
+    return {"schema_version": "1.0", "sector_slug": get_settings().sector, "count": len(out), "series": sorted(out, key=lambda x: (x["metric"], x["entity_key"])),
+            "notice": "Each series keeps its own source, period and dataset version (see the CSV columns). Series from different programmes are never merged."}
+
+
+@router.get("/integrations/regulatory", tags=["platform"])
+def integration_regulatory(db: Db) -> dict:
+    """Regulations, standards and programmes with status, dates and graph links for the Regulatory Intelligence Knowledge Graph."""
+    docs = list(db.scalars(select(m.RegulatoryDocument).where(public_filter(m.RegulatoryDocument)).order_by(m.RegulatoryDocument.slug)))
+    keys = {f"regulation:{d.slug}" for d in docs}
+    edges = [e for e in db.scalars(select(m.KnowledgeGraphEdge).where(public_filter(m.KnowledgeGraphEdge)))
+             if (e.source_key in keys or e.target_key in keys) and not e.target_key.startswith("source:")]
+    return {"schema_version": "1.0", "sector_slug": get_settings().sector,
+            "documents": [{"key": f"regulation:{d.slug}", "global_key": _gk(f"regulation:{d.slug}"), "name": d.name, "category": d.category,
+                           "doc_type": d.doc_type, "issuing_authority": d.issuing_authority, "jurisdiction": d.jurisdiction,
+                           "publication_date": d.publication_date, "revision_date": d.revision_date, "effective_date": d.effective_date,
+                           "legal_status": d.legal_status, "official_url": d.official_url,
+                           "last_verified": d.last_verified.isoformat() if d.last_verified else None,
+                           "relevant_controls": (d.details or {}).get("relevant_controls") or [],
+                           "versions": [{"label": v.label, "date": v.date, "change_summary": v.change_summary} for v in d.versions]} for d in docs],
+            "relationships": [{"source": _gk(e.source_key), "target": _gk(e.target_key), "type": e.rel_type, "confidence": e.confidence,
+                               "verification_status": e.verification_status} for e in edges],
+            "notice": "Summaries, not legal text. Each legal status carries a verification date; re-verify before relying on it."}
+
+
+@router.get("/integrations/cyber-defense", tags=["platform"])
+def integration_cyber(db: Db) -> dict:
+    """Defensive threat-to-control mapping for the Autonomous Cyber Defense platform (no exploit or targeting content)."""
+    threats = list(db.scalars(select(m.ThreatCategory).where(public_filter(m.ThreatCategory)).order_by(m.ThreatCategory.slug)))
+    controls = list(db.scalars(select(m.SecurityControl).where(public_filter(m.SecurityControl)).order_by(m.SecurityControl.slug)))
+    techs = list(db.scalars(select(m.Technology).where(public_filter(m.Technology)).order_by(m.Technology.slug)))
+    return {"schema_version": "1.0", "sector_slug": get_settings().sector, "framework": "NIST CSF 2.0",
+            "threat_categories": [{"key": f"threat:{t.slug}", "global_key": _gk(f"threat:{t.slug}"), "name": t.name, "category": t.category} for t in threats],
+            "controls": [{"key": f"control:{c.slug}", "global_key": _gk(f"control:{c.slug}"), "name": c.name, "csf_function": (c.details or {}).get("csf_function"),
+                          "threats_addressed": [f"threat:{x}" for x in (c.details or {}).get("threats_addressed") or []]} for c in controls],
+            "technology_layers": [{"key": f"technology:{t.slug}", "name": t.name, "layer": (t.details or {}).get("layer"), "category": t.category} for t in techs],
+            "notice": "Defensive, category-level guidance only. Contains no vulnerabilities, exploit methods, facility details or security posture of any real organisation."}
 
 
 _ = parse_related  # re-exported for tests

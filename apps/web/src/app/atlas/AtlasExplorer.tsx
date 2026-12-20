@@ -12,15 +12,17 @@ type Layer = { metric: string; name: string; unit: string; domain: string; defin
 type Options = { layers: Layer[]; derived: Layer[]; geography: string; planned_layers: string[] };
 type Data = { metric: any; period: string; entity: { key: string; label: string }; rows: AtlasRow[]; national: AtlasRow | null; coverage: string | null; provenance: any; derived: boolean; diverging: boolean };
 
+const groupOf = (l: Layer) => (l.domain === "food_security" ? "food_security" : l.metric.includes("farm") ? "farm" : "industry");
+
 export function AtlasExplorer() {
-  const [s, set] = useUrlState({ metric: "establishments", entity: "naics:325", period: "", base: "", state: "" });
+  const [s, set] = useUrlState({ metric: "farm-cash-receipts", entity: "commodity-group:all-commodities", period: "", base: "", state: "" });
   const opts = useApi<Options>("/atlas/options");
   const cbp = opts.data?.layers.find((l) => l.metric === "establishments");
   const isChange = s.metric === "establishment-change";
   const layer = isChange ? (cbp ? { ...opts.data!.derived[0], periods: cbp.periods, entities: cbp.entities } : undefined) : opts.data?.layers.find((l) => l.metric === s.metric);
   const period = layer ? (layer.periods.includes(s.period) ? s.period : layer.periods[layer.periods.length - 1]) : "";
   const base = layer && isChange ? (layer.periods.includes(s.base) && s.base < period ? s.base : layer.periods[0]) : "";
-  const entity = layer ? (layer.entities.some((e) => e.key === s.entity) ? s.entity : layer.entities[0]?.key ?? "naics:325") : s.entity;
+  const entity = layer ? (layer.entities.some((e) => e.key === s.entity) ? s.entity : layer.entities[0]?.key ?? "") : s.entity;
   const ready = !!layer && !!period && (!isChange || base < period);
   const data = useApi<Data>(ready ? `/atlas/data?metric=${s.metric}&entity=${encodeURIComponent(entity)}&period=${period}${isChange ? `&base_period=${base}` : ""}` : null);
   const region = useApi<any>(s.state ? `/atlas/region/${s.state}` : null);
@@ -33,12 +35,12 @@ export function AtlasExplorer() {
   if (opts.error || !opts.data) return <ErrorState message={opts.error ?? "No layers available"} onRetry={opts.reload} />;
   const allLayers = [...opts.data.layers, ...(cbp ? opts.data.derived : [])];
   if (!allLayers.length) return <EmptyState title="No geographic data is loaded">Run the ingestion commands in the README to load state-level statistics.</EmptyState>;
-  const groups = [["economic", "Economy"], ["environmental", "Environment (TRI)"]] as const;
+  const groups = [["farm", "Farm economy (USDA ERS)"], ["industry", "Food industries (County Business Patterns)"], ["food_security", "Food security (USDA ERS)"]] as const;
 
   function exportCsv() {
     if (!data.data) return;
     const d = data.data;
-    downloadBlob(`atlas-${s.metric}-${d.period.replace("/", "-")}.csv`, new Blob([toCsv(["state_fips", "state", "value", "unit", "suppression_status", "source_flag", "period", "industry", "source"],
+    downloadBlob(`atlas-${s.metric}-${d.period.replace("/", "-")}.csv`, new Blob([toCsv(["state_fips", "state", "value", "unit", "suppression_status", "source_flag", "period", "category", "source"],
       d.rows.map((r) => [r.code, r.name, r.value, unit, r.suppression_status, r.quality_flag, d.period, d.entity.label, d.provenance?.source?.name]))], { type: "text/csv" }));
   }
 
@@ -48,10 +50,10 @@ export function AtlasExplorer() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-1 text-xs font-medium text-muted">Layer
             <select className="w-full rounded-md border border-line bg-surface px-2.5 py-1.5 text-sm font-normal text-fg" value={s.metric} onChange={(e) => set({ metric: e.target.value, period: "", base: "" })}>
-              {groups.map(([dom, label]) => <optgroup key={dom} label={label}>{allLayers.filter((l) => l.domain === dom).map((l) => <option key={l.metric} value={l.metric}>{l.name}</option>)}</optgroup>)}
+              {groups.map(([dom, label]) => <optgroup key={dom} label={label}>{allLayers.filter((l) => groupOf(l) === dom).map((l) => <option key={l.metric} value={l.metric}>{l.name}</option>)}</optgroup>)}
             </select>
           </label>
-          <Select label="Industry" value={entity} onChange={(v) => set({ entity: v })} options={(layer?.entities ?? []).map((e) => ({ value: e.key, label: `${e.key.replace("naics:", "")} ${e.label}` }))} />
+          <Select label="Category" value={entity} onChange={(v) => set({ entity: v })} options={(layer?.entities ?? []).map((e) => ({ value: e.key, label: e.key.startsWith("naics:") ? `${e.key.replace("naics:", "")} ${e.label}` : e.label }))} />
           {isChange && <Select label="From year" value={base} onChange={(v) => set({ base: v })} options={(layer?.periods ?? []).filter((p) => p < period).map((p) => ({ value: p, label: p }))} />}
           <Select label={isChange ? "To year" : "Year"} value={period} onChange={(v) => set({ period: v })} options={(layer?.periods ?? []).filter((p) => !isChange || p > (layer?.periods[0] ?? "")).map((p) => ({ value: p, label: p }))} />
         </div>
@@ -119,7 +121,7 @@ export function AtlasExplorer() {
       )}
 
       <Callout title="Disclosure controls on this map">
-        {opts.data.geography} Values the source withholds stay withheld, and environmental cells built from fewer than three reporting facilities are suppressed by the Atlas. Layers planned but not yet available: {opts.data.planned_layers.join("; ")}.
+        {opts.data.geography} Values the source withholds (for example to avoid disclosing individual operations) stay withheld and are drawn in grey, never as zero. ERS farm income values for the latest year are forecasts. Layers planned but not yet available: {opts.data.planned_layers.join("; ")}.
       </Callout>
     </div>
   );
@@ -127,11 +129,11 @@ export function AtlasExplorer() {
 
 function RegionPanel({ data, onClose }: { data: any; onClose: () => void }) {
   const head: Observation[] = data.headline;
-  const hist = data.history.filter((h: any) => ["establishments", "employment"].includes(h.metric));
+  const hist = data.history.filter((h: any) => ["farm-cash-receipts", "net-farm-income", "establishments"].includes(h.metric));
   return (
     <div>
       <div className="mb-2 flex items-start justify-between gap-2">
-        <div><h2 className="text-base font-semibold">{data.region.name}</h2><p className="text-xs text-muted">{data.region.census_region} census region · chemical manufacturing (NAICS 325)</p></div>
+        <div><h2 className="text-base font-semibold">{data.region.name}</h2><p className="text-xs text-muted">{data.region.census_region} census region · food and agriculture</p></div>
         <Button size="sm" variant="ghost" onClick={onClose}>Back to ranking</Button>
       </div>
       <dl className="divide-y divide-line text-sm">
@@ -144,11 +146,11 @@ function RegionPanel({ data, onClose }: { data: any; onClose: () => void }) {
       </dl>
       {data.composition.length > 0 && (
         <div className="mt-4">
-          <h3 className="text-sm font-semibold">Establishments by industry group ({data.composition[0].period})</h3>
+          <h3 className="text-sm font-semibold">Farm cash receipts by commodity group ({data.composition[0].period})</h3>
           <ul className="mt-1 space-y-0.5 text-sm">
             {data.composition.map((c: any) => (
-              <li key={c.entity_key} className="flex items-baseline justify-between gap-3"><Link className="link min-w-0 truncate" href={`/industries/${c.entity_key.replace("naics:", "")}`}>{c.label}</Link>
-                <span className="num">{c.value === null ? <span className="text-muted">withheld</span> : c.value.toLocaleString()}</span></li>
+              <li key={c.entity_key} className="flex items-baseline justify-between gap-3"><Link className="link min-w-0 truncate" href={`/atlas?metric=${data.composition_metric}&entity=${encodeURIComponent(c.entity_key)}&state=${data.region.code}`}>{c.label}</Link>
+                <span className="num">{c.value === null ? <span className="text-muted">not available</span> : formatValue(c.value, "USD")}</span></li>
             ))}
           </ul>
         </div>
@@ -156,7 +158,7 @@ function RegionPanel({ data, onClose }: { data: any; onClose: () => void }) {
       {hist.map((h: any) => h.series.filter((p: any) => p.value !== null).length > 1 && (
         <div key={h.metric} className="mt-4"><LineChart title={`${h.name}, ${data.region.name}`} unit={h.unit} height={150} series={[{ name: h.name, data: h.series.map((p: any) => [p.period, p.value]) }]} /></div>
       ))}
-      {head[0] && <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-accent">Definition and source</summary><div className="mt-2"><ProvenanceDetails o={head.find((o) => o.metric.slug === "establishments") ?? head[0]} /></div></details>}
+      {head[0] && <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-accent">Definition and source</summary><div className="mt-2"><ProvenanceDetails o={head.find((o) => o.metric.slug === "farm-cash-receipts") ?? head[0]} /></div></details>}
       <p className="mt-3 text-xs text-muted">{data.note}</p>
     </div>
   );

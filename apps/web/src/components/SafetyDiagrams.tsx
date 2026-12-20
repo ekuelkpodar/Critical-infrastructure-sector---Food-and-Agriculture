@@ -1,18 +1,18 @@
 import { Card } from "@atlas/ui";
 
-/* Conceptual teaching diagrams. They illustrate general process-safety ideas and describe no real plant. */
+/* Conceptual teaching diagrams. They illustrate general food safety and worker safety ideas and describe no real farm, plant or company. */
 const T = "fill-[var(--fg)] text-[11px]";
 const M = "fill-[var(--muted)] text-[10px]";
 
 export function SwissCheese() {
-  const slices = ["Design", "Engineering", "Operators", "Safety systems", "Response"];
+  const slices = ["Farm practices", "Supplier checks", "Preventive controls", "Sanitation", "Testing and recall"];
   return (
     <Card>
       <h3 className="font-semibold">Swiss cheese model</h3>
-      <p className="mt-1 text-sm text-muted">Every protective layer has weaknesses (“holes”). An incident needs the holes in several layers to line up, which is why organisations rely on multiple independent layers and keep each one healthy.</p>
+      <p className="mt-1 text-sm text-muted">Every protective layer has weaknesses (“holes”). A foodborne illness outbreak usually needs the holes in several layers to line up, from the field to the kitchen, which is why the food system relies on multiple independent layers and keeps each one healthy.</p>
       <svg viewBox="0 0 560 210" role="img" aria-label="Swiss cheese model: five protective layers, each with holes; a hazard passes only if holes align." className="mt-3 w-full">
         <line x1="10" y1="92" x2="550" y2="92" stroke="var(--danger)" strokeWidth="2" strokeDasharray="5 4" />
-        <text x="10" y="80" className={M}>Hazard</text><text x="498" y="80" className={M}>Harm</text>
+        <text x="10" y="80" className={M}>Hazard</text><text x="498" y="80" className={M}>Illness</text>
         {slices.map((s, i) => {
           const x = 70 + i * 92;
           return (
@@ -29,7 +29,7 @@ export function SwissCheese() {
 }
 
 export function BowTie() {
-  const left = ["Causes", "Equipment wear", "Human error", "Process upset"], right = ["Consequences", "Injury", "Environmental impact", "Business loss"];
+  const left = ["Causes", "Contaminated input", "Sanitation lapse", "Temperature abuse"], right = ["Consequences", "Illness", "Recall", "Loss of trust"];
   return (
     <Card>
       <h3 className="font-semibold">Bow-tie analysis</h3>
@@ -44,7 +44,7 @@ export function BowTie() {
         ))}
         <rect x="168" y="38" width="10" height="144" rx="3" fill="var(--series-3)" /><rect x="208" y="60" width="10" height="100" rx="3" fill="var(--series-3)" />
         <rect x="342" y="60" width="10" height="100" rx="3" fill="var(--series-1)" /><rect x="382" y="38" width="10" height="144" rx="3" fill="var(--series-1)" />
-        <circle cx="280" cy="110" r="34" fill="var(--danger-soft)" stroke="var(--danger)" strokeWidth="2" /><text x="280" y="107" textAnchor="middle" className={T}>Loss of</text><text x="280" y="121" textAnchor="middle" className={T}>control</text>
+        <circle cx="280" cy="110" r="34" fill="var(--danger-soft)" stroke="var(--danger)" strokeWidth="2" /><text x="280" y="107" textAnchor="middle" className={T}>Unsafe</text><text x="280" y="121" textAnchor="middle" className={T}>food</text>
         <text x="193" y="200" textAnchor="middle" className={M}>Prevention barriers</text><text x="367" y="200" textAnchor="middle" className={M}>Mitigation barriers</text>
         <text x="65" y="26" textAnchor="middle" className={M}>{left[0]}</text><text x="495" y="26" textAnchor="middle" className={M}>{right[0]}</text>
       </svg>
@@ -53,18 +53,18 @@ export function BowTie() {
 }
 
 export function ProtectionLayers() {
-  const layers: [string, string][] = [["Community emergency response", "Mitigate"], ["Plant emergency response", "Mitigate"], ["Physical protection (relief, containment)", "Mitigate"], ["Safety instrumented systems", "Prevent"], ["Alarms and operator action", "Prevent"], ["Basic process control", "Prevent"], ["Process design", "Prevent"]];
+  const layers: [string, string][] = [["Public health surveillance and outbreak response", "Mitigate"], ["Recall and consumer notice", "Mitigate"], ["Traceability records", "Mitigate"], ["Verification testing and environmental monitoring", "Prevent"], ["Process controls (cook, chill, acidify)", "Prevent"], ["Sanitation, hygiene and allergen controls", "Prevent"], ["Supplier approval and good agricultural practices", "Prevent"]];
   return (
     <Card>
-      <h3 className="font-semibold">Layers of protection</h3>
-      <p className="mt-1 text-sm text-muted">Layer of protection analysis (LOPA) asks whether enough independent layers stand between a hazard and its consequences. Inner layers prevent; outer layers mitigate. A layer only counts if it is independent, effective and can be audited.</p>
+      <h3 className="font-semibold">Layers of food protection</h3>
+      <p className="mt-1 text-sm text-muted">A food safety plan asks whether enough independent layers stand between a hazard and the people who eat the food. Inner layers prevent contamination; outer layers find problems and limit harm. A layer only counts if it is monitored, verified and recorded.</p>
       <ol className="mt-3 space-y-1" aria-label="Protection layers from the outermost to the innermost">
         {layers.map(([l, role], i) => (
           <li key={l} className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface-2 px-3 py-1.5 text-sm" style={{ marginInline: `${i * 4}%`, borderLeft: `4px solid var(--series-${role === "Prevent" ? 1 : 3})` }}>
             <span>{l}</span><span className="shrink-0 text-xs text-muted">{role}</span>
           </li>
         ))}
-        <li className="rounded-md border border-danger bg-danger-soft px-3 py-1.5 text-center text-sm font-medium" style={{ marginInline: "28%" }}>Process hazard</li>
+        <li className="rounded-md border border-danger bg-danger-soft px-3 py-1.5 text-center text-sm font-medium" style={{ marginInline: "28%" }}>Food safety hazard</li>
       </ol>
     </Card>
   );
@@ -75,7 +75,7 @@ export function HierarchyOfControls() {
   return (
     <Card>
       <h3 className="font-semibold">Hierarchy of controls</h3>
-      <p className="mt-1 text-sm text-muted">Controls nearer the top are generally more effective because they depend less on people doing the right thing every time. Inherently safer design applies the same idea at the design stage.</p>
+      <p className="mt-1 text-sm text-muted">Controls nearer the top are generally more effective because they depend less on people doing the right thing every time. The same order applies to worker hazards on farms and in food plants, such as grain bins, machinery and refrigeration systems.</p>
       <svg viewBox="0 0 560 210" role="img" aria-label="Hierarchy of controls from most effective, elimination, to least effective, protective equipment." className="mt-3 w-full">
         {rows.map(([name, what], i) => {
           const w = 520 - i * 84;

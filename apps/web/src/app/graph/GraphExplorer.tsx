@@ -85,7 +85,7 @@ export function GraphExplorer() {
                 { key: "type", header: "Type", value: (n) => familyOf(n.type).label },
                 { key: "deg", header: "Connections shown", align: "right", value: (n) => edges.filter((e) => e.source === n.key || e.target === n.key).length },
               ]} />
-            ) : <GraphView title="Chemical sector knowledge graph" nodes={nodes} edges={edges} highlight={highlight} selected={selected || null} onSelect={(k) => set({ node: k ?? "" })} layout={s.layout as any} />}
+            ) : <GraphView title="Food and agriculture knowledge graph" nodes={nodes} edges={edges} highlight={highlight} selected={selected || null} onSelect={(k) => set({ node: k ?? "" })} layout={s.layout as any} />}
           <p className="mt-2 text-xs text-muted">Colour and shape both encode the entity family. Dashed lines are lower-confidence relationships. Drag to pan, scroll to zoom, select a node for details.</p>
         </Card>
 

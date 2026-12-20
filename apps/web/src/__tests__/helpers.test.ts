@@ -66,22 +66,27 @@ describe("chart helpers", () => {
 
 describe("navigation", () => {
   const modules = NAV.flatMap((g) => g.modules);
-  it("has seven groups and thirty-six modules with unique routes", () => {
+  it("has seven groups and thirty-seven modules with unique routes and numbers", () => {
     expect(NAV).toHaveLength(7);
-    expect(modules).toHaveLength(36);
-    expect(new Set(modules.map((m) => m.href)).size).toBe(36);
+    expect(modules).toHaveLength(37);
+    expect(new Set(modules.map((m) => m.href)).size).toBe(37);
+    expect(new Set(modules.map((m) => m.n)).size).toBe(37);
   });
   it("links only to routes that exist (no dead navigation)", () => {
     const app = fileURLToPath(new URL("../app", import.meta.url));
     const routed = (href: string) => {
       if (existsSync(`${app}${href}/page.tsx`)) return true;
-      const parent = href.slice(0, href.lastIndexOf("/"));            // e.g. /segments/petrochemicals -> /segments/[slug]
+      const parent = href.slice(0, href.lastIndexOf("/"));            // e.g. /segments/grocery-retail -> /segments/[slug]
       return ["[slug]", "[code]"].some((d) => existsSync(`${app}${parent}/${d}/page.tsx`));
     };
     for (const m of [...modules, ...EXTRA_LINKS]) expect(routed(m.href), m.href).toBe(true);
   });
   it("resolves detail pages to their module", () => {
-    expect(findModule("/chemicals/ammonia")?.module.href).toBe("/chemicals");
+    expect(findModule("/crops/corn")?.module.href).toBe("/crops");
+    expect(findModule("/livestock/dairy-milk")?.module.href).toBe("/livestock");
+    expect(findModule("/journeys/bread-wheat-to-loaf")?.module.href).toBe("/journeys");
+    expect(findModule("/segments/grocery-retail")?.module.href).toBe("/segments/grocery-retail");
+    expect(findModule("/segments/food-service")?.module.href).toBe("/segments");
     expect(findModule("/cyber-defense/network-segmentation")?.module.href).toBe("/cyber-defense");
     expect(findModule("/nope")).toBeNull();
   });

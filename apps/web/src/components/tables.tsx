@@ -7,7 +7,7 @@ export function CrosswalkTable({ rows }: { rows: { system: string; code: string;
 }
 
 export function IndustryTable({ rows, period }: { rows: { code: string; title: string; level: number; establishments: number | null }[]; period: string }) {
-  return <DataTable caption="NAICS 325 categories" rows={rows} pageSize={60} dense initialSort={{ key: "code", dir: "asc" }} columns={[
+  return <DataTable caption="Food and agriculture NAICS categories" rows={rows} pageSize={60} dense initialSort={{ key: "code", dir: "asc" }} columns={[
     { key: "code", header: "NAICS", width: "6rem", cell: (r) => <Link className="link font-mono" href={`/industries/${r.code}`}>{r.code}</Link>, value: (r) => r.code },
     { key: "title", header: "Title", cell: (r) => <span style={{ paddingLeft: (r.level - 3) * 14 }}>{r.title}</span>, value: (r) => r.title },
     { key: "level", header: "Digits", align: "right", width: "5rem" },

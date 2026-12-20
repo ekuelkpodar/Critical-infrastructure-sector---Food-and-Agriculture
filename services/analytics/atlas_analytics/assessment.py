@@ -10,8 +10,8 @@ DOMAIN_LINKS = {
     "identity-security": "/cyber-defense?category=Identity%20and%20access%20security", "network-protection": "/cyber-defense?category=Network%20security",
     "ot-security": "/technology", "monitoring": "/cyber-defense?category=Monitoring%20and%20detection",
     "incident-response": "/cyber-defense?category=Incident%20response%20and%20recovery", "recovery": "/resilience",
-    "third-party": "/cyber/third-party-compromise", "workforce": "/academy", "physical-security": "/physical-security",
-    "process-safety": "/process-safety", "emergency-preparedness": "/emergency",
+    "third-party": "/cyber/supply-chain-software-compromise", "workforce": "/academy", "physical-security": "/physical-security",
+    "food-safety-defense": "/food-safety", "biosecurity": "/food-safety/on-farm-biosecurity", "emergency-preparedness": "/emergency",
 }
 TARGET = 3  # "Defined" is the illustrative baseline the roadmap works towards
 

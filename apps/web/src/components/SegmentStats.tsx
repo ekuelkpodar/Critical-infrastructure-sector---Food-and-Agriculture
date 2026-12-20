@@ -8,7 +8,7 @@ export async function SegmentStats({ codes }: { codes: string[] }) {
   const inds = (await Promise.all(codes.map((c) => apiOrNull<any>(`/industries/${c}`).catch(() => null)))).filter(Boolean);
   const cards: { code: string; title: string; o: Observation }[] = [];
   for (const ind of inds) for (const s of ind.statistics) {
-    if (["establishments", "employment", "annual-payroll", "value-of-shipments"].includes(s.metric) && s.dataset !== "bls-chemical-series") cards.push({ code: ind.code, title: ind.title, o: s.latest });
+    if (["establishments", "employment", "annual-payroll", "value-of-shipments"].includes(s.metric) && s.dataset !== "bls-food-series") cards.push({ code: ind.code, title: ind.title, o: s.latest });
   }
   if (!cards.length) return <p className="rounded-lg border border-dashed border-line bg-surface p-4 text-sm text-muted">No statistics are loaded for the industry categories this segment maps to ({codes.join(", ") || "none"}). This is missing data, not zero.</p>;
   return (

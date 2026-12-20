@@ -9,7 +9,7 @@ type P = { params: Promise<{ token: string }> };
 const get = (token: string) => apiOrNull<any>(`/collections/${encodeURIComponent(token)}`);
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const c = await get((await params).token).catch(() => null);
-  return c ? { title: c.title, description: c.description ?? `A collection of ${c.items.length} Chemical Intelligence Atlas pages.`, openGraph: { title: c.title, description: c.description ?? undefined, type: "article" } } : { title: "Not found" };
+  return c ? { title: c.title, description: c.description ?? `A collection of ${c.items.length} Food and Agriculture Intelligence Atlas pages.`, openGraph: { title: c.title, description: c.description ?? undefined, type: "article" } } : { title: "Not found" };
 }
 export default async function Page({ params }: P) {
   const c = await get((await params).token);

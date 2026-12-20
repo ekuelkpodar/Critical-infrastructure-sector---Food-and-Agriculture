@@ -1,102 +1,97 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { Kpi, Observation } from "@atlas/types";
+import type { Kpi } from "@atlas/types";
 import { Badge, Callout, Card, CardTitle, NotAvailableCard, SourceList, StatCard, formatValue } from "@atlas/ui";
-import { BarChart, LineChart, TreemapChart } from "@/components/charts";
+import { LineChart, TreemapChart } from "@/components/charts";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { Tour } from "@/components/Tour";
 import { api } from "@/lib/api";
 import { getObs, sourceLine, toSeries } from "@/lib/series";
 
-export const metadata: Metadata = { title: "National Overview", description: "Executive dashboard for the U.S. chemical sector: establishments, shipments, employment, prices, fertilizer and environmental reporting, each with its source." };
+export const metadata: Metadata = { title: "National Overview", description: "Executive dashboard for the U.S. Food and Agriculture Sector: farm income, the food dollar, consumer spending and prices, food security, food industries, production and trade, each with its source." };
 
-const GROUPS = ["Economy", "Production", "Trade", "Environment"];
-const SHORT: Record<string, string> = { "naics:3251": "Basic chemicals", "naics:3252": "Resins, rubber and fibers", "naics:3253": "Agricultural chemicals", "naics:3254": "Pharmaceuticals and medicines", "naics:3255": "Paints, coatings and adhesives", "naics:3256": "Soaps and cleaning compounds", "naics:3259": "Other chemical products", "naics:325": "All chemical manufacturing" };
+const GROUPS = ["Farm economy", "Food dollar", "Consumers", "Food security", "Industry", "Production and trade"];
 
 export default async function Overview() {
-  const [o, ind, ppi, ces, fert, tri] = await Promise.all([
-    api<{ sector: any; kpis: Kpi[]; comparison: Observation[]; not_available: { label: string; reason: string }[]; coverage: any; datasets: any[] }>("/overview"),
+  const [o, ind, crops, livestock, nfi, cpiHome, cpiAway, fi, farmShare] = await Promise.all([
+    api<{ sector: any; kpis: Kpi[]; not_available: { label: string; reason: string }[]; coverage: any; datasets: any[] }>("/overview"),
     api<{ industries: any[]; establishments_period: string; establishments_provenance: any }>("/industries"),
-    getObs("metric=producer-price-index&region=US&limit=5000"),
-    getObs("metric=employment&entity=naics:325&region=US&dataset=bls-chemical-series&limit=5000"),
-    getObs("metric=fertilizer-production&region=US&limit=5000"),
-    getObs("entity=naics:325&region=US&dataset=epa-tri-naics325&limit=500"),
+    getObs("metric=farm-cash-receipts&entity=commodity-group:crops&region=US&limit=500"),
+    getObs("metric=farm-cash-receipts&entity=commodity-group:livestock-products&region=US&limit=500"),
+    getObs("metric=net-farm-income&region=US&limit=500"),
+    getObs("metric=consumer-price-index&entity=cpi:food-at-home&region=US&limit=5000"),
+    getObs("metric=consumer-price-index&entity=cpi:food-away-from-home&region=US&limit=5000"),
+    getObs("metric=food-insecurity-prevalence&region=US&limit=500"),
+    getObs("metric=food-dollar-farm-share&entity=fd:Xf1000&region=US&limit=500"),
   ]);
   const groups = ind.industries.filter((i) => i.level === 4 && i.establishments != null);
-  const growth = o.comparison.filter((c) => c.metric.slug === "establishment-growth");
-  const ppiSeries = toSeries(ppi.rows, "entity_key", SHORT, ["naics:325", "naics:3251", "naics:3253", "naics:3254"]);
-  const triWaste = ["tri-waste-recycled", "tri-waste-energy-recovery", "tri-waste-treated", "tri-waste-released"];
-  const triYears = Array.from(new Set(tri.rows.map((r) => r.period))).sort();
-  const triName: Record<string, string> = { "tri-waste-recycled": "Recycled", "tri-waste-energy-recovery": "Energy recovery", "tri-waste-treated": "Treated", "tri-waste-released": "Disposed of or released" };
+  const receipts = [...toSeries(crops.rows, "entity_key", { "commodity-group:crops": "Crops" }), ...toSeries(livestock.rows, "entity_key", { "commodity-group:livestock-products": "Animals and products" })].map((s, i) => ({ ...s, slot: i }));
+  const cpi = [...toSeries(cpiHome.rows, "entity_key", { "cpi:food-at-home": "Food at home" }), ...toSeries(cpiAway.rows, "entity_key", { "cpi:food-away-from-home": "Food away from home" })].map((s, i) => ({ ...s, slot: i }));
 
   return (
     <div className="space-y-6">
       <PageHeader title="National Overview" crumbs={crumbsFor("/overview")}
-        description={<>The U.S. chemical sector at a glance. Every figure is a dated observation from a named public source; open <em>Definition and source</em> on any card to see how it was measured and what it does not cover.</>}
+        description={<>The U.S. Food and Agriculture Sector at a glance. Every figure is a dated observation from a named public source. Open <em>Definition and source</em> on any card to see how it was measured and what it does not cover.</>}
         badges={<><Badge tone="accent">Public statistics</Badge><Badge>{o.coverage.observations.toLocaleString()} observations · {o.coverage.first_year}–{o.coverage.last_year}</Badge><Badge>{o.coverage.datasets_loaded} of {o.coverage.datasets_registered} registered datasets loaded</Badge></>} />
       <Tour />
 
       <Card id="tour-sector">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
           <div>
-            <h2 className="text-base font-semibold">What is the Chemical Sector?</h2>
+            <h2 className="text-base font-semibold">What is the Food and Agriculture Sector?</h2>
             <p className="mt-1 max-w-[80ch] text-[0.95rem]">{o.sector.description}</p>
-            <p className="mt-2 text-sm text-muted">Sector Risk Management Agency: {o.sector.srma}</p>
+            <p className="mt-2 text-sm text-muted">Sector Risk Management Agencies: {o.sector.srma}</p>
+            {o.sector.srma_note && <p className="mt-1 text-xs text-muted">{o.sector.srma_note}</p>}
           </div>
-          <dl className="grid grid-cols-3 gap-4 self-start text-center lg:w-80">
-            {[[o.coverage.industry_categories, "NAICS categories"], [o.coverage.chemicals_profiled, "chemicals profiled"], [16, "infrastructure sectors"]].map(([v, l]) => (
+          <dl className="grid grid-cols-3 gap-4 self-start text-center lg:w-96">
+            {[[o.coverage.industry_categories, "NAICS categories"], [o.coverage.commodities_profiled, "commodities profiled"], [o.coverage.journeys, "farm-to-table journeys"]].map(([v, l]) => (
               <div key={l as string} className="rounded-md bg-surface-2 px-2 py-3"><dd className="num text-xl font-semibold">{v}</dd><dt className="text-xs text-muted">{l}</dt></div>
             ))}
           </dl>
         </div>
       </Card>
 
-      {GROUPS.map((g) => {
+      {GROUPS.map((g, gi) => {
         const ks = o.kpis.filter((k) => k.group === g);
         if (!ks.length) return null;
         return (
-          <section key={g} aria-labelledby={`g-${g}`} id={g === "Economy" ? "tour-kpis" : undefined}>
-            <h2 id={`g-${g}`} className="mb-2 text-lg font-semibold">{g}</h2>
+          <section key={g} aria-labelledby={`g-${gi}`} id={gi === 0 ? "tour-kpis" : undefined}>
+            <h2 id={`g-${gi}`} className="mb-2 text-lg font-semibold">{g}</h2>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{ks.map((k) => <StatCard key={k.id} kpi={k} />)}</div>
           </section>
         );
       })}
 
-      <Callout tone="caution" title="Two establishment counts, two programs">
-        The Economic Census and County Business Patterns both count chemical manufacturing establishments but differ in scope and method, so their figures for the same year do not match. The Atlas shows both, labelled, and never mixes them in one series.
+      <Callout tone="caution" title="Different programmes give different counts">
+        County Business Patterns (mid-March employment, establishments with paid employees) and the BLS Current Employment Statistics (monthly survey) both measure food manufacturing employment, but they differ in scope and method, so their figures do not match. ERS forecasts the latest farm income year; forecasts carry a quality flag. The Atlas shows each series labelled and never mixes programmes in one series.
       </Callout>
 
       <div className="grid gap-5 xl:grid-cols-2" id="tour-charts">
         <Card>
-          <CardTitle sub="Percent change in the number of establishments, 2017 to 2022 (Economic Census)">Chemical manufacturing grew while manufacturing overall shrank</CardTitle>
-          <BarChart title="Change in establishments 2017 to 2022" description="Chemical manufacturing compared with all manufacturing." unit="percent" horizontal diverging labels height={150}
-            categories={growth.map((c) => c.entity.label ?? c.entity.key)} series={[{ name: "Change 2017–2022", data: growth.map((c) => c.value) }]} source={sourceLine(growth[0])} />
+          <CardTitle sub="Farm cash receipts, nominal dollars (USDA ERS). The latest year is a forecast." action={<Link className="link text-sm" href="/economy">Economic Intelligence</Link>}>What farms sell: crops and animal products</CardTitle>
+          <LineChart title="U.S. farm cash receipts: crops and animals and products" unit="USD" zeroBased series={receipts} source={sourceLine(crops.provenance["ers-farm-income"])} />
         </Card>
         <Card>
           <CardTitle sub={`Establishments with paid employees by industry group, ${ind.establishments_period}. Select a tile to open the industry.`}>Where the establishments are, by industry group</CardTitle>
-          <TreemapChart title={`Chemical manufacturing establishments by industry group, ${ind.establishments_period}`} unit="establishments" height={300}
-            data={groups.map((i, n) => ({ name: SHORT[`naics:${i.code}`] ?? i.title, value: i.establishments, slot: n, href: `/industries/${i.code}` }))} source={sourceLine(ind.establishments_provenance)} />
+          <TreemapChart title={`Food and agriculture establishments by industry group, ${ind.establishments_period}`} unit="establishments" height={300}
+            data={groups.map((i, n) => ({ name: i.title, value: i.establishments, slot: n % 8, href: `/industries/${i.code}` }))} source={sourceLine(ind.establishments_provenance)} />
         </Card>
         <Card>
-          <CardTitle sub="Producer Price Index by industry (index, not seasonally adjusted). Prices, not volumes.">Producer prices since 2017</CardTitle>
-          <LineChart title="Producer price index for chemical manufacturing industries" description="Monthly index values by industry group." unit="index" series={ppiSeries} source={sourceLine(ppi.provenance["bls-chemical-series"])} />
+          <CardTitle sub="Net farm income, nominal dollars. It can be negative, and the latest year is a forecast.">Net farm income</CardTitle>
+          <LineChart title="U.S. net farm income" unit="USD" area series={toSeries(nfi.rows, "entity_key", { "farm-sector:all": "Net farm income" })} source={sourceLine(nfi.provenance["ers-farm-income"])} />
         </Card>
         <Card>
-          <CardTitle sub="All employees, chemical manufacturing, monthly (Current Employment Statistics)">Employment since 2017</CardTitle>
-          <LineChart title="Employment in chemical manufacturing" description="Monthly employment estimate." unit="employees" area series={toSeries(ces.rows, "entity_key", { "naics:325": "Employees" })} source={sourceLine(ces.provenance["bls-chemical-series"])} />
+          <CardTitle sub="Consumer Price Index, U.S. city average, 1982–84 = 100 (BLS). Monthly.">Grocery and restaurant prices</CardTitle>
+          <LineChart title="Consumer price index: food at home and food away from home" unit="index" series={cpi} source={sourceLine(cpiHome.provenance["bls-food-series"])} />
         </Card>
         <Card>
-          <CardTitle sub="U.S. production by nutrient, tonnes of nutrient (FAOSTAT)" action={<Link className="link text-sm" href="/fertilizer">Fertilizer Intelligence</Link>}>Fertilizer production since 1961</CardTitle>
-          <LineChart title="United States fertilizer production by nutrient" unit="tonnes" zeroBased series={toSeries(fert.rows, "entity_key", undefined, ["nutrient:N", "nutrient:P2O5", "nutrient:K2O"])} source={sourceLine(fert.provenance["faostat-fertilizers-nutrient"])} />
+          <CardTitle sub="Cents of each domestic food dollar paid to farms (USDA ERS Food Dollar Series)" action={<Link className="link text-sm" href="/food-dollar">Food Dollar Explorer</Link>}>The farm share of the food dollar</CardTitle>
+          <LineChart title="Farm share of the U.S. food dollar" unit="cents per domestic food dollar" zeroBased series={toSeries(farmShare.rows, "entity_key", { "fd:Xf1000": "Farm share" })} source={sourceLine(farmShare.provenance["ers-food-dollar"])} />
         </Card>
-        {triYears.length > 0 && (
-          <Card>
-            <CardTitle sub="Production-related waste managed by TRI-reporting chemical manufacturers, pounds" action={<Link className="link text-sm" href="/environment">Environmental Intelligence</Link>}>How reported waste is managed</CardTitle>
-            <BarChart title="Production-related waste managed by method, NAICS 325" unit="pounds" stacked categories={triYears}
-              series={triWaste.map((mt, i) => ({ name: triName[mt], slot: [2, 3, 0, 7][i], data: triYears.map((y) => tri.rows.find((r) => r.metric === mt && r.period === y)?.value ?? null) }))} source={sourceLine(tri.provenance["epa-tri-naics325"])} />
-            <p className="mt-2 text-xs text-muted">A reported quantity is not a measure of exposure, toxicity, environmental harm or regulatory violation.</p>
-          </Card>
-        )}
+        <Card>
+          <CardTitle sub="Percent of U.S. households that were food insecure at some time during the year (USDA ERS)" action={<Link className="link text-sm" href="/food-security">Food Security</Link>}>Household food insecurity</CardTitle>
+          <LineChart title="Prevalence of food insecurity, U.S. households" unit="percent of households" zeroBased series={toSeries(fi.rows, "entity_key", { "households:all": "Food insecure households" })} source={sourceLine(fi.provenance["ers-food-security"])} />
+        </Card>
       </div>
 
       <section aria-labelledby="na">

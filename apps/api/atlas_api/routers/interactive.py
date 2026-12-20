@@ -11,6 +11,7 @@ from atlas_research import assistant as assistant_mod
 from atlas_simulation.models import MODELS, parameter_schema, run_model, sensitivity
 from sector_core import models as m
 from sector_core.disclosure import public_filter
+from sector_core.profile import sector_profile
 
 from ..deps import Db, strict_limit
 
@@ -69,9 +70,7 @@ def assistant_status() -> dict:
     return {"mode": "generative" if gen else "extractive", "generative": gen,
             "description": ("Answers are written by an AI model from retrieved Atlas passages and cite them." if gen else
                             "No AI model is configured. The assistant retrieves and shows the most relevant Atlas passages with their sources."),
-            "examples": ["What is the chemical sector?", "How does the fertilizer industry support agriculture?", "What is the difference between IT and OT?",
-                         "What is process safety management?", "How can chemical companies improve cybersecurity?", "What is the role of industrial gases?",
-                         "How does chemical manufacturing relate to water treatment?", "What regulations should an organization investigate?"]}
+            "examples": sector_profile()["assistant_examples"]}
 
 
 @router.post("/assistant/ask", tags=["assistant"], dependencies=[Depends(strict_limit("ask", 12))])

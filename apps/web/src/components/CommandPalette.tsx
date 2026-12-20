@@ -43,7 +43,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
       overlayClassName="fixed inset-0 z-40 bg-black/50">
       <div className="flex items-center gap-2 border-b border-line px-3">
         <Search size={16} className="text-muted" aria-hidden />
-        <Command.Input value={q} onValueChange={setQ} placeholder="Search chemicals, industries, controls, regulations, courses…" className="h-12 w-full bg-transparent text-sm text-fg outline-none placeholder:text-muted" />
+        <Command.Input value={q} onValueChange={setQ} placeholder="Search crops, livestock, industries, controls, regulations, courses…" className="h-12 w-full bg-transparent text-sm text-fg outline-none placeholder:text-muted" />
         <kbd className="rounded border border-line px-1.5 text-[10px] text-muted">Esc</kbd>
       </div>
       <Command.List className="max-h-[56vh] overflow-y-auto p-2">

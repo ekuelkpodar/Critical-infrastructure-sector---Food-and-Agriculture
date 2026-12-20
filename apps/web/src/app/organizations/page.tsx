@@ -4,7 +4,7 @@ import { ContentBrowser } from "@/components/ContentBrowser";
 import { getList } from "@/components/content";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 
-export const metadata: Metadata = { title: "Corporate Ecosystem", description: "A directory of companies, agencies, associations, standards bodies and research institutions in the chemical sector, built from public information." };
+export const metadata: Metadata = { title: "Organizations", description: "A directory of agencies, programmes, associations, standards bodies and research institutions in the Food and Agriculture Sector, built from public information." };
 
 export default async function Page() {
   const list = await getList("organizations");

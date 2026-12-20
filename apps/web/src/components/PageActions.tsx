@@ -16,7 +16,7 @@ export function PageActions({ title, path }: { title: string; path?: string }) {
   const saved = bookmarks.some((b) => b.path === current);
   const copy = async (what: string, text: string) => { try { await navigator.clipboard.writeText(text); setDone(what); } catch { setDone("failed"); } };
   const url = () => `${window.location.origin}${current}`;
-  const cite = () => `Applied Insight. “${title}.” Chemical Intelligence Atlas. ${url()} (accessed ${new Date().toISOString().slice(0, 10)}). Underlying sources are listed on the page.`;
+  const cite = () => `Applied Insight. “${title}.” Food and Agriculture Intelligence Atlas. ${url()} (accessed ${new Date().toISOString().slice(0, 10)}). Underlying sources are listed on the page.`;
   const cls = buttonClass("secondary", "sm");
   return (
     <div className="no-print flex flex-wrap items-center gap-1.5">

@@ -7,7 +7,7 @@ const STEPS = [
   { target: "tour-sector", title: "Start with the definition", body: "A plain-language description of the sector and the agency responsible for it." },
   { target: "tour-kpis", title: "Every number shows its work", body: "Cards show the value, period, geography and publisher. Open “Definition and source” for methodology and limitations." },
   { target: "tour-charts", title: "Charts are interactive and exportable", body: "Hover for values, switch to a table view, or download CSV, SVG or PNG. Tiles and bars link to deeper pages." },
-  { target: "main", title: "Go anywhere", body: "Use the navigation groups on the left, or press Ctrl K (or /) to search chemicals, industries, controls, regulations and courses." },
+  { target: "main", title: "Go anywhere", body: "Use the navigation groups on the left, or press Ctrl K (or /) to search crops, livestock, industries, controls, regulations and courses." },
 ];
 
 /** A short, skippable, keyboard-operable guided tour for first-time visitors. */

@@ -4,25 +4,25 @@ import type { Kpi } from "@atlas/types";
 import { Callout, Card, buttonClass, formatPeriod, formatValue } from "@atlas/ui";
 import { Icon } from "@/components/Icon";
 import { api } from "@/lib/api";
-import { EXTRA_LINKS, NAV } from "@/lib/nav";
+import { ALL_MODULES, EXTRA_LINKS, NAV } from "@/lib/nav";
 
 const PATHS = [
-  { title: "New to the sector?", body: "Start with what the chemical sector is and why it is critical infrastructure.", href: "/academy/introduction-to-critical-infrastructure", cta: "Take the first course" },
-  { title: "Follow one molecule", body: "See how natural gas becomes ammonia, fertilizer and food.", href: "/graph?path=from-gas-to-food", cta: "Open the guided path" },
-  { title: "See the numbers", body: "National statistics, each with its definition, year, source and limits.", href: "/overview", cta: "Open the dashboard" },
+  { title: "New to the sector?", body: "Start with what the Food and Agriculture Sector is and why it is critical infrastructure.", href: "/academy", cta: "Browse the courses" },
+  { title: "Follow your food", body: "Walk a loaf of bread, a glass of milk or a burger from the farm to your table.", href: "/journeys", cta: "Open the journeys" },
+  { title: "Where your dollar goes", body: "See how each food dollar splits between farms, processors, retailers, restaurants and energy.", href: "/food-dollar", cta: "Open the Food Dollar Explorer" },
   { title: "Strengthen defenses", body: "Browse defensive controls by NIST CSF function, then self-assess privately.", href: "/cyber-defense", cta: "Open the defense center" },
 ];
 
 export default async function Home() {
   const overview = await api<{ kpis: Kpi[]; coverage: any }>("/overview").catch(() => null);
   const pick = (id: string) => overview?.kpis.find((k) => k.id === id);
-  const headline = ["ecn-estab-2022", "ecn-shipments-2022", "cbp-emp", "ecn-estab-growth"].map(pick).filter(Boolean) as Kpi[];
+  const headline = ["cash-receipts", "farm-share", "fm-emp", "food-insecurity"].map(pick).filter(Boolean) as Kpi[];
   return (
     <div className="space-y-8">
       <section className="rounded-xl bg-nav px-5 py-8 text-white sm:px-9 sm:py-11">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#5fd3bd]">Applied Insight · Critical infrastructure sector 01 of 16</p>
-        <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Chemical Intelligence Atlas</h1>
-        <p className="mt-3 max-w-2xl text-base text-nav-fg">Understanding, visualizing and protecting America’s chemical critical infrastructure — for students, researchers, professionals and the public.</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#5fd3bd]">Applied Insight · Critical infrastructure sector 10 of 16</p>
+        <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Food and Agriculture Intelligence Atlas</h1>
+        <p className="mt-3 max-w-2xl text-base text-nav-fg">Understanding, visualizing and protecting the systems that grow, process, move and serve America’s food — for students, researchers, professionals and the public.</p>
         <div className="mt-6 flex flex-wrap gap-2.5">
           <Link href="/overview" className="inline-flex items-center gap-1.5 rounded-md bg-[#1c7c6c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#18695c]">Explore the national overview<ArrowRight size={15} aria-hidden /></Link>
           <Link href="/academy" className="inline-flex items-center gap-1.5 rounded-md border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Start learning</Link>
@@ -57,7 +57,7 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="modules">
-        <h2 id="modules" className="mb-1 text-lg font-semibold">All 36 modules</h2>
+        <h2 id="modules" className="mb-1 text-lg font-semibold">All {ALL_MODULES.length} modules</h2>
         <p className="mb-4 text-sm text-muted">Grouped the same way as the navigation. Press <kbd className="rounded border border-line px-1 text-xs">Ctrl K</kbd> or <kbd className="rounded border border-line px-1 text-xs">/</kbd> to search everything.</p>
         <div className="space-y-6">
           {NAV.map((g) => (

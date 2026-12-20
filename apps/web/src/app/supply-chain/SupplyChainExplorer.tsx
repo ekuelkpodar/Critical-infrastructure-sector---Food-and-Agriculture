@@ -36,9 +36,9 @@ export function SupplyChainExplorer({ data }: { data: { nodes: Node[]; links: Li
       <Callout title="What this diagram is — and is not">{data.note} {data.quantitative_status} Nothing here describes the suppliers or customers of any named company or facility.</Callout>
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Card>
-          <CardTitle sub="Upstream resources on the left, chemical manufacturing in the middle, downstream industries on the right. Select a category to focus on its links. Faint bands are illustrative relationships."
+          <CardTitle sub="Inputs and farms on the left, processing and distribution in the middle, retail, food service and consumers on the right. Select a category to focus on its links. Faint bands are illustrative relationships."
             action={focus ? <button type="button" className="rounded border border-line px-2 py-1 text-sm" onClick={() => set({ focus: "" })}>Show whole chain</button> : undefined}>{focus ? `Value chain around: ${focus.label}` : "From resources to end uses"}</CardTitle>
-          {chain.links.length ? <SankeyChart title="Chemical sector value chain by industry category" nodes={chain.nodes} links={chain.links} height={focus ? 320 : 620} onSelect={(kind, id) => set({ focus: kind === "node" ? (id === s.focus ? "" : id) : id.split(">")[1] })} />
+          {chain.links.length ? <SankeyChart title="Farm-to-fork value chain by industry category" nodes={chain.nodes} links={chain.links} height={focus ? 320 : 620} onSelect={(kind, id) => set({ focus: kind === "node" ? (id === s.focus ? "" : id) : id.split(">")[1] })} />
             : <p className="py-8 text-center text-sm text-muted">This category is a supporting service; its links are listed in the panel.</p>}
         </Card>
         <div className="space-y-5">

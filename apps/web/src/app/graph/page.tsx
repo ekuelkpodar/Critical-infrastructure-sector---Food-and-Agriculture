@@ -4,7 +4,7 @@ import { Badge, Loading } from "@atlas/ui";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { GraphExplorer } from "./GraphExplorer";
 
-export const metadata: Metadata = { title: "Knowledge Graph", description: "An interactive semantic graph linking sectors, industries, chemicals, technologies, controls, regulations, incidents, organizations and sources." };
+export const metadata: Metadata = { title: "Knowledge Graph", description: "An interactive semantic graph linking sectors, industries, commodities, inputs, journeys, technologies, controls, regulations, incidents, organizations and sources." };
 
 export default function Page() {
   return (

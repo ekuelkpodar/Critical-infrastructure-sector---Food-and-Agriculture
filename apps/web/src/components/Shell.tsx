@@ -34,9 +34,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const nav = (compact: boolean) => (
     <nav aria-label="Primary" className="flex h-full flex-col bg-nav text-nav-fg">
       <div className={cx("flex h-14 shrink-0 items-center gap-2 border-b border-white/10", compact ? "justify-center px-2" : "px-4")}>
-        <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded" aria-label="Chemical Intelligence Atlas home">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded" aria-label="Food and Agriculture Intelligence Atlas home">
           <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#1c7c6c] text-sm font-bold text-white">Ci</span>
-          {!compact && <span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold text-white">Chemical Intelligence Atlas</span><span className="block truncate text-[11px] text-nav-muted">Applied Insight · Sector 01 of 16</span></span>}
+          {!compact && <span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold text-white">Food and Agriculture Intelligence Atlas</span><span className="block truncate text-[11px] text-nav-muted">Applied Insight · Sector 01 of 16</span></span>}
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto px-2 py-3">
@@ -115,7 +115,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1400px] flex-1 px-3 py-5 outline-none sm:px-6 sm:py-6">{children}</main>
         <footer className="no-print border-t border-line px-4 py-4 text-xs text-muted sm:px-6">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-1">
-            <span>© Applied Insight · Chemical Intelligence Atlas</span>
+            <span>© Applied Insight · Food and Agriculture Intelligence Atlas</span>
             <Link className="hover:underline" href="/data">Data and methodology</Link>
             <Link className="hover:underline" href="/data#disclosure">Disclosure policy</Link>
             <Link className="hover:underline" href="/data#privacy">Privacy</Link>

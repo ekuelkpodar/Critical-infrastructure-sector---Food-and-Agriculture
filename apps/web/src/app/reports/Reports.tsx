@@ -15,7 +15,7 @@ export function Reports() {
   const [bookmarks, setBookmarks, ready] = useLocal<Bookmark[]>(BOOKMARKS_KEY, []);
   const [picked, setPicked] = useState<Record<string, boolean>>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
-  const [title, setTitle] = useState("Chemical sector brief");
+  const [title, setTitle] = useState("Food and agriculture sector brief");
   const [intro, setIntro] = useState("");
   const [info, setInfo] = useState<Record<string, Resolved>>({});
   const [shared, setShared] = useState<{ path: string } | null>(null);
@@ -89,7 +89,7 @@ export function Reports() {
       </div>
 
       <section aria-label="Brief preview" className="rounded-lg border border-line bg-surface p-6 print:border-0 print:p-0">
-        <p className="text-xs uppercase tracking-wide text-muted">Chemical Intelligence Atlas · Applied Insight · Educational brief · {new Date().toISOString().slice(0, 10)}</p>
+        <p className="text-xs uppercase tracking-wide text-muted">Food and Agriculture Intelligence Atlas · Applied Insight · Educational brief · {new Date().toISOString().slice(0, 10)}</p>
         <h2 className="mt-1 text-2xl font-semibold">{title || "Untitled brief"}</h2>
         {intro && <p className="mt-2 max-w-[75ch]">{intro}</p>}
         <ol className="mt-5 space-y-5">

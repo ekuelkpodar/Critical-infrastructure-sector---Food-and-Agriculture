@@ -62,7 +62,7 @@ items:
         title: Your table
         description: Each dollar spent on food is split among farms, processors, transporters, retailers and others. The Food Dollar Explorer shows that split for all food.
         links: ["journey:corn-field-to-everything"]
-        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1000", label: "Farm share of the food dollar (ERS)"}]
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1102", label: "Farm share of spending on bakery products (ERS)"}, {metric: food-dollar-farm-share, entity: "fd:Xf1000", label: "Farm share of all food spending (ERS)"}]
     sources: [ers-food-dollar, ers-farm-income, faostat, census-cbp, bls-ppi, applied-insight-editorial]
     related: ["commodity:wheat", "facility:flour-mill", "facility:grain-elevator", "industry:3118", "course:how-food-reaches-your-table", "course:understanding-the-food-dollar"]
     last_verified: 2026-12-20
@@ -117,7 +117,7 @@ items:
         title: Your fridge
         description: Keep milk cold and use it by its date.
         links: []
-        data: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1108", label: "Farm share of spending on fresh milk (ERS)"}]
     sources: [ers-farm-income, faostat, census-cbp, fda, usda-ams, applied-insight-editorial]
     related: ["commodity:dairy-milk", "facility:dairy-farm", "facility:dairy-processing-plant", "guidance:power-outage-planning", "course:livestock-101"]
     last_verified: 2026-12-20
@@ -166,7 +166,7 @@ items:
         title: Your plate
         description: Food away from home is a large share of U.S. food spending.
         links: []
-        data: [{metric: food-expenditure, entity: "channel:food-away-from-home", label: "Food-away-from-home spending (ERS)"}]
+        data: [{metric: food-expenditure, entity: "channel:food-away-from-home", label: "Food-away-from-home spending (ERS)"}, {metric: food-dollar-farm-share, entity: "fd:Xf1202", label: "Farm share of food at limited-service restaurants (ERS)"}]
     sources: [ers-farm-income, faostat, census-cbp, usda-fsis, ers-food-expenditure, applied-insight-editorial]
     related: ["commodity:cattle", "facility:feedlot", "facility:meat-poultry-processing-plant", "incident:jbs-ransomware-2021", "course:livestock-101"]
     last_verified: 2026-12-20
@@ -215,7 +215,7 @@ items:
         title: Your bowl
         description: Keep salads refrigerated and follow recall notices.
         links: ["safety:recall-readiness"]
-        data: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1123", label: "Farm share of fresh-cut produce and grab-and-go foods (ERS)"}, {metric: food-dollar-farm-share, entity: "fd:Xf1114", label: "Farm share of fresh vegetables (ERS)"}]
     sources: [ers-farm-income, faostat, fda-fsma, cdc-foodsafety, applied-insight-editorial]
     related: ["commodity:lettuce", "incident:romaine-ecoli-2018", "safety:produce-safety", "REGULATED_BY regulation:fsma-produce-safety", "course:food-safety-fundamentals"]
     last_verified: 2026-12-20
@@ -270,7 +270,7 @@ items:
         title: Your entree
         description: Cook poultry thoroughly and avoid cross-contamination.
         links: []
-        data: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1106", label: "Farm share of spending on poultry (ERS)"}]
     sources: [ers-farm-income, faostat, usda-aphis, usda-fsis, applied-insight-editorial]
     related: ["commodity:broilers", "commodity:eggs", "incident:hpai-2022-present", "threat:animal-disease-introduction", "course:animal-and-plant-health"]
     last_verified: 2026-12-20
@@ -313,7 +313,7 @@ items:
         title: Your glass
         description: Pasteurised juice reduces the risk of foodborne illness.
         links: []
-        data: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1125", label: "Farm share of fruit and vegetable juices (ERS)"}]
     sources: [ers-farm-income, faostat, usda-aphis, fda, applied-insight-editorial]
     related: ["commodity:oranges", "threat:plant-pest-introduction", "course:animal-and-plant-health"]
     last_verified: 2026-12-20
@@ -405,7 +405,7 @@ items:
         title: Your plate
         description: Catfish is popular fried, grilled or blackened.
         links: ["segment:food-service"]
-        data: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1107", label: "Farm share of fish and seafood (ERS)"}]
     sources: [ers-farm-income, census-cbp, usda-fsis, applied-insight-editorial]
     related: ["commodity:catfish", "commodity:aquaculture", "segment:aquaculture-fisheries", "course:livestock-101"]
     last_verified: 2026-12-20

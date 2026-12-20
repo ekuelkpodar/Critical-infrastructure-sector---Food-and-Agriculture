@@ -24,7 +24,10 @@ _STOP = frozenset("a an and are as at be by for from has have how in is it its o
 _SYNONYMS = {"ot": ["operational", "technology"], "it": ["enterprise", "information", "technology"], "ics": ["industrial", "control", "systems"],
              "psm": ["process", "safety", "management"], "rmp": ["risk", "management", "program"], "mfa": ["multifactor", "authentication"],
              "npk": ["nitrogen", "phosphorus", "potassium"], "plastics": ["polymers", "resins"], "fertiliser": ["fertilizer"],
-             "fertilisers": ["fertilizers"], "cyber": ["cybersecurity"], "regs": ["regulations"], "naics": ["industry", "classification"]}
+             "fertilisers": ["fertilizers"], "cyber": ["cybersecurity"], "regs": ["regulations"], "naics": ["industry", "classification"],
+             "fsma": ["food", "safety", "modernization"], "haccp": ["hazard", "analysis", "critical", "control"], "snap": ["nutrition", "assistance"],
+             "hpai": ["avian", "influenza"], "bird": ["avian", "poultry"], "flu": ["influenza"], "cea": ["controlled", "environment", "agriculture"],
+             "ag": ["agriculture", "agricultural"], "usda": ["agriculture"], "fda": ["food", "drug"], "farm": ["farms", "agriculture"]}
 
 
 def tokenize(text: str) -> list[str]:
@@ -71,6 +74,10 @@ def collect_documents(session: Session) -> list[Doc]:
             extra = ""
             if ct.table == "chemicals":
                 extra = " ".join(filter(None, [rec.cas, rec.molecular_formula, rec.iupac_name, " ".join(rec.synonyms or [])]))
+            elif ct.table == "commodities":
+                extra = rec.scientific_name or ""
+            elif ct.table == "food_journeys":
+                passages.extend((st.get("title", ""), st.get("description", "")) for st in (rec.extra or {}).get("stages") or [])
             elif ct.table == "regulatory_documents":
                 passages.insert(0, ("Current status", rec.legal_status or ""))
                 extra = f"{rec.issuing_authority or ''} {rec.doc_type or ''}"
