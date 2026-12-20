@@ -1,0 +1,513 @@
+table: safety_controls
+# Food safety topics (route /food-safety/{slug}). Educational only: this content summarises
+# requirements and good practice at a high level. It does not replace the regulations themselves,
+# FDA or USDA guidance, a Preventive Controls Qualified Individual, a HACCP-trained team, a
+# veterinarian or a food safety professional. Always verify current requirements with the agency.
+sources:
+  - {slug: fda-food-code, name: FDA Food Code, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/retail-food-protection/fda-food-code", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-food-traceability-rule, name: "FSMA Final Rule on Requirements for Additional Traceability Records for Certain Foods", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-food-allergens, name: Food Allergies, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-labeling-nutrition/food-allergies", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-one-health, name: One Health, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/one-health/", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ------------------------------------------------ Hazard analysis and preventive controls
+  - slug: haccp
+    name: Hazard Analysis and Critical Control Points (HACCP)
+    category: Hazard analysis and preventive controls
+    summary: A science-based system for preventing food safety hazards by identifying where in a process they can be controlled and then monitoring those points. It is the foundation for most modern food safety programs worldwide.
+    details:
+      what_it_is: A preventive system built on seven principles described by the Codex Alimentarius Commission. A trained team describes the product and process, analyses biological, chemical and physical hazards, and identifies critical control points where a control is essential to prevent, eliminate or reduce a hazard to an acceptable level. In the United States HACCP is mandatory for meat and poultry (9 CFR 417), seafood (21 CFR 123) and juice (21 CFR 120).
+      why_it_matters: Testing finished products cannot catch every problem. Controlling hazards at the steps where they arise, and proving with records that the controls worked, is far more reliable than inspecting safety into a product at the end.
+      key_elements:
+        - Conduct a hazard analysis
+        - Determine critical control points (CCPs)
+        - Establish critical limits for each CCP
+        - Establish monitoring procedures
+        - Establish corrective actions for deviations
+        - Establish verification procedures
+        - Establish record-keeping and documentation
+        - Prerequisite programs such as sanitation, pest control and supplier approval underneath the plan
+      common_pitfalls:
+        - Copying a generic plan that does not match the actual process flow
+        - Naming too many CCPs, so that monitoring becomes a paperwork exercise
+        - Critical limits without a scientific or regulatory basis
+        - Records filled in after the fact or not reviewed
+        - Failing to reassess the plan after changes in ingredients, equipment or process
+      related_requirements:
+        - Codex General Principles of Food Hygiene (CXC 1-1969), including the HACCP annex
+        - USDA FSIS HACCP regulations (9 CFR 417)
+        - FDA seafood HACCP (21 CFR 123) and juice HACCP (21 CFR 120)
+    sources: [codex, usda-fsis, fda]
+    related: ["GUIDED_BY regulation:codex-food-hygiene", "REGULATED_BY regulation:fmia", "REGULATED_BY regulation:ppia", "safety:preventive-controls-human-food", "safety:pathogen-reduction-meat-poultry", "safety:sanitation-ssops", "course:food-safety-fundamentals", "facility:meat-poultry-processing-plant"]
+    last_verified: 2026-12-20
+
+  - slug: preventive-controls-human-food
+    name: FSMA preventive controls for human food
+    category: Hazard analysis and preventive controls
+    summary: The FSMA rule that requires most FDA-registered food facilities to have a written food safety plan based on hazard analysis and risk-based preventive controls. It extends the preventive thinking of HACCP to a much wider range of foods.
+    details:
+      what_it_is: The Current Good Manufacturing Practice, Hazard Analysis, and Risk-Based Preventive Controls for Human Food rule (21 CFR 117). Covered facilities must prepare a written food safety plan, overseen by a Preventive Controls Qualified Individual (PCQI), that identifies known or reasonably foreseeable hazards and the preventive controls that manage them. The rule also modernised the current good manufacturing practices.
+      why_it_matters: It shifted FDA oversight of food facilities from responding to contamination toward preventing it, and it made facilities document why their controls are adequate.
+      key_elements:
+        - Hazard analysis covering biological, chemical (including radiological) and physical hazards
+        - Preventive controls such as process controls, food allergen controls, sanitation controls and supply-chain controls
+        - Monitoring, corrective actions and verification, including validation where appropriate
+        - A written recall plan where a hazard requires a preventive control
+        - Supply-chain program for hazards controlled by a supplier
+        - Current good manufacturing practices (subpart B) and records
+      common_pitfalls:
+        - Treating the food safety plan as a one-time document rather than a living system
+        - Missing hazards that arise from the facility environment, such as Listeria in wet areas
+        - Weak supplier approval and verification for ingredients with hazards controlled upstream
+        - Not reanalysing the plan at least every three years or when something significant changes
+      related_requirements:
+        - FDA Preventive Controls for Human Food rule (21 CFR 117)
+        - Food Safety Modernization Act
+        - Facility registration under the Federal Food, Drug, and Cosmetic Act
+    sources: [fda-fsma, fda]
+    related: ["REGULATED_BY regulation:fsma-pchf", "BELONGS_TO regulation:fsma", "safety:haccp", "safety:allergen-control", "safety:environmental-monitoring-listeria", "safety:recall-readiness", "incident:peanut-corporation-salmonella-2008", "course:fsma-overview", "segment:food-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: preventive-controls-animal-food
+    name: FSMA preventive controls for animal food
+    category: Hazard analysis and preventive controls
+    summary: The FSMA rule that applies good manufacturing practices and hazard-based preventive controls to facilities that make animal food, including livestock feed and pet food.
+    details:
+      what_it_is: The Current Good Manufacturing Practice, Hazard Analysis, and Risk-Based Preventive Controls for Food for Animals rule (21 CFR 507). It sets baseline CGMPs for animal food and requires covered facilities to have a written food safety plan with preventive controls for hazards that need them.
+      why_it_matters: Contaminated feed or pet food can harm animals, and hazards can pass through animals into human food or affect people who handle pet food. Feed is also a major input to livestock and poultry production.
+      key_elements:
+        - CGMPs for personnel, plant and grounds, equipment, and holding and distribution
+        - Hazard analysis covering hazards such as pathogens, mycotoxins, nutrient deficiencies or toxicities, and drug carryover
+        - Preventive controls, monitoring, corrective actions and verification
+        - Supply-chain program and recall plan where required
+        - Provisions for human food by-products used as animal food
+      common_pitfalls:
+        - Assuming feed hazards are low risk because the product is not eaten by people
+        - Weak sequencing and flushing practices for medicated feed
+        - Not testing incoming grain for mycotoxins in years when conditions favour them
+        - Poor control of returned or reworked product
+      related_requirements:
+        - FDA Preventive Controls for Animal Food rule (21 CFR 507)
+        - Food Safety Modernization Act
+    sources: [fda-fsma, fda]
+    related: ["REGULATED_BY regulation:fsma-pcaf", "BELONGS_TO regulation:fsma", "safety:preventive-controls-human-food", "safety:one-health", "material:animal-feed", "facility:grain-elevator", "industry:3111"]
+    last_verified: 2026-12-20
+
+  - slug: produce-safety
+    name: Produce safety on the farm
+    category: Hazard analysis and preventive controls
+    summary: Science-based practices for growing, harvesting, packing and holding fresh fruits and vegetables so that they are not contaminated with harmful microorganisms. Produce eaten raw has no cooking step to kill pathogens.
+    details:
+      what_it_is: The FSMA Produce Safety Rule (21 CFR 112) sets minimum standards for covered farms. It addresses the main routes by which pathogens reach produce in the field and packinghouse, and it is complemented by voluntary Good Agricultural Practices audits.
+      why_it_matters: Several major outbreaks have been linked to fresh produce, including leafy greens and melons. Once produce is contaminated, washing alone may not remove pathogens, so prevention on the farm is essential.
+      key_elements:
+        - Agricultural water quality and use
+        - Biological soil amendments of animal origin, such as manure and compost
+        - Domesticated and wild animal intrusion into growing areas
+        - Worker health, hygiene and training
+        - Equipment, tools, buildings and sanitation
+        - Specific requirements for sprouts
+      common_pitfalls:
+        - Overlooking nearby land uses such as animal operations that can affect water or fields
+        - Inadequate cleaning of harvest bins, knives and packing lines
+        - Lack of handwashing and toilet facilities close to the field
+        - Not documenting corrective actions after a water or wildlife issue
+      related_requirements:
+        - FDA Produce Safety Rule (21 CFR 112)
+        - USDA AMS Good Agricultural Practices audit program (voluntary)
+    sources: [fda-fsma, usda-ams]
+    related: ["REGULATED_BY regulation:fsma-produce-safety", "BELONGS_TO regulation:fsma", "incident:romaine-ecoli-2018", "incident:jensen-farms-listeria-2011", "commodity:lettuce", "commodity:tomatoes", "facility:produce-packinghouse", "journey:salad-field-to-bowl"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Sanitation and hygiene
+  - slug: sanitation-ssops
+    name: Sanitation and sanitation standard operating procedures (SSOPs)
+    category: Sanitation and hygiene
+    summary: Written, routinely followed procedures for cleaning and sanitizing equipment, surfaces and facilities so that food is not contaminated. Good sanitation underpins every other food safety control.
+    details:
+      what_it_is: Documented procedures describing what is cleaned, how, how often, with which chemicals and by whom, plus how effectiveness is checked. USDA FSIS requires Sanitation SOPs in meat and poultry establishments (9 CFR 416), FDA seafood HACCP addresses key sanitation conditions, and FDA's PCHF rule treats sanitation as a preventive control where needed.
+      why_it_matters: Residues and biofilms on equipment can harbour pathogens and allergens. Inconsistent cleaning is a frequent root cause in contamination events.
+      key_elements:
+        - Master sanitation schedule covering daily, weekly and periodic tasks
+        - Step-by-step procedures (dry clean, pre-rinse, wash, rinse, sanitize, inspect)
+        - Pre-operational inspection before production starts
+        - Verification such as visual checks, ATP swabs and microbiological testing
+        - Chemical handling, concentration checks and worker protection
+        - Hygienic equipment and facility design that can actually be cleaned
+      common_pitfalls:
+        - Sanitizing surfaces that have not been properly cleaned first
+        - Hard-to-reach areas, hollow parts and worn gaskets left out of the procedure
+        - Rushed cleaning when production runs late
+        - Sanitation crews with little training or high turnover
+      related_requirements:
+        - USDA FSIS Sanitation SOPs (9 CFR 416)
+        - FDA CGMPs and sanitation controls (21 CFR 117)
+        - FDA seafood HACCP sanitation monitoring (21 CFR 123)
+    sources: [usda-fsis, fda, codex]
+    related: ["safety:haccp", "safety:environmental-monitoring-listeria", "safety:allergen-control", "technology:clean-in-place-systems", "GUIDED_BY regulation:codex-food-hygiene", "facility:dairy-processing-plant"]
+    last_verified: 2026-12-20
+
+  - slug: allergen-control
+    name: Food allergen control
+    category: Sanitation and hygiene
+    summary: Practices that prevent undeclared allergens from getting into food, through cross-contact in production and through incorrect labels. Undeclared allergens are a leading reason for food recalls.
+    details:
+      what_it_is: A program covering how allergenic ingredients are received, stored, scheduled, processed, cleaned up and declared on labels. U.S. law recognizes nine major food allergens - milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame (added by the FASTER Act of 2021).
+      why_it_matters: Even small amounts of an allergen can cause serious reactions in sensitive people. The only protection for consumers is accurate labelling and the absence of unintended allergens.
+      key_elements:
+        - Allergen inventory of all ingredients, including sub-ingredients and processing aids
+        - Segregated storage and clearly identified containers and tools
+        - Production scheduling and validated changeover cleaning
+        - Label review and verification at changeover and when formulations change
+        - Supplier specifications and notification of formulation changes
+        - Training for production, sanitation and labelling staff
+      common_pitfalls:
+        - Wrong label or packaging applied after a product changeover
+        - Supplier reformulation not communicated to the buyer
+        - Shared equipment that cannot be fully cleaned
+        - Over-reliance on precautionary labelling instead of control
+      related_requirements:
+        - Food Allergen Labeling and Consumer Protection Act of 2004 (FALCPA)
+        - FASTER Act of 2021 (sesame)
+        - Food allergen preventive controls under 21 CFR 117
+    sources: [fda-food-allergens, fda-recalls]
+    related: ["BELONGS_TO safety:preventive-controls-human-food", "safety:sanitation-ssops", "safety:recall-readiness", "REGULATED_BY regulation:fdca", "segment:food-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: environmental-monitoring-listeria
+    name: Environmental monitoring for Listeria
+    category: Sanitation and hygiene
+    summary: A sampling program that looks for Listeria in the processing environment so that sources can be found and eliminated before they contaminate ready-to-eat food.
+    details:
+      what_it_is: Routine swabbing of food-contact and non-food-contact surfaces, organized by zones from direct food-contact surfaces (zone 1) outward to remote areas (zone 4), with defined responses to positive results. Listeria monocytogenes can persist in cool, wet environments such as drains, slicers and conveyors. FSIS has specific Listeria control requirements for ready-to-eat meat and poultry (9 CFR 430), and FDA's PCHF rule requires environmental monitoring where ready-to-eat food is exposed to the environment and sanitation is a preventive control.
+      why_it_matters: Listeriosis is relatively rare but severe, especially for pregnant people, newborns, older adults and people with weakened immune systems. Persistent harbourage sites in a plant have been linked to large outbreaks.
+      key_elements:
+        - Zone-based sampling plan with locations chosen to find problems, not to avoid them
+        - Testing for Listeria species or indicator organisms with defined frequencies
+        - Corrective actions, intensified sampling and root-cause investigation after positives
+        - Trend analysis over time to detect harbourage sites
+        - Hygienic zoning and traffic controls between raw and ready-to-eat areas
+        - Facility maintenance to remove cracks, condensation and standing water
+      common_pitfalls:
+        - Sampling only after cleaning, which hides persistent problems
+        - Treating repeated positives as isolated events
+        - Deferring repairs to floors, drains and equipment
+        - Not sharing results with management and sanitation teams
+      related_requirements:
+        - USDA FSIS Listeria control in ready-to-eat products (9 CFR 430)
+        - FDA environmental monitoring under 21 CFR 117
+    sources: [usda-fsis, fda, cdc-foodsafety]
+    related: ["safety:sanitation-ssops", "safety:preventive-controls-human-food", "incident:boars-head-listeria-2024", "incident:jensen-farms-listeria-2011", "facility:meat-poultry-processing-plant", "facility:produce-packinghouse"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Traceability and recall
+  - slug: food-traceability
+    name: Food traceability
+    category: Traceability and recall
+    summary: The ability to follow food one step forward and one step back through the supply chain, so that contaminated products can be found and removed quickly.
+    details:
+      what_it_is: Records that link incoming lots to outgoing lots at each point in the chain. The FSMA Food Traceability Rule (21 CFR 1 subpart S) requires additional records - Key Data Elements tied to Critical Tracking Events such as harvesting, cooling, initial packing, shipping, receiving and transformation - for foods on FDA's Food Traceability List. FDA has extended the compliance date to July 20, 2028; readers should verify the current date with FDA.
+      why_it_matters: During outbreaks, slow or incomplete tracing delays the identification of the source, extends illnesses and leads to broad recalls of safe products along with unsafe ones.
+      key_elements:
+        - Traceability lot codes assigned at defined points
+        - Key Data Elements recorded for each Critical Tracking Event
+        - A written traceability plan
+        - Ability to provide records to FDA in an electronic sortable spreadsheet within 24 hours when requested
+        - Mock traces to test speed and completeness
+      common_pitfalls:
+        - Lot codes lost when products are repacked, commingled or transformed
+        - Paper records that cannot be searched quickly
+        - Inconsistent data formats between trading partners
+        - Never testing the system until a real event
+      related_requirements:
+        - FDA Food Traceability Rule (21 CFR 1 subpart S)
+        - One-up, one-back records under the Bioterrorism Act (21 CFR 1 subpart J)
+    sources: [fda-food-traceability-rule, fda-fsma]
+    related: ["REGULATED_BY regulation:fsma-food-traceability", "REGULATED_BY regulation:bioterrorism-act-2002", "technology:traceability-systems", "technology:digital-traceability-ledgers", "safety:recall-readiness", "incident:romaine-ecoli-2018"]
+    last_verified: 2026-12-20
+
+  - slug: recall-readiness
+    name: Recall readiness
+    category: Traceability and recall
+    summary: Being prepared to remove unsafe food from commerce quickly and completely, with a written plan, a trained team and tested procedures.
+    details:
+      what_it_is: A documented recall plan describing how a company decides to recall, notifies customers and regulators, communicates with the public, retrieves and disposes of product and checks effectiveness. FDA classifies recalls as Class I, II or III by health risk; USDA FSIS handles recalls of meat, poultry and egg products. FSMA gave FDA mandatory recall authority when a firm does not recall voluntarily.
+      why_it_matters: A slow or incomplete recall prolongs consumer exposure and erodes trust. Speed depends on traceability, contact lists and decisions made in advance.
+      key_elements:
+        - Recall team with defined roles and after-hours contacts
+        - Customer and distribution lists kept current
+        - Decision criteria and templates for notifications and press releases
+        - Procedures for product retrieval, holding, disposition and effectiveness checks
+        - Mock recalls at a regular interval with lessons recorded
+      common_pitfalls:
+        - Outdated contact lists for customers and regulators
+        - Unclear authority to make the recall decision
+        - Not knowing exactly which lots and dates are affected
+        - Treating mock recalls as a paperwork drill
+      related_requirements:
+        - FDA recall policy (21 CFR 7)
+        - Written recall plan under 21 CFR 117 and 21 CFR 507 where required
+        - FSMA mandatory recall authority
+    sources: [fda-recalls, usda-fsis]
+    related: ["safety:food-traceability", "guidance:recall-crisis-communication", "REGULATED_BY regulation:fsma", "incident:peanut-corporation-salmonella-2008", "incident:boars-head-listeria-2024", "control:communications-plan"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Food defense
+  - slug: food-defense-plans
+    name: Food defense plans
+    category: Food defense
+    summary: Plans that protect food from intentional adulteration intended to cause wide-scale public health harm. Food defense complements food safety, which addresses unintentional contamination.
+    details:
+      what_it_is: Under the FSMA Intentional Adulteration rule (21 CFR 121), covered facilities prepare a written food defense plan that includes a vulnerability assessment of each process step, mitigation strategies for actionable process steps, and management components for monitoring, corrective actions and verification. FDA offers free tools such as the Food Defense Plan Builder.
+      why_it_matters: Intentional acts are rare but could have severe consequences. A plan helps a facility focus protective measures where they matter most and build an alert workforce.
+      key_elements:
+        - Vulnerability assessment conducted by a qualified individual
+        - Identification of actionable process steps
+        - Mitigation strategies such as access restrictions, tamper-evident features and supervision
+        - Food defense monitoring, corrective actions and verification
+        - Food defense awareness training for all relevant staff
+        - Reanalysis at least every three years or after significant changes
+      common_pitfalls:
+        - Treating food defense as a security guard issue only
+        - Mitigation strategies that exist on paper but are not monitored
+        - Not integrating food defense with cybersecurity and physical security
+        - Neglecting temporary workers, contractors and night shifts in training
+      related_requirements:
+        - FDA Mitigation Strategies to Protect Food Against Intentional Adulteration (21 CFR 121)
+        - Bioterrorism Act of 2002
+    sources: [fda-food-defense, fda-fsma]
+    related: ["REGULATED_BY regulation:fsma-intentional-adulteration", "MITIGATED_BY threat:intentional-adulteration", "guidance:food-defense-vulnerability-thinking", "guidance:insider-risk-awareness", "control:food-defense-integration", "course:food-defense"]
+    last_verified: 2026-12-20
+
+  - slug: foreign-supplier-verification
+    name: Foreign Supplier Verification Programs (FSVP)
+    category: Imports and supply chain
+    summary: Requirements for U.S. importers to verify that the food they import was produced with the same level of public health protection expected of domestic producers.
+    details:
+      what_it_is: The FSVP rule (21 CFR 1 subpart L) requires importers to analyse hazards in each imported food, evaluate the foreign supplier's performance and the risk posed by the food, conduct appropriate verification activities such as audits, sampling and record review, and take corrective actions. A qualified individual must perform or oversee the work.
+      why_it_matters: A significant share of the U.S. food supply is imported. Importers are positioned to hold suppliers to U.S. safety standards before food enters commerce.
+      key_elements:
+        - Hazard analysis for each imported food
+        - Evaluation of the food and foreign supplier, including compliance history
+        - Supplier approval and verification activities appropriate to the risk
+        - Corrective actions and reevaluation
+        - Importer identification at entry and record retention
+      common_pitfalls:
+        - Unclear who the FSVP importer is for a given shipment
+        - Relying on certificates without understanding what they cover
+        - Not reevaluating suppliers after changes or problems
+        - Overlooking economically motivated adulteration risks in ingredients
+      related_requirements:
+        - FDA FSVP rule (21 CFR 1 subpart L)
+        - Food Safety Modernization Act
+    sources: [fda-fsma]
+    related: ["REGULATED_BY regulation:fsma-fsvp", "BELONGS_TO regulation:fsma", "threat:economically-motivated-adulteration", "control:supply-chain-risk-management", "guidance:supplier-diversification"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Distribution and cold chain
+  - slug: sanitary-transportation
+    name: Sanitary transportation of food
+    category: Distribution and cold chain
+    summary: Practices that keep food safe while it moves by truck or rail, including clean equipment, correct temperatures and protection from contamination.
+    details:
+      what_it_is: The FSMA Sanitary Transportation rule (21 CFR 1 subpart O) sets requirements for shippers, loaders, carriers and receivers that move human and animal food in motor or rail vehicles. It covers vehicle and equipment design and maintenance, transportation operations, carrier personnel training and records.
+      why_it_matters: Food can be contaminated or abused during transport through dirty trailers, previous cargoes, poor temperature control or damaged packaging.
+      key_elements:
+        - Vehicles and equipment that can be adequately cleaned and maintained
+        - Specified temperature requirements communicated between shipper and carrier
+        - Pre-cooling and temperature verification where required
+        - Prevention of cross-contamination from raw foods and non-food cargo
+        - Carrier personnel training and written procedures
+        - Records of procedures, agreements and training
+      common_pitfalls:
+        - Temperature requirements not written down or not passed to the driver
+        - Backhauling incompatible loads without cleaning
+        - Reefer units not pre-cooled before loading
+        - Unclear responsibilities between brokers, shippers and carriers
+      related_requirements:
+        - FDA Sanitary Transportation of Human and Animal Food rule (21 CFR 1 subpart O)
+    sources: [fda-fsma]
+    related: ["REGULATED_BY regulation:fsma-sanitary-transportation", "safety:cold-chain-temperature-control", "segment:cold-chain-logistics", "segment:food-wholesale-distribution", "facility:food-distribution-center"]
+    last_verified: 2026-12-20
+
+  - slug: cold-chain-temperature-control
+    name: Cold chain temperature control
+    category: Distribution and cold chain
+    summary: Keeping perishable foods at safe temperatures from harvest or processing through storage, transport, retail and service, so that bacteria cannot grow to harmful levels.
+    details:
+      what_it_is: An unbroken series of refrigerated and frozen steps with monitoring and records. The FDA Food Code identifies time/temperature control for safety (TCS) foods and specifies cold holding at 41 degrees F (5 degrees C) or below at retail and food service.
+      why_it_matters: Temperature abuse at any point can allow pathogen growth or toxin formation and reduce shelf life, causing illness and food loss.
+      key_elements:
+        - Defined temperature requirements for each product and step
+        - Continuous or regular monitoring with calibrated sensors and data loggers
+        - Alarm response procedures and escalation
+        - Rapid cooling of cooked foods and fresh produce
+        - Receiving checks and rejection criteria
+        - Contingency plans for equipment failure and power outages
+      common_pitfalls:
+        - Dock delays that leave product at ambient temperature
+        - Overloaded coolers with poor air circulation
+        - Alarms that ring with no one assigned to respond
+        - Sensors that are never calibrated
+      related_requirements:
+        - FDA Food Code (model code adopted by states and localities)
+        - FDA Sanitary Transportation rule (21 CFR 1 subpart O)
+    sources: [fda-food-code, fda-fsma]
+    related: ["safety:sanitary-transportation", "technology:cold-chain-monitoring", "guidance:cold-chain-redundancy", "guidance:power-outage-planning", "material:refrigeration", "facility:cold-storage-warehouse", "journey:milk-farm-to-fridge"]
+    last_verified: 2026-12-20
+
+  - slug: pathogen-reduction-meat-poultry
+    name: Pathogen reduction in meat and poultry
+    category: Hazard analysis and preventive controls
+    summary: The combination of HACCP, sanitation, interventions and testing used to reduce pathogens such as Salmonella, Campylobacter and E. coli O157:H7 in meat and poultry products.
+    details:
+      what_it_is: USDA FSIS regulates meat, poultry and processed egg products under the Federal Meat Inspection Act, Poultry Products Inspection Act and Egg Products Inspection Act. Establishments operate under the Pathogen Reduction/HACCP regulations, with Sanitation SOPs, HACCP plans and FSIS inspection and verification sampling.
+      why_it_matters: Raw meat and poultry can carry pathogens from live animals. Controls at slaughter, processing and handling, together with proper cooking by consumers, reduce the risk of illness.
+      key_elements:
+        - Sanitation SOPs and HACCP plans
+        - Antimicrobial interventions validated for their purpose
+        - Microbial testing and FSIS verification sampling
+        - Carcass handling practices that prevent faecal contamination
+        - Chilling and temperature control
+        - Safe handling and cooking instructions for consumers
+      common_pitfalls:
+        - Interventions used outside their validated conditions
+        - Line speed or staffing pressures that undermine hygiene
+        - Treating testing as a substitute for process control
+      related_requirements:
+        - Federal Meat Inspection Act and Poultry Products Inspection Act
+        - FSIS HACCP (9 CFR 417) and Sanitation SOPs (9 CFR 416)
+    sources: [usda-fsis]
+    related: ["REGULATED_BY regulation:fmia", "REGULATED_BY regulation:ppia", "REGULATED_BY regulation:epia", "safety:haccp", "commodity:broilers", "commodity:cattle", "facility:meat-poultry-processing-plant", "journey:burger-pasture-to-plate"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Farm and animal health
+  - slug: on-farm-biosecurity
+    name: On-farm biosecurity
+    category: Farm and animal health
+    summary: Everyday practices that keep disease agents out of farms and stop them spreading between animals, farms and regions. Biosecurity is the first line of defense against animal diseases such as highly pathogenic avian influenza.
+    details:
+      what_it_is: A farm-specific plan covering a defined perimeter, controlled entry of people, vehicles, equipment and animals, cleaning and disinfection, and early reporting of sick animals. USDA APHIS, state animal health officials and industry programs such as the National Poultry Improvement Plan and the Secure Food Supply plans provide guidance.
+      why_it_matters: Foreign animal disease outbreaks can force the depopulation of flocks and herds, disrupt trade and raise food prices. Prevention on each farm protects the whole sector.
+      key_elements:
+        - Line of separation and perimeter buffer area
+        - Clothing and footwear changes and handwashing at entry
+        - Cleaning and disinfection of vehicles and shared equipment
+        - Wild bird and rodent exclusion
+        - Isolation of new or returning animals
+        - Daily observation and prompt reporting of unusual illness or deaths to a veterinarian or state officials
+      common_pitfalls:
+        - Shared equipment or crews moving between farms without cleaning
+        - Biosecurity relaxed when outbreaks are not in the news
+        - Visitors and service providers entering without following procedures
+        - Delayed reporting because of fear of consequences
+      related_requirements:
+        - Animal Health Protection Act
+        - National Poultry Improvement Plan biosecurity principles
+        - State animal health regulations
+    sources: [usda-aphis, usda-aphis-hpai, woah]
+    related: ["REGULATED_BY regulation:animal-health-protection-act", "MITIGATED_BY threat:animal-disease-introduction", "incident:hpai-2014-2015", "incident:hpai-2022-present", "guidance:foreign-animal-disease-response", "facility:poultry-house", "facility:swine-operation", "org:usda-aphis"]
+    last_verified: 2026-12-20
+
+  - slug: pesticide-residue-management
+    name: Pesticide residue management
+    category: Farm and animal health
+    summary: Using crop protection products according to their labels and keeping records so that residues on harvested crops stay within legal limits.
+    details:
+      what_it_is: EPA registers pesticides under FIFRA and sets tolerances (maximum residue levels) for food under the Federal Food, Drug, and Cosmetic Act, published in 40 CFR 180. FDA enforces tolerances for most foods, and USDA FSIS for meat, poultry and egg products. Growers manage residues by following label rates, application intervals and pre-harvest intervals.
+      why_it_matters: Residues above tolerance make food adulterated, can lead to rejected shipments and trade problems, and undermine public confidence.
+      key_elements:
+        - Following the label, which is a legal document
+        - Observing pre-harvest intervals and restricted-entry intervals
+        - Calibrated application equipment and drift management
+        - Application records by field, product, rate and date
+        - Checking export market maximum residue limits, which can differ from U.S. tolerances
+        - Worker protection and applicator training
+      common_pitfalls:
+        - Harvesting before the pre-harvest interval has passed
+        - Using a product on a crop not listed on the label
+        - Incomplete records that cannot show what was applied
+        - Ignoring differences between domestic and export residue limits
+      related_requirements:
+        - Federal Insecticide, Fungicide, and Rodenticide Act
+        - EPA pesticide tolerances (40 CFR 180)
+        - EPA Worker Protection Standard (40 CFR 170)
+    sources: [epa-pesticides, fda]
+    related: ["REGULATED_BY regulation:fifra", "REGULATED_BY regulation:fdca", "material:crop-protection-products", "facility:ag-retail-input-dealer", "segment:crop-production", "guidance:agrochemical-and-fertilizer-storage-security"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Worker safety
+  - slug: grain-handling-safety
+    name: Grain handling worker safety
+    category: Worker safety
+    summary: Protecting workers at grain elevators, mills and bins from engulfment, entrapment, falls, machinery and combustible dust explosions.
+    details:
+      what_it_is: OSHA's grain handling standard (29 CFR 1910.272) sets requirements for grain handling facilities, including bin entry, housekeeping to control dust, hot work and preventive maintenance. Agricultural operations may have different applicable requirements; check OSHA guidance for the specific situation.
+      why_it_matters: Flowing grain can bury a worker in seconds, and grain dust can explode. These hazards cause deaths every year in the United States.
+      key_elements:
+        - Avoiding bin entry whenever possible and using permits when entry is required
+        - Locking out augers and other energy sources before entry
+        - Body harness and lifeline, with an observer outside the bin
+        - Never walking down grain or entering above bridged or hung-up grain
+        - Housekeeping and control of ignition sources to prevent dust explosions
+        - Training, emergency planning and coordination with local responders
+      common_pitfalls:
+        - Entering a bin alone or with equipment running
+        - Underestimating out-of-condition grain
+        - Allowing dust accumulations to build up
+        - Assuming experienced workers do not need refresher training
+      related_requirements:
+        - OSHA grain handling standard (29 CFR 1910.272)
+        - OSHA combustible dust and general industry standards
+    sources: [osha-grain, osha-ag]
+    related: ["facility:grain-elevator", "facility:flour-mill", "facility:export-grain-terminal", "incident:imperial-sugar-dust-explosion-2008", "technology:grain-bin-monitoring", "org:osha"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------ Culture and systems
+  - slug: food-safety-culture
+    name: Food safety culture
+    category: Culture and systems
+    summary: The shared values, beliefs and behaviours in an organization that determine whether people do the right thing for food safety, especially when no one is watching.
+    details:
+      what_it_is: Food safety culture is recognised by FDA's New Era of Smarter Food Safety, the Codex General Principles of Food Hygiene and the Global Food Safety Initiative as a core element of effective food safety management. It is shaped by leadership commitment, communication, training, resources and how problems are handled.
+      why_it_matters: Written plans only work if people follow them. Many outbreak investigations find that known problems were not reported or acted upon.
+      key_elements:
+        - Visible leadership commitment and resources
+        - Clear roles and accountability at every level
+        - Training matched to tasks and languages of the workforce
+        - Encouraging reporting of problems without blame
+        - Measuring culture through surveys, observations and leading indicators
+        - Recognising and reinforcing good practice
+      common_pitfalls:
+        - Production targets that implicitly outrank safety
+        - Punishing people who report problems
+        - Treating culture as a slogan instead of behaviour
+      related_requirements:
+        - Codex General Principles of Food Hygiene (CXC 1-1969)
+        - GFSI benchmarking requirements
+        - ISO 22000 food safety management systems
+    sources: [fda, codex, gfsi, iso-22000]
+    related: ["GUIDED_BY regulation:codex-food-hygiene", "GUIDED_BY regulation:gfsi-benchmarking", "GUIDED_BY regulation:iso-22000", "safety:haccp", "incident:peanut-corporation-salmonella-2008", "course:food-safety-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: one-health
+    name: One Health
+    category: Culture and systems
+    summary: An approach that recognises that the health of people, animals, plants and the environment are connected, and that coordinates work across these areas.
+    details:
+      what_it_is: A collaborative, multisectoral approach promoted by CDC and internationally by FAO, WHO, WOAH and UNEP. In food and agriculture it links animal disease surveillance, food safety, antimicrobial stewardship and environmental health.
+      why_it_matters: Many foodborne and emerging infectious diseases originate in animals or the environment. Coordinated surveillance and response can detect threats earlier and reduce harm to people, animals and the food supply.
+      key_elements:
+        - Shared surveillance and data between public health, veterinary and agricultural agencies
+        - Antimicrobial stewardship in human and animal medicine
+        - Joint outbreak investigation and risk communication
+        - Attention to environmental pathways such as water and wildlife
+      common_pitfalls:
+        - Agencies and disciplines working in isolation
+        - Data that cannot be shared or compared
+        - Underinvesting in prevention between crises
+      related_requirements:
+        - Animal Health Protection Act and state animal health programs
+        - International Health Regulations and WOAH standards (international)
+    sources: [cdc-one-health, woah, fao]
+    related: ["safety:on-farm-biosecurity", "incident:hpai-2022-present", "org:cdc", "org:woah", "org:fao", "sector:healthcare-and-public-health", "course:animal-and-plant-health"]
+    last_verified: 2026-12-20

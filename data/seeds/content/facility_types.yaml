@@ -1,0 +1,365 @@
+# Educational profiles of generic facility TYPES in the Food and Agriculture Sector.
+# Nothing here describes a real site. No names, locations, layouts, inventories, system details or
+# security postures are included by design. `manufacturing_functions` is interpreted as "core operations".
+# Cybersecurity entries are general defensive practices only.
+table: facility_types
+items:
+  - slug: grain-elevator
+    name: Grain elevators
+    category: Farm-adjacent storage and handling
+    summary: Facilities where farmers deliver harvested grain and oilseeds to be weighed, graded, dried, stored and loaded onto trucks, rail cars or barges for processors and export markets.
+    details:
+      purpose: Aggregate grain from many farms, preserve its quality in storage and move it efficiently to buyers.
+      economic_role: Country elevators are the first commercial link between farms and processors, feed mills and export terminals. Many are owned by farmer cooperatives that also sell inputs and buy crops.
+      product_categories: [Corn, Soybeans, Wheat, Sorghum and other small grains, Oilseeds]
+      resource_requirements: [Electricity for conveyors and aeration fans, Fuel for grain dryers, Truck and rail access, Scales and grading equipment, Seasonal labor at harvest]
+      workforce_roles: [Elevator managers, Grain merchandisers, Scale and grading staff, Equipment operators, Maintenance technicians, Safety coordinators]
+      manufacturing_functions: [Receiving and weighing, Sampling and grading, Drying and cleaning, Storage with aeration and temperature monitoring, Blending to buyer specifications, Loading out by truck or rail]
+      environmental_considerations: Elevators manage grain dust emissions, energy use for drying and aeration, and stormwater around receiving areas.
+      safety_practices: [Housekeeping to control combustible grain dust, Bin entry permits and lockout of moving equipment, Lifeline and attendant procedures for bin entry, Engulfment awareness training, Hot work permits, Emergency planning with local fire services]
+      cybersecurity_requirements: [Inventory networked scales and bin monitoring and control systems, Separate business networks from control equipment, Protect grain accounting and settlement systems with MFA and tested backups, Plan manual weighing and recordkeeping for system outages at harvest, Control vendor remote access]
+      regulations: [fsma-pcaf, fifra, bioterrorism-act-2002, nist-csf-2, cisa-cpg]
+      sustainability_opportunities: [Efficient high-capacity dryers, Aeration controls that reduce fan run time, Reduced shrink and spoilage through monitoring, Rail and barge shipping efficiency]
+    sources: [osha-grain, cisa-food-ag-sector, nist-csf-2, applied-insight-editorial]
+    related: ["segment:agricultural-services", "safety:grain-handling-safety", "technology:grain-bin-monitoring", "commodity:corn", "commodity:soybeans", "commodity:wheat", "facility:export-grain-terminal", "incident:new-cooperative-ransomware-2021"]
+    last_verified: 2026-12-20
+
+  - slug: feedlot
+    name: Cattle feedlots
+    category: Livestock production
+    summary: Operations where cattle that were raised on pasture are fed a balanced ration in pens until they reach market weight for processing.
+    details:
+      purpose: Finish beef cattle efficiently and consistently before they are sold to packers.
+      economic_role: Feedlots link cow-calf ranches with beef packers and are large buyers of corn, distillers grains, hay and other feedstuffs.
+      product_categories: [Finished fed cattle]
+      resource_requirements: [Feed grains and forage, Water, Feed mill or ration mixing capacity, Veterinary care, Trucking, Labor for feeding and animal care]
+      workforce_roles: [Pen riders and animal care staff, Feed truck operators, Nutritionists, Veterinarians, Managers and cattle buyers]
+      manufacturing_functions: [Receiving and processing incoming cattle, Ration formulation and feed delivery, Animal health monitoring, Manure management, Marketing and shipping cattle]
+      environmental_considerations: Larger operations manage manure, runoff, dust and odor under nutrient management plans and, where applicable, Clean Water Act permits for concentrated animal feeding operations.
+      safety_practices: [Low-stress cattle handling, Biosecurity for incoming animals and visitors, Safe operation of feed trucks and mixers, Heat stress management for animals and workers]
+      cybersecurity_requirements: [Protect feed management and animal records software with MFA and backups, Inventory connected scales and feed delivery systems, Keep paper ration sheets and manual feeding procedures for outages]
+      regulations: [animal-health-protection-act, packers-stockyards-act, fsma-pcaf, nist-csf-2]
+      sustainability_opportunities: [Improved feed efficiency, Manure nutrient recycling to cropland, Water conservation, Research on methane-reducing feed strategies]
+    sources: [usda-aphis, epa-ag, applied-insight-editorial]
+    related: ["segment:animal-production", "commodity:cattle", "material:animal-feed", "safety:on-farm-biosecurity", "journey:burger-pasture-to-plate", "industry:1121", "threat:animal-disease-introduction"]
+    last_verified: 2026-12-20
+
+  - slug: dairy-farm
+    name: Dairy farms
+    category: Livestock production
+    summary: Farms that keep cows (and sometimes goats or sheep) for milk, which is cooled on site and collected by tanker for processing.
+    details:
+      purpose: Produce raw milk of high quality every day of the year.
+      economic_role: Dairy farms supply processors that make fluid milk, cheese, butter, yogurt and dairy ingredients. Milk is highly perishable, so farms depend on daily pickup and reliable power for cooling.
+      product_categories: [Raw milk, Cull cows and calves sold for beef]
+      resource_requirements: [Feed and forage, Water, Reliable electricity for milking and cooling, Veterinary services, Milk hauling, Skilled labor]
+      workforce_roles: [Milkers and herd managers, Feeders, Calf care staff, Veterinarians and nutritionists, Equipment technicians]
+      manufacturing_functions: [Milking, On-farm milk cooling and storage, Feeding and herd health, Breeding and calf rearing, Manure handling, Milk quality testing]
+      environmental_considerations: Dairies manage manure nutrients, water use and greenhouse gas emissions; some use anaerobic digesters to capture biogas.
+      safety_practices: [Milk quality and sanitation programs, Biosecurity, Safe animal handling, Manure pit and confined space precautions, Equipment guarding]
+      cybersecurity_requirements: [Inventory robotic milking and herd management systems, Apply vendor-supported updates, Secure remote vendor connections, Keep backup power and manual milking procedures, Back up herd records]
+      regulations: [animal-health-protection-act, fdca, nist-csf-2]
+      sustainability_opportunities: [Anaerobic digestion of manure, Feed efficiency, Water recycling in the parlor, Renewable energy on farm]
+    sources: [usda-aphis, epa-ag, applied-insight-editorial]
+    related: ["segment:animal-production", "commodity:dairy-milk", "technology:robotic-milking", "technology:livestock-monitoring-sensors", "journey:milk-farm-to-fridge", "facility:dairy-processing-plant", "industry:1121"]
+    last_verified: 2026-12-20
+
+  - slug: poultry-house
+    name: Poultry houses
+    category: Livestock production
+    summary: Climate-controlled barns where broiler chickens, turkeys or egg-laying hens are raised, often by contract growers working with integrated poultry companies.
+    details:
+      purpose: Raise poultry in a controlled environment that supports health, welfare and efficient growth or egg production.
+      economic_role: Poultry houses supply processing plants and egg packers. Production is often vertically coordinated, with integrators providing chicks and feed and growers providing housing and care.
+      product_categories: [Broilers, Turkeys, Table eggs, Hatching eggs]
+      resource_requirements: [Feed, Water, Electricity for ventilation and lighting, Heating fuel, Litter, Backup generators]
+      workforce_roles: [Growers and farm managers, Service technicians, Veterinarians, Egg collection and packing staff]
+      manufacturing_functions: [Placement of chicks or poults, Environmental control of temperature and ventilation, Feeding and watering, Flock health monitoring, Egg collection, Catching and transport to processing]
+      environmental_considerations: Operations manage litter and manure, ammonia and dust, and mortality disposal according to state and federal requirements.
+      safety_practices: [Strict biosecurity at house entrances, Flock health surveillance and reporting of suspected disease, Ventilation alarms, Worker respiratory protection where appropriate]
+      cybersecurity_requirements: [Treat environmental controllers as safety-relevant, Change default passwords on controllers and alarm systems, Restrict and monitor remote access, Test alarm notifications and backup generators]
+      regulations: [animal-health-protection-act, epia, nist-csf-2]
+      sustainability_opportunities: [Efficient ventilation and lighting, Litter reuse as fertilizer, Solar power for houses]
+    sources: [usda-aphis, usda-aphis-hpai, applied-insight-editorial]
+    related: ["segment:animal-production", "commodity:broilers", "commodity:turkeys", "commodity:eggs", "technology:animal-housing-environmental-controls", "safety:on-farm-biosecurity", "incident:hpai-2022-present", "journey:chicken-egg-to-entree", "industry:1123"]
+    last_verified: 2026-12-20
+
+  - slug: swine-operation
+    name: Swine operations
+    category: Livestock production
+    summary: Farms that breed, nurse or finish hogs, typically in specialized barns for each stage of production.
+    details:
+      purpose: Produce market hogs for pork processing.
+      economic_role: Swine farms are major users of corn and soybean meal and supply pork packers. Production is often organized in multi-site systems.
+      product_categories: [Market hogs, Weaned pigs and feeder pigs, Breeding stock]
+      resource_requirements: [Feed, Water, Electricity for ventilation, Veterinary services, Trucking, Skilled animal care staff]
+      workforce_roles: [Barn managers, Animal caretakers, Veterinarians, Feed and transport drivers]
+      manufacturing_functions: [Breeding and farrowing, Nursery, Finishing, Feeding and environmental control, Herd health monitoring, Manure storage and application]
+      environmental_considerations: Operations manage manure storage and land application, odor and water quality under nutrient management plans and applicable permits.
+      safety_practices: [Shower-in and other biosecurity protocols, Manure gas awareness, Safe animal handling, Disease surveillance and reporting]
+      cybersecurity_requirements: [Inventory barn controllers and alarms, Secure remote monitoring accounts, Back up production records, Keep manual procedures for ventilation failures]
+      regulations: [animal-health-protection-act, packers-stockyards-act, nist-csf-2]
+      sustainability_opportunities: [Feed efficiency, Manure-to-energy systems, Precision nutrient application from manure]
+    sources: [usda-aphis, epa-ag, applied-insight-editorial]
+    related: ["segment:animal-production", "commodity:hogs", "technology:animal-housing-environmental-controls", "safety:on-farm-biosecurity", "threat:animal-disease-introduction", "industry:1122"]
+    last_verified: 2026-12-20
+
+  - slug: greenhouse-cea
+    name: Greenhouses and controlled-environment farms
+    category: Crop production
+    summary: Greenhouses, indoor vertical farms and similar facilities that grow crops under controlled light, temperature, humidity and nutrients.
+    details:
+      purpose: Grow vegetables, herbs, berries, ornamentals and transplants with predictable yields regardless of outdoor weather.
+      economic_role: Controlled-environment agriculture supplies fresh produce close to consumers year-round and produces transplants for field farms.
+      product_categories: [Tomatoes, Lettuce and leafy greens, Herbs, Berries, Ornamental plants, Transplants]
+      resource_requirements: [Electricity for lighting and climate control, Heating energy, Water and nutrient solutions, Growing media, Pollination services for some crops, Skilled growers]
+      workforce_roles: [Head growers, Crop workers and harvesters, Integrated pest management scouts, Climate control and maintenance technicians, Packing staff]
+      manufacturing_functions: [Propagation, Climate and irrigation control, Integrated pest management, Harvesting, Packing and cooling]
+      environmental_considerations: Energy use is a major factor; facilities often recirculate water and nutrients and reduce pesticide use through biological controls.
+      safety_practices: [Produce safety practices for water and worker hygiene, Pesticide worker protection, Heat stress prevention, Electrical safety]
+      cybersecurity_requirements: [Inventory climate and fertigation controllers, Segment control networks from office systems, Secure cloud dashboards with MFA, Configure alarms and manual override procedures]
+      regulations: [fsma-produce-safety, fifra, fsma-food-traceability, nist-csf-2]
+      sustainability_opportunities: [LED lighting, Water and nutrient recirculation, Biological pest control, Waste heat or renewable energy use]
+    sources: [fda-fsma, epa-pesticides, applied-insight-editorial]
+    related: ["segment:crop-production", "technology:controlled-environment-agriculture", "technology:smart-irrigation-controllers", "commodity:tomatoes", "commodity:lettuce", "safety:produce-safety", "industry:1114"]
+    last_verified: 2026-12-20
+
+  - slug: meat-poultry-processing-plant
+    name: Meat and poultry processing plants
+    category: Food manufacturing
+    summary: Plants that slaughter livestock or poultry and process carcasses into cuts, ground products and further processed foods under continuous federal inspection.
+    details:
+      purpose: Convert animals into safe, wholesome meat and poultry products for retail, food service and further processing.
+      economic_role: Processing plants are a concentrated link between many farms and national food distribution, so plant disruptions can quickly affect both livestock markets and food supply.
+      product_categories: [Fresh beef and pork cuts, Poultry parts, Ground products, Processed meats, By-products for rendering and pet food]
+      resource_requirements: [Steady livestock or poultry supply, Large workforce, Potable water, Refrigeration and electricity, Packaging, Cold chain transport]
+      workforce_roles: [Production line workers, Federal inspection personnel, Quality assurance and food safety staff, Maintenance and refrigeration technicians, Sanitation crews, Control system and IT staff]
+      manufacturing_functions: [Livestock receiving and humane handling, Slaughter and dressing, Chilling, Fabrication and grinding, Further processing and cooking, Packaging and shipping, Sanitation]
+      environmental_considerations: Plants use significant water and energy and manage wastewater, odors and by-products, often through rendering and on-site or municipal wastewater treatment.
+      safety_practices: [HACCP plans, Sanitation SOPs, Pathogen testing and verification, Humane handling, Ammonia refrigeration safety programs, Ergonomics and worker safety programs, Recall readiness]
+      cybersecurity_requirements: [Inventory PLCs and SCADA for refrigeration and production lines, Separate IT and OT networks, Keep offline backups of control configurations and ERP data, Exercise manual production and recordkeeping during outages, Monitor vendor remote access]
+      regulations: [fmia, ppia, nist-csf-2, nist-sp-800-82, isa-iec-62443, cisa-cpg, circia]
+      sustainability_opportunities: [Water reuse, Heat recovery from refrigeration, By-product valorization, Biogas from wastewater]
+    sources: [usda-fsis, nist-sp-800-82r3, cisa-stopransomware, applied-insight-editorial]
+    related: ["segment:food-manufacturing", "industry:3116", "safety:haccp", "safety:pathogen-reduction-meat-poultry", "technology:food-plant-scada", "technology:food-plant-plc", "incident:jbs-ransomware-2021", "incident:covid-19-meatpacking-2020", "REGULATED_BY regulation:fmia", "REGULATED_BY regulation:ppia"]
+    last_verified: 2026-12-20
+
+  - slug: dairy-processing-plant
+    name: Dairy processing plants
+    category: Food manufacturing
+    summary: Plants that receive raw milk and pasteurize, separate, culture or dry it into fluid milk, cheese, yogurt, butter, ice cream and dairy ingredients.
+    details:
+      purpose: Turn perishable raw milk into safe, shelf-stable or refrigerated dairy foods.
+      economic_role: Processing plants provide daily markets for dairy farms; because raw milk cannot be stored for long, plant outages ripple back to farms quickly.
+      product_categories: [Fluid milk, Cheese, Yogurt and cultured products, Butter, Ice cream, Milk powders and whey ingredients, Infant formula ingredients]
+      resource_requirements: [Daily raw milk supply, Steam, Refrigeration, Clean water, Cleaning chemicals, Packaging, Skilled operators]
+      workforce_roles: [Receiving and lab technicians, Pasteurizer and process operators, Cheesemakers, Sanitation staff, Quality assurance, Automation technicians]
+      manufacturing_functions: [Milk receiving and testing, Pasteurization, Separation and standardization, Culturing and fermentation, Evaporation and drying, Filling and packaging, Clean-in-place]
+      environmental_considerations: Plants manage high-strength wastewater, energy use for heating and cooling, and packaging waste.
+      safety_practices: [HACCP and preventive controls, Pasteurization verification records, Environmental monitoring for Listeria, Allergen control, Sanitation and clean-in-place verification]
+      cybersecurity_requirements: [Protect pasteurization and CIP control systems and their records, Segment OT networks, Keep golden backups of PLC programs, Monitor changes to recipes and setpoints, Rehearse manual operation and safe holding of product]
+      regulations: [fsma-pchf, fdca, fsma-intentional-adulteration, nist-csf-2, nist-sp-800-82, isa-iec-62443]
+      sustainability_opportunities: [Heat recovery from pasteurization, Water reclamation from milk solids, Whey utilization, Wastewater biogas]
+    sources: [fda-fsma, nist-sp-800-82r3, applied-insight-editorial]
+    related: ["segment:food-manufacturing", "industry:3115", "commodity:dairy-milk", "technology:clean-in-place-systems", "safety:environmental-monitoring-listeria", "journey:milk-farm-to-fridge", "incident:infant-formula-shortage-2022"]
+    last_verified: 2026-12-20
+
+  - slug: produce-packinghouse
+    name: Produce packinghouses
+    category: Food manufacturing
+    summary: Facilities that receive harvested fruits and vegetables, then wash, sort, grade, cool and pack them for shipment to retailers and food service.
+    details:
+      purpose: Prepare fresh produce for market while preserving quality and reducing contamination risk.
+      economic_role: Packinghouses consolidate crops from growers and are often the point where produce is labeled and lot-coded for traceability.
+      product_categories: [Leafy greens, Tomatoes, Apples, Citrus, Berries, Melons and other fresh produce]
+      resource_requirements: [Clean water for washing, Refrigeration and forced-air cooling, Packaging, Seasonal labor, Refrigerated trucking]
+      workforce_roles: [Sorters and packers, Quality inspectors, Food safety coordinators, Cooler and forklift operators, Maintenance staff]
+      manufacturing_functions: [Receiving, Washing and sanitizing, Sorting and grading, Cooling, Packing and labeling, Lot coding and shipping]
+      environmental_considerations: Packinghouses manage water use, wash water treatment, culls and packaging waste.
+      safety_practices: [Agricultural water and wash water management, Sanitation of food contact surfaces, Worker hygiene, Environmental monitoring, Traceability records]
+      cybersecurity_requirements: [Back up traceability and shipping records, Protect label and lot-code systems from unauthorized changes, Secure optical sorter and cooling controls, Have manual labeling procedures]
+      regulations: [fsma-produce-safety, fsma-pchf, fsma-food-traceability, paca, nist-csf-2]
+      sustainability_opportunities: [Wash water recycling, Efficient cooling, Diverting culls to feed or compost, Recyclable packaging]
+    sources: [fda-fsma, usda-ams, applied-insight-editorial]
+    related: ["segment:crop-production", "safety:produce-safety", "safety:food-traceability", "technology:traceability-systems", "journey:salad-field-to-bowl", "incident:jensen-farms-listeria-2011", "incident:dole-ransomware-2023"]
+    last_verified: 2026-12-20
+
+  - slug: flour-mill
+    name: Flour mills
+    category: Food manufacturing
+    summary: Mills that clean, condition and grind wheat and other grains into flour and milling by-products for bakeries, food manufacturers and animal feed.
+    details:
+      purpose: Convert grain into consistent flour products to buyer specifications.
+      economic_role: Flour mills sit between grain handling and the bakery and food manufacturing industries.
+      product_categories: [Wheat flour, Semolina, Whole grain flours, Millfeed by-products]
+      resource_requirements: [Wheat and other grains, Electricity for roller mills and pneumatics, Bulk rail and truck logistics, Packaging, Laboratory testing]
+      workforce_roles: [Millers, Quality and lab technicians, Packing operators, Maintenance technicians, Logistics staff]
+      manufacturing_functions: [Grain receiving and cleaning, Tempering, Roller milling and sifting, Blending and enrichment, Bulk loading and packing]
+      environmental_considerations: Mills control dust emissions and energy use.
+      safety_practices: [Combustible dust control and housekeeping, Explosion protection measures, Lockout of machinery, Food safety preventive controls, Pest management]
+      cybersecurity_requirements: [Inventory mill control systems, Separate control from business networks, Back up recipes and blending setpoints, Monitor for unauthorized changes]
+      regulations: [fsma-pchf, fsma-pcaf, fdca, nist-csf-2, nist-sp-800-82]
+      sustainability_opportunities: [Energy-efficient motors and drives, By-product use in animal feed, Bulk packaging reduction]
+    sources: [osha-grain, fda-fsma, applied-insight-editorial]
+    related: ["segment:food-manufacturing", "industry:3112", "commodity:wheat", "safety:grain-handling-safety", "journey:bread-wheat-to-loaf", "incident:imperial-sugar-dust-explosion-2008"]
+    last_verified: 2026-12-20
+
+  - slug: beverage-plant
+    name: Beverage plants
+    category: Food manufacturing
+    summary: Plants that blend, carbonate, brew or ferment and package soft drinks, juices, bottled water, beer and other beverages.
+    details:
+      purpose: Produce consistent, safe beverages at high speed and package them for distribution.
+      economic_role: Beverage plants are major buyers of sweeteners, fruit concentrates, grains, packaging and food-grade carbon dioxide.
+      product_categories: [Soft drinks, Juices, Bottled water, Beer, Other fermented beverages]
+      resource_requirements: [Water, Sweeteners and ingredients, Food-grade CO2, Packaging, Electricity and steam, Distribution fleet]
+      workforce_roles: [Process and filling line operators, Brewers, Quality technicians, Sanitation staff, Automation technicians, Warehouse staff]
+      manufacturing_functions: [Water treatment, Ingredient blending or brewing, Pasteurization, Carbonation, Filling and packaging, Clean-in-place, Warehousing]
+      environmental_considerations: Water efficiency, wastewater and packaging are central environmental topics for beverage manufacturing.
+      safety_practices: [Preventive controls and HACCP, Water quality monitoring, CO2 handling safety, Glass and foreign material control, Sanitation]
+      cybersecurity_requirements: [Protect batch and filling line controls, Segment OT networks, Back up recipes and PLC programs, Monitor remote vendor access]
+      regulations: [fsma-pchf, fdca, fsma-intentional-adulteration, nist-csf-2, isa-iec-62443]
+      sustainability_opportunities: [Water reuse, Lightweight and recycled packaging, Heat recovery, Spent grain use as feed]
+    sources: [fda-fsma, nist-sp-800-82r3, applied-insight-editorial]
+    related: ["segment:beverage-manufacturing", "industry:3121", "material:food-grade-co2", "material:packaging", "technology:clean-in-place-systems", "journey:orange-juice-grove-to-glass"]
+    last_verified: 2026-12-20
+
+  - slug: cold-storage-warehouse
+    name: Cold storage warehouses
+    category: Distribution and logistics
+    summary: Refrigerated and frozen warehouses that store perishable foods between producers, processors and distributors.
+    details:
+      purpose: Hold perishable food at controlled temperatures to preserve safety and quality.
+      economic_role: Cold storage buffers seasonal production and smooths supply for meat, dairy, frozen foods and produce.
+      product_categories: [Frozen foods, Meat and poultry, Dairy products, Fresh produce, Seafood]
+      resource_requirements: [Reliable electricity, Refrigeration systems, Backup power, Warehouse management systems, Trucking and rail access]
+      workforce_roles: [Warehouse operators, Refrigeration technicians, Inventory controllers, Transportation coordinators]
+      manufacturing_functions: [Receiving and temperature checks, Freezing and blast chilling, Storage, Order picking, Shipping]
+      environmental_considerations: Energy use and refrigerant management are major environmental topics.
+      safety_practices: [Cold chain temperature monitoring, Ammonia refrigeration safety, Cold stress protection for workers, Forklift safety, Sanitary transportation practices]
+      cybersecurity_requirements: [Protect warehouse management and temperature monitoring systems, Segment refrigeration controls, Maintain offline inventory records, Plan for manual temperature logging during outages]
+      regulations: [fsma-sanitary-transportation, fsma-food-traceability, fdca, nist-csf-2]
+      sustainability_opportunities: [Efficient refrigeration and insulation, Low-global-warming-potential refrigerants, Rooftop solar]
+    sources: [fda-fsma, applied-insight-editorial]
+    related: ["segment:cold-chain-logistics", "technology:cold-chain-monitoring", "technology:warehouse-management-systems", "safety:cold-chain-temperature-control", "guidance:cold-chain-redundancy", "material:refrigeration"]
+    last_verified: 2026-12-20
+
+  - slug: food-distribution-center
+    name: Food distribution centers
+    category: Distribution and logistics
+    summary: Large warehouses operated by wholesalers, retailers and food service distributors that assemble mixed orders for stores and restaurants.
+    details:
+      purpose: Receive products from many suppliers and deliver the right mix to each store or customer quickly.
+      economic_role: Distribution centers are the hubs of retail and food service supply chains; disruptions can empty shelves across a region.
+      product_categories: [Dry grocery, Refrigerated and frozen foods, Produce, Non-food grocery items]
+      resource_requirements: [Warehouse management systems, Truck fleet and drivers, Refrigeration, Electricity, Labor]
+      workforce_roles: [Selectors and loaders, Drivers, Inventory and transportation planners, Maintenance and IT staff]
+      manufacturing_functions: [Receiving, Put-away, Order selection, Loading and routing, Returns and recall handling]
+      environmental_considerations: Fleet emissions, refrigeration energy and packaging waste are the main environmental topics.
+      safety_practices: [Sanitary transportation, Cold chain monitoring, Recall execution procedures, Forklift and dock safety]
+      cybersecurity_requirements: [Protect warehouse, transportation and ordering systems with MFA and tested backups, Verify payment and banking changes, Plan manual dispatch procedures]
+      regulations: [fsma-sanitary-transportation, fsma-food-traceability, paca, nist-csf-2, cisa-cpg]
+      sustainability_opportunities: [Route optimization, Electric or alternative fuel fleets, Food donation of surplus]
+    sources: [fda-fsma, cisa-stopransomware, applied-insight-editorial]
+    related: ["segment:food-wholesale-distribution", "category:wholesale-distribution", "technology:warehouse-management-systems", "threat:ransomware", "threat:cargo-theft", "safety:recall-readiness"]
+    last_verified: 2026-12-20
+
+  - slug: grocery-store
+    name: Grocery stores
+    category: Retail and food service
+    summary: Supermarkets and other food retailers where most households buy food to prepare at home.
+    details:
+      purpose: Offer a wide range of food and household products to consumers.
+      economic_role: Grocery stores are the final link of the food-at-home supply chain and accept SNAP and WIC benefits.
+      product_categories: [Fresh produce, Meat and seafood, Dairy, Packaged foods, Prepared foods]
+      resource_requirements: [Frequent deliveries, Refrigeration, Electricity, Point-of-sale and payment systems, Staff]
+      workforce_roles: [Cashiers, Department managers, Stockers, Deli and bakery staff, Pharmacy staff]
+      manufacturing_functions: [Receiving and stocking, Food preparation in deli and bakery, Refrigerated display, Checkout and payments, Recall removal]
+      environmental_considerations: Refrigeration energy and refrigerant leaks, packaging and food waste are main topics.
+      safety_practices: [Retail food safety under the Food Code, Temperature control, Allergen labeling, Recall execution]
+      cybersecurity_requirements: [Protect payment systems, Segment POS and guest networks, Monitor refrigeration alarms, Plan offline checkout procedures]
+      regulations: [fdca, fsma-food-traceability, nist-csf-2]
+      sustainability_opportunities: [Food donation, Efficient refrigeration, Reduced packaging]
+    sources: [fda, applied-insight-editorial]
+    related: ["segment:grocery-retail", "category:food-retail", "technology:pos-ecommerce", "safety:recall-readiness"]
+    last_verified: 2026-12-20
+
+  - slug: restaurant-kitchen
+    name: Restaurant and institutional kitchens
+    category: Retail and food service
+    summary: Commercial kitchens in restaurants, schools, hospitals and other institutions that prepare and serve meals.
+    details:
+      purpose: Prepare safe meals for immediate consumption.
+      economic_role: Food service accounts for a large share of food spending and depends on frequent deliveries from distributors.
+      product_categories: [Prepared meals, Beverages]
+      resource_requirements: [Ingredients, Refrigeration and cooking equipment, Water, Trained staff, Ordering and payment systems]
+      workforce_roles: [Chefs and cooks, Food service managers, Servers, Dishwashers]
+      manufacturing_functions: [Receiving, Cold and dry storage, Preparation and cooking, Holding and serving, Cleaning]
+      environmental_considerations: Food waste, energy use and grease management are main topics.
+      safety_practices: [Food handler training, Time and temperature control, Allergen management, Handwashing, Cleaning and sanitizing]
+      cybersecurity_requirements: [Protect POS and online ordering accounts, Use MFA for supplier portals, Keep offline order procedures]
+      regulations: [fdca, nist-csf-2]
+      sustainability_opportunities: [Food waste reduction and composting, Efficient equipment]
+    sources: [fda, applied-insight-editorial]
+    related: ["segment:food-service", "category:food-service", "safety:allergen-control", "technology:pos-ecommerce"]
+    last_verified: 2026-12-20
+
+  - slug: ag-retail-input-dealer
+    name: Agricultural retail input dealers
+    category: Agricultural inputs
+    summary: Local retailers and cooperatives that store, blend and sell fertilizer, seed and crop protection products and often apply them for farmers.
+    details:
+      purpose: Supply farmers with inputs, agronomic advice and custom application services.
+      economic_role: Input dealers connect national fertilizer, seed and crop protection supply chains to individual farms.
+      product_categories: [Fertilizers, Seed, Crop protection products, Animal health products, Fuel]
+      resource_requirements: [Storage buildings and tanks, Application equipment, Trucks, Certified applicators, Agronomy software]
+      workforce_roles: [Agronomists, Certified applicators, Sales staff, Equipment operators, Location managers]
+      manufacturing_functions: [Receiving and storing inputs, Blending fertilizer, Custom application, Agronomic recommendations, Sales and delivery]
+      environmental_considerations: Dealers manage containment, spill prevention and stewardship of fertilizer and pesticide products.
+      safety_practices: [Secure storage of agrochemicals and fertilizer, Pesticide applicator certification, Spill prevention and containment, Emergency planning with local responders]
+      cybersecurity_requirements: [Protect agronomy and customer data, Secure accounts on precision ag platforms, Back up dispatch systems, Verify payment changes]
+      regulations: [fifra, nist-csf-2]
+      sustainability_opportunities: [Variable-rate application, 4R nutrient stewardship, Container recycling]
+    sources: [epa-pesticides, ers-fertilizer, applied-insight-editorial]
+    related: ["segment:agricultural-inputs", "category:farm-inputs-manufacturing", "material:nitrogen-fertilizer", "material:crop-protection-products", "material:seed", "guidance:agrochemical-and-fertilizer-storage-security", "technology:variable-rate-application", "incident:crystal-valley-ransomware-2021", "incident:west-fertilizer-2013"]
+    last_verified: 2026-12-20
+
+  - slug: export-grain-terminal
+    name: Export grain terminals
+    category: Distribution and logistics
+    summary: High-capacity port elevators that receive grain by rail, barge and truck and load it onto ocean vessels for export.
+    details:
+      purpose: Move large volumes of grain and oilseeds from inland supply chains to overseas buyers.
+      economic_role: Export terminals connect U.S. farms to world markets; their throughput influences prices received by farmers.
+      product_categories: [Corn, Soybeans, Wheat, Sorghum, Other bulk agricultural commodities]
+      resource_requirements: ["Rail, barge and road access", Deepwater berths, Electricity, Official grain inspection, Skilled workforce]
+      workforce_roles: [Terminal operators, Grain inspectors, Maintenance technicians, Logistics coordinators, Safety staff]
+      manufacturing_functions: [Unloading rail cars and barges, Inspection and weighing, Storage, Blending, Vessel loading]
+      environmental_considerations: Terminals manage dust, stormwater and energy use.
+      safety_practices: [Combustible dust control, Confined space and bin entry procedures, Lockout, Maritime safety]
+      cybersecurity_requirements: [Segment terminal control systems, Protect logistics and documentation systems, Monitor vendor access, Plan manual operations]
+      regulations: [bioterrorism-act-2002, nist-csf-2, nist-sp-800-82, cisa-cpg]
+      sustainability_opportunities: [Energy-efficient conveyors, Dust collection, Rail and barge efficiency]
+    sources: [osha-grain, usda-fas, applied-insight-editorial]
+    related: ["segment:food-wholesale-distribution", "facility:grain-elevator", "commodity:soybeans", "commodity:corn", "safety:grain-handling-safety"]
+    last_verified: 2026-12-20
+
+  - slug: food-bank
+    name: Food banks
+    category: Food assistance
+    summary: Nonprofit warehouses that collect donated and purchased food and distribute it to pantries, meal programs and people in need.
+    details:
+      purpose: Provide food to households facing food insecurity.
+      economic_role: Food banks link food donors, government commodity programs and community agencies.
+      product_categories: [Shelf-stable foods, Fresh produce, Refrigerated and frozen foods]
+      resource_requirements: [Warehouse space, Refrigeration, Trucks, Volunteers, Inventory systems]
+      workforce_roles: [Warehouse staff, Volunteers, Agency relations staff, Drivers]
+      manufacturing_functions: [Food sourcing, Receiving and sorting, Storage, Distribution to agencies, Disaster response]
+      environmental_considerations: Food rescue reduces food waste.
+      safety_practices: [Safe food handling, Temperature control, Recall monitoring, Volunteer training]
+      cybersecurity_requirements: [Protect client and donor data, Use MFA, Back up inventory systems]
+      regulations: [farm-bill, fdca, nist-csf-2]
+      sustainability_opportunities: [Food recovery, Efficient refrigeration, Route planning]
+    sources: [usda-fns, applied-insight-editorial]
+    related: ["segment:food-assistance", "category:food-assistance-network", "guidance:emergency-food-distribution"]
+    last_verified: 2026-12-20

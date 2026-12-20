@@ -1,0 +1,238 @@
+# Source registry, dataset registry and metric definitions for the Food and Agriculture Intelligence Atlas (Sector 10).
+# Every statistical observation and every content record must reference a slug defined here
+# (content files may define additional sources in their own top-level `sources:` list).
+# Access methods and URLs were checked from the authoring environment on 2026-12-20 unless a note says otherwise.
+sources:
+  # ---- USDA statistical and economic sources
+  - {slug: ers-food-dollar, name: Food Dollar Series, publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/food-dollar", license: U.S. Government work (public domain), access_method: bulk_download, notes: "Nominal machine-readable CSV (release November 2026, years 2007-2025). Downloaded keyless on 2026-12-20."}
+  - {slug: ers-farm-income, name: Farm Income and Wealth Statistics, publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics", license: U.S. Government work (public domain), access_method: bulk_download, notes: "U.S. and state-level CSV release with data as of December 2, 2026. Downloaded keyless on 2026-12-20."}
+  - {slug: ers-food-security, name: Food Security in the U.S. - Key Statistics and Graphics, publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics", license: U.S. Government work (public domain), access_method: bulk_download, notes: "Trend and state workbooks behind the key statistics page (CPS Food Security Supplement through 2024)."}
+  - {slug: ers-food-expenditure, name: Food Expenditure Series, publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/food-expenditure-series", license: U.S. Government work (public domain), access_method: bulk_download}
+  - {slug: ers-food-price-outlook, name: Food Price Outlook, publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/food-price-outlook", license: U.S. Government work (public domain), access_method: bulk_download, notes: "Registered; forecasts are not ingested (the Atlas stores observations, not forecasts, except where a source flags a forecast year explicitly)."}
+  - {slug: ers-fatus, name: Foreign Agricultural Trade of the United States (FATUS), publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/foreign-agricultural-trade-of-the-united-states-fatus", license: U.S. Government work (public domain), access_method: manual, notes: "Registered, not ingested. The trade module uses FAOSTAT trade data instead."}
+  - {slug: ers-ag-food-statistics, name: "Ag and Food Statistics: Charting the Essentials", publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/ag-and-food-statistics-charting-the-essentials", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ers-fertilizer, name: Fertilizer Use and Price, publisher: "USDA Economic Research Service", url: "https://www.ers.usda.gov/data-products/fertilizer-use-and-price", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fns-snap, name: "SNAP Data Tables", publisher: "USDA Food and Nutrition Service", url: "https://www.fns.usda.gov/pd/supplemental-nutrition-assistance-program-snap", license: U.S. Government work (public domain), access_method: bulk_download, notes: "National annual summary workbook (data as of December 11, 2026)."}
+  - {slug: nass-quickstats, name: Quick Stats database, publisher: "USDA National Agricultural Statistics Service", url: "https://quickstats.nass.usda.gov/", license: U.S. Government work (public domain), access_method: api_key_required, notes: "The Quick Stats API requires a free key (verified 2026-12-20: a request with a placeholder key returned HTTP 401). The Census of Agriculture adapter is written but has not been run."}
+  - {slug: nass-census-ag, name: Census of Agriculture, publisher: "USDA National Agricultural Statistics Service", url: "https://www.nass.usda.gov/AgCensus/", license: U.S. Government work (public domain), access_method: api_key_required, notes: "Conducted every five years; most recent 2022. Accessed through Quick Stats (key required)."}
+  - {slug: usda, name: U.S. Department of Agriculture, publisher: U.S. Department of Agriculture, url: "https://www.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-aphis, name: Animal and Plant Health Inspection Service, publisher: U.S. Department of Agriculture, url: "https://www.aphis.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-aphis-hpai, name: Highly Pathogenic Avian Influenza detections and response, publisher: "USDA Animal and Plant Health Inspection Service", url: "https://www.aphis.usda.gov/livestock-poultry-disease/avian/avian-influenza", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-fsis, name: Food Safety and Inspection Service, publisher: U.S. Department of Agriculture, url: "https://www.fsis.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-ams, name: Agricultural Marketing Service, publisher: U.S. Department of Agriculture, url: "https://www.ams.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-ars, name: Agricultural Research Service, publisher: U.S. Department of Agriculture, url: "https://www.ars.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-nifa, name: National Institute of Food and Agriculture, publisher: U.S. Department of Agriculture, url: "https://www.nifa.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-fns, name: Food and Nutrition Service, publisher: U.S. Department of Agriculture, url: "https://www.fns.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-fas, name: Foreign Agricultural Service, publisher: U.S. Department of Agriculture, url: "https://www.fas.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-fsa, name: Farm Service Agency, publisher: U.S. Department of Agriculture, url: "https://www.fsa.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-rma, name: Risk Management Agency, publisher: U.S. Department of Agriculture, url: "https://www.rma.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-nrcs, name: Natural Resources Conservation Service, publisher: U.S. Department of Agriculture, url: "https://www.nrcs.usda.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usda-oce-wasde, name: World Agricultural Supply and Demand Estimates (WASDE), publisher: "USDA Office of the Chief Economist", url: "https://www.usda.gov/oce/commodity/wasde", license: U.S. Government work (public domain), access_method: manual, notes: "Registered, not ingested (monthly projections)."}
+  # ---- HHS / FDA / CDC
+  - {slug: fda, name: U.S. Food and Drug Administration - Food, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-fsma, name: FDA Food Safety Modernization Act (FSMA), publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/food-safety-modernization-act-fsma", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-food-defense, name: Food Defense, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-defense", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-recalls, name: "Recalls, Market Withdrawals, & Safety Alerts", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-outbreaks, name: Investigations of Foodborne Illness Outbreaks, publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/outbreaks-foodborne-illness/investigations-foodborne-illness-outbreaks", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-foodsafety, name: Food Safety, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/food-safety/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-outbreaks, name: Foodborne outbreak investigation notices, publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/foodborne-outbreaks/", license: U.S. Government work (public domain), access_method: manual}
+  # ---- Homeland security, sector partnership, international
+  - {slug: cisa-food-ag-sector, name: Food and Agriculture Sector, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/food-and-agriculture-sector", license: U.S. Government work (public domain), access_method: manual, notes: "Sector description quoted in the overview. The page refused automated requests from the authoring environment on 2026-12-20; the description is carried from the published sector profile and should be re-checked in a browser."}
+  - {slug: food-ag-isac, name: Food and Ag-ISAC, publisher: Food and Agriculture Information Sharing and Analysis Center, url: "https://www.foodandag-isac.org/", license: Website terms, access_method: manual}
+  - {slug: dhs-nipp, name: National Infrastructure Protection Plan (2013), publisher: U.S. Department of Homeland Security, url: "https://www.cisa.gov/resources-tools/resources/nipp-2013-partnering-critical-infrastructure-security-and-resilience", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: food-ag-ssp-2015, name: Food and Agriculture Sector-Specific Plan (2015), publisher: USDA / HHS / DHS, url: "https://www.cisa.gov/resources-tools/resources/food-and-agriculture-sector-specific-plan-2015", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fbi-ic3-ag-pin, name: "FBI Private Industry Notification: ransomware attacks on agricultural cooperatives (2022)", publisher: Federal Bureau of Investigation, url: "https://www.ic3.gov/CSA/2022/220420-2.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fao, name: Food and Agriculture Organization of the United Nations, publisher: FAO, url: "https://www.fao.org/", license: CC BY 4.0 (most content), access_method: manual}
+  - {slug: faostat, name: FAOSTAT, publisher: Food and Agriculture Organization of the United Nations, url: "https://www.fao.org/faostat/en/", license: CC BY 4.0, access_method: bulk_download, notes: "Bulk files from bulks-faostat.fao.org (keyless). The interactive API host did not respond from the authoring environment on 2026-12-20."}
+  - {slug: codex, name: Codex Alimentarius, publisher: FAO/WHO Codex Alimentarius Commission, url: "https://www.fao.org/fao-who-codexalimentarius/en/", license: FAO/WHO terms (summarised only), access_method: manual}
+  - {slug: woah, name: World Organisation for Animal Health (WOAH), publisher: WOAH, url: "https://www.woah.org/", license: WOAH terms, access_method: manual}
+  - {slug: ifpri, name: International Food Policy Research Institute, publisher: IFPRI, url: "https://www.ifpri.org/", license: Website terms, access_method: manual}
+  - {slug: gfsi, name: Global Food Safety Initiative, publisher: The Consumer Goods Forum, url: "https://mygfsi.com/", license: Website terms (summarised only), access_method: manual}
+  - {slug: iso-22000, name: ISO 22000 Food safety management systems, publisher: ISO, url: "https://www.iso.org/standard/65464.html", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: epa-pesticides, name: Pesticides, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/pesticides", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-ag, name: Agriculture and the environment, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/agriculture", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: osha-grain, name: Grain Handling, publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/grain-handling", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: osha-ag, name: Agricultural Operations, publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/agricultural-operations", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-gov, name: Congress.gov, publisher: Library of Congress, url: "https://www.congress.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: federal-register, name: Federal Register, publisher: Office of the Federal Register, url: "https://www.federalregister.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr, name: Electronic Code of Federal Regulations, publisher: U.S. Government Publishing Office / Office of the Federal Register, url: "https://www.ecfr.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: gnss-pnt, name: "Positioning, navigation and timing resilience resources", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/risk-management/positioning-navigation-and-timing", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: census-ecn, name: Economic Census, publisher: U.S. Census Bureau, url: "https://www.census.gov/programs-surveys/economic-census.html", license: U.S. Government work (public domain), access_method: api_key_required, notes: "The Census Data API requires a free API key (verified 2026-12-14: keyless requests are redirected to missing_key.html)."}
+  - {slug: census-cbp, name: County Business Patterns, publisher: U.S. Census Bureau, url: "https://www.census.gov/programs-surveys/cbp.html", license: U.S. Government work (public domain), access_method: bulk_download, notes: "State and U.S. complete files downloaded from www2.census.gov/programs-surveys/cbp/datasets/."}
+  - {slug: census-naics, name: North American Industry Classification System (2022), publisher: U.S. Census Bureau, url: "https://www.census.gov/naics/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: census-trade, name: U.S. International Trade Data, publisher: U.S. Census Bureau, url: "https://www.census.gov/foreign-trade/index.html", license: U.S. Government work (public domain), access_method: api_key_required}
+  - {slug: bls-ppi, name: Producer Price Index, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ppi/", license: U.S. Government work (public domain), access_method: api, notes: "BLS Public Data API v1 (no key; 10-year window, 25 queries per day)."}
+  - {slug: bls-ces, name: Current Employment Statistics, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ces/", license: U.S. Government work (public domain), access_method: api}
+  - {slug: bea-io, name: Input-Output Accounts, publisher: U.S. Bureau of Economic Analysis, url: "https://www.bea.gov/data/industries/input-output-accounts-data", license: U.S. Government work (public domain), access_method: api_key_required}
+  - {slug: usda-nass, name: National Agricultural Statistics Service, publisher: U.S. Department of Agriculture, url: "https://www.nass.usda.gov/", license: U.S. Government work (public domain), access_method: api_key_required}
+  - {slug: eia, name: U.S. Energy Information Administration Open Data, publisher: U.S. Energy Information Administration, url: "https://www.eia.gov/opendata/", license: U.S. Government work (public domain), access_method: api_key_required}
+  - {slug: cisa-sectors, name: Critical Infrastructure Sectors, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-cpg, name: Cross-Sector Cybersecurity Performance Goals, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-ics, name: Industrial Control Systems resources, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/industrial-control-systems", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-stopransomware, name: StopRansomware Guide, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/stopransomware", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-csf-2, name: Cybersecurity Framework 2.0, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/cyberframework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-82r3, name: "SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-61, name: "SP 800-61, Incident Response Recommendations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: mitre-attack-ics, name: ATT&CK for ICS (defensive knowledge base), publisher: The MITRE Corporation, url: "https://attack.mitre.org/matrices/ics/", license: MITRE ATT&CK terms of use, access_method: manual}
+  - {slug: phmsa-hmr, name: Hazardous Materials Regulations, publisher: Pipeline and Hazardous Materials Safety Administration, url: "https://www.phmsa.dot.gov/hazmat", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fema-preparedness, name: National Preparedness, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/national-preparedness", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: usitc-dataweb, name: USITC DataWeb, publisher: U.S. International Trade Commission, url: "https://dataweb.usitc.gov/", license: U.S. Government work (public domain), access_method: account_required}
+  - {slug: un-comtrade, name: UN Comtrade, publisher: United Nations Statistics Division, url: "https://comtradeplus.un.org/", license: UN Comtrade terms of use, access_method: api_key_required}
+  - {slug: oecd, name: OECD Data Explorer, publisher: Organisation for Economic Co-operation and Development, url: "https://data-explorer.oecd.org/", license: OECD terms and conditions, access_method: api}
+  - {slug: openalex, name: OpenAlex, publisher: OurResearch, url: "https://openalex.org/", license: CC0, access_method: api, notes: "Keyless requests share a small daily budget per IP address; set OPENALEX_API_KEY for reliable use."}
+  - {slug: crossref, name: Crossref REST API, publisher: Crossref, url: "https://www.crossref.org/", license: "Metadata facts are not copyrightable; see Crossref terms", access_method: api}
+  - {slug: sec-edgar, name: EDGAR, publisher: U.S. Securities and Exchange Commission, url: "https://www.sec.gov/edgar", license: U.S. Government work (public domain), access_method: api}
+  - {slug: isa-62443, name: ISA/IEC 62443 series, publisher: International Society of Automation / IEC, url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: iso-27001, name: ISO/IEC 27001, publisher: ISO/IEC, url: "https://www.iso.org/standard/27001", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: iso-22301, name: ISO 22301, publisher: ISO, url: "https://www.iso.org/standard/75106.html", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: iso-14001, name: ISO 14001, publisher: ISO, url: "https://www.iso.org/standard/60857.html", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: iso-45001, name: ISO 45001, publisher: ISO, url: "https://www.iso.org/standard/63787.html", license: Copyrighted standard (summarised only), access_method: manual}
+  - {slug: us-atlas, name: "us-atlas (U.S. Census Bureau cartographic boundary files, pre-built TopoJSON)", publisher: Mike Bostock / U.S. Census Bureau, url: "https://github.com/topojson/us-atlas", license: ISC (data public domain), access_method: bulk_download}
+  - {slug: applied-insight-editorial, name: Applied Insight editorial content, publisher: Applied Insight, url: "", license: Educational content written for this platform, access_method: manual, notes: "Explanatory text written for the Atlas. Not a statistical source."}
+  - {slug: applied-insight-synthetic, name: Applied Insight synthetic data, publisher: Applied Insight, url: "", license: Fictional data, access_method: generated, notes: "Fictional networks and parameters used only by the Simulation Laboratory."}
+
+datasets:
+  - slug: ers-food-dollar
+    source: ers-food-dollar
+    name: ERS Food Dollar Series (nominal)
+    description: How each dollar U.S. consumers spend on domestically produced food is divided among 13 industry groups and four primary factors, overall and for 47 food and alcohol accounts.
+    methodology: "Parsed from the ERS machine-readable CSV. Kept: industry-group shares (cents per domestic food dollar) for every account; primary-factor shares and spending totals for the six top-level accounts; farm and marketing shares for every account. Million-dollar values converted to dollars."
+    limitations: "Model-based estimates from input-output accounts, not observed transactions. Cents are per domestic food dollar (imports are accounted separately). The 2011-based model series is not combined with earlier model vintages."
+    coverage: "United States, 2007-2025"
+    update_frequency: Annual
+  - slug: ers-farm-income
+    source: ers-farm-income
+    name: ERS Farm Income and Wealth Statistics (U.S. and states)
+    description: Cash receipts by commodity, net and gross farm income, government payments and production expenses for the United States and each state.
+    methodology: "Parsed from the ERS release CSV (data as of December 2, 2026); years 2000 onward; values published in $1,000 converted to dollars. The publication year is flagged as a forecast and the preceding year as an estimate subject to revision."
+    limitations: "Nominal dollars. State estimates are derived from survey and administrative data and are revised. Cash receipts are sales, not production value; a commodity's receipts are counted in the state of sale."
+    coverage: "United States and 50 states, 2000-2026 (2026 forecast)"
+    update_frequency: Three releases a year (February, September, December)
+  - slug: ers-food-security
+    source: ers-food-security
+    name: ERS household food security statistics
+    description: Prevalence of food insecurity and very low food security among U.S. households, nationally since 2001 and by state as three-year averages.
+    methodology: "Read from the ERS key statistics workbooks. National series 2001-2024; state averages 2022-2024 with margins of error and significance indicators preserved."
+    limitations: "Survey estimates (CPS Food Security Supplement) with sampling error. State figures are three-year averages and are not comparable to single-year national figures."
+    coverage: "United States 2001-2024; states and DC 2022-2024 average"
+    update_frequency: Annual (report each fall/winter)
+  - slug: ers-food-expenditure
+    source: ers-food-expenditure
+    name: ERS Food Expenditure Series (nominal, without taxes and tips)
+    description: Total U.S. food spending at home and away from home, and by selected outlet type.
+    methodology: "Parsed from the ERS CSV; selected outlet columns; million dollars converted to dollars."
+    limitations: "Nominal dollars; includes purchases by all purchasers (households, government, businesses). Outlet categories follow ERS definitions."
+    coverage: "United States, 1997 onward"
+    update_frequency: Annual
+  - slug: fns-snap-national
+    source: fns-snap
+    name: SNAP national participation and costs
+    description: Average monthly participation, average benefit per person, total benefits and total costs of the Supplemental Nutrition Assistance Program by federal fiscal year.
+    methodology: "Parsed from the FNS annual summary workbook; thousands of persons and millions of dollars converted."
+    limitations: "Fiscal years (October-September). FNS states all data are subject to revision. National totals only."
+    coverage: "United States, FY1969-FY2025"
+    update_frequency: Monthly updates to the latest year
+  - slug: faostat-crops-livestock
+    source: faostat
+    name: FAOSTAT crops and livestock production (United States)
+    description: Production, area harvested and yield for profiled crops; inventories, animals slaughtered or producing, and production of meat, milk, eggs and honey.
+    methodology: "U.S. rows from the FAOSTAT regional bulk file (Americas); FAO flags preserved; '1000 An' converted to head."
+    limitations: "FAO harmonises national data into international item definitions; some years are FAO estimates or imputations (see flag). For official U.S. series use USDA NASS."
+    coverage: "United States, 1961-2024"
+    update_frequency: Annual
+  - slug: faostat-trade-crops-livestock
+    source: faostat
+    name: FAOSTAT agricultural trade (United States)
+    description: Export and import values and quantities for food and non-food agricultural aggregates and selected products.
+    methodology: "U.S. rows from the FAOSTAT regional trade bulk file; 1000 USD converted to USD; years 1991 onward; flags preserved."
+    limitations: "FAO item definitions differ from U.S. HS-based and BICO groupings, so totals differ from USDA FAS/ERS figures. Values are nominal."
+    coverage: "United States, 1991-2024"
+    update_frequency: Annual
+  - slug: faostat-fertilizers-nutrient
+    source: faostat
+    name: FAOSTAT Fertilizers by Nutrient (United States)
+    description: Production, agricultural use, imports and exports of nitrogen, phosphate and potash, in tonnes of nutrient.
+    methodology: "U.S. rows from the FAOSTAT bulk download; flags preserved."
+    limitations: "Tonnes of nutrient, not product. Agricultural use is not apparent consumption. Some years estimated or imputed."
+    coverage: "United States, 1961-2024"
+    update_frequency: Annual
+  - slug: bls-food-series
+    source: bls-ppi
+    name: BLS food price indexes and food-industry employment
+    description: Consumer price indexes for food categories, producer price indexes for farm products, processed foods and agricultural chemicals, and employment in food manufacturing, food retail and food service.
+    methodology: "BLS Public Data API v1 (keyless), monthly values; CES employment converted from thousands to persons."
+    limitations: "Index levels (not prices); CPI is U.S. city average, not seasonally adjusted. API v1 returns at most ten years per request."
+    coverage: "United States, monthly, about 20 years"
+    update_frequency: Monthly
+  - slug: census-cbp-food-agriculture
+    source: census-cbp
+    name: County Business Patterns - food and agriculture industries
+    description: Establishments, mid-March employment and annual payroll for food and beverage manufacturing, agricultural support, fertilizer, food wholesale, cold storage, food retail and food service, by state.
+    methodology: "Official CBP complete files (U.S. and state); payroll converted from $1,000; cells not published by Census recorded as suppressed."
+    limitations: "Excludes crop and animal production (NAICS 111-112), self-employed and most government employment. Noise infusion applies. 2017 and 2022 use NAICS 2017; 2023 uses NAICS 2022."
+    coverage: "United States and states, 2017, 2022, 2023"
+    update_frequency: Annual
+  - slug: openalex-food-agriculture-works
+    source: openalex
+    name: OpenAlex research works on food and agriculture
+    description: Bibliographic metadata for highly cited works under fixed food and agriculture queries.
+    methodology: "OpenAlex works API, fixed queries, ranked by citations."
+    limitations: "Automated selection; inclusion is not an endorsement."
+    coverage: "Works published 2005 onward"
+    update_frequency: On demand
+  - slug: nass-census-agriculture-states
+    source: nass-census-ag
+    name: Census of Agriculture state summary (farms, land in farms, market value of products sold)
+    description: Planned state-level Census of Agriculture indicators.
+    methodology: "Adapter written for the Quick Stats API (atlas ingest nass-census); requires ATLAS_NASS_API_KEY."
+    limitations: "Not loaded: no API key was available in the authoring environment."
+    coverage: "Planned: United States and states, 2017 and 2022"
+    update_frequency: Every five years
+
+metrics:
+  # Food dollar
+  - {slug: food-dollar-industry-share, name: Food dollar share by industry group, unit: cents per domestic food dollar, domain: economic, definition: "Cents of each dollar spent on domestically produced food (or on one food account) that pay for value added by an industry group.", methodology: "ERS Food Dollar 'industry group bill' (Ag-FEDS input-output model).", limitations: "Model-based. Shares within an account sum to 100 subject to rounding."}
+  - {slug: food-dollar-factor-share, name: Food dollar share by industry group and primary factor, unit: cents per domestic food dollar, domain: economic, allows_negative: true, definition: "Cents of the food dollar paid to salaries and benefits, property income, output taxes or imported inputs within an industry group.", methodology: "ERS Food Dollar 'industry group by primary factor'.", limitations: "Model-based; top-level accounts only in the Atlas. Output taxes are net of subsidies, so they can be negative (ERS reports negative net output taxes for the crops industry group in many years)."}
+  - {slug: food-dollar-farm-share, name: Farm share of the food dollar, unit: cents per domestic food dollar, domain: economic, definition: "Cents of each domestic food dollar that farm establishments receive from sales of raw food commodities (the farm value).", methodology: "ERS Food Dollar 'marketing bill'.", limitations: "Farm share is not farm profit; farms also buy inputs from other industries."}
+  - {slug: food-dollar-marketing-share, name: Marketing share of the food dollar, unit: cents per domestic food dollar, domain: economic, definition: "Cents of each domestic food dollar paid for everything after the farm gate: processing, transport, wholesale, retail, food service and other services.", methodology: "ERS Food Dollar 'marketing bill'.", limitations: "Complement of the farm share."}
+  - {slug: food-dollar-spending, name: Food dollar spending base, unit: USD, domain: economic, definition: "Total, domestic and imported food (or alcohol) spending that the Food Dollar decomposes.", methodology: "ERS Food Dollar 'total spending' series; million dollars converted.", limitations: "Nominal; model-consistent totals differ slightly from the Food Expenditure Series."}
+  # Farm economy
+  - {slug: farm-cash-receipts, name: Farm cash receipts, unit: USD, domain: economic, definition: "Cash income received by farmers from marketing a commodity or group of commodities in a calendar year.", methodology: "ERS Farm Income and Wealth Statistics; $1,000 converted to dollars.", limitations: "Nominal. Receipts are sales, attributed to the state where sold; not a measure of production volume or profit."}
+  - {slug: net-farm-income, name: Net farm income, unit: USD, domain: economic, allows_negative: true, definition: "Gross farm income minus all production expenses, including non-cash items such as inventory change and capital consumption.", methodology: "ERS Farm Income and Wealth Statistics.", limitations: "Nominal; can be negative. Forecast years are flagged."}
+  - {slug: net-cash-farm-income, name: Net cash farm income, unit: USD, domain: economic, allows_negative: true, definition: "Gross cash income minus cash expenses.", methodology: "ERS Farm Income and Wealth Statistics.", limitations: "Nominal; can be negative. Forecast years are flagged."}
+  - {slug: gross-cash-farm-income, name: Gross cash farm income, unit: USD, domain: economic, definition: "Cash receipts from commodity sales, direct government payments and other farm-related cash income.", methodology: "ERS Farm Income and Wealth Statistics.", limitations: "Nominal."}
+  - {slug: farm-government-payments, name: Government payments to farmers, unit: USD, domain: economic, definition: "Total direct federal government payments to farm operators and landlords.", methodology: "ERS Farm Income and Wealth Statistics.", limitations: "Nominal; includes ad hoc and emergency programs, which vary sharply year to year."}
+  - {slug: farm-production-expenses, name: Farm production expenses, unit: USD, domain: economic, definition: "Expenses of farm production by category (seed, fertilizer, pesticides, feed, fuel, labor, interest and others) and in total.", methodology: "ERS Farm Income and Wealth Statistics, items including operator dwellings where ERS offers both.", limitations: "Nominal. Categories follow ERS definitions."}
+  # Consumer spending and prices
+  - {slug: food-expenditure, name: Food expenditure, unit: USD, domain: economic, definition: "Spending on food by all purchasers, by channel (at home / away from home) and outlet type, without taxes and tips.", methodology: "ERS Food Expenditure Series.", limitations: "Nominal."}
+  - {slug: consumer-price-index, name: Consumer price index, unit: index, domain: economic, definition: "CPI for All Urban Consumers (CPI-U), U.S. city average, 1982-84=100, not seasonally adjusted.", methodology: "BLS Consumer Price Index program.", limitations: "An index level, not a price; compare changes, not levels across categories."}
+  - {slug: producer-price-index, name: Producer price index, unit: index, domain: economic, definition: "Average change over time in selling prices received by domestic producers.", methodology: "BLS Producer Price Index program; base periods differ by series.", limitations: "Index levels are not comparable across series with different base periods; compare changes."}
+  - {slug: establishments, name: Establishments, unit: establishments, domain: economic, definition: "Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments.", methodology: "Counted by the source program for the stated reference year.", limitations: "CBP excludes crop and animal production; never mix programs in one trend."}
+  - {slug: employment, name: Employment, unit: employees, domain: economic, definition: "Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate.", methodology: "As published by the source.", limitations: "CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. Neither covers self-employed farm operators."}
+  - {slug: annual-payroll, name: Annual payroll, unit: USD, domain: economic, definition: "Total annual wages, salaries, bonuses and other compensation paid to employees.", methodology: "CBP publishes thousands of dollars; stored in dollars.", limitations: "Nominal dollars of the reference year. May include noise infusion."}
+  # Production
+  - {slug: agricultural-production, name: Production quantity, unit: tonnes, domain: production, definition: "Quantity produced in the calendar year: harvested crops, meat (bone-in carcass weight), raw milk, eggs in shell, honey.", methodology: "FAOSTAT crops and livestock products.", limitations: "FAO item definitions; estimated or imputed years are flagged."}
+  - {slug: area-harvested, name: Area harvested, unit: hectares, domain: production, definition: "Area from which a crop is gathered.", methodology: "FAOSTAT.", limitations: "Differs from area planted; double-cropped land counts twice."}
+  - {slug: crop-yield, name: Crop yield, unit: kilograms per hectare, domain: production, definition: "Production per unit of area harvested.", methodology: "FAOSTAT (production / area harvested).", limitations: "Ratio of FAO-harmonised figures."}
+  - {slug: livestock-inventory, name: Livestock inventory, unit: head, domain: production, definition: "Number of live animals on hand (FAO 'stocks').", methodology: "FAOSTAT; thousand head converted.", limitations: "Reference date follows the national source."}
+  - {slug: producing-animals, name: Animals slaughtered or producing, unit: head, domain: production, definition: "Animals slaughtered for meat, dairy cows milked, or hens laying in the year.", methodology: "FAOSTAT.", limitations: "Element differs by product: read the series label."}
+  - {slug: fertilizer-production, name: Fertilizer production (nutrient), unit: tonnes of nutrient, domain: production, definition: "Quantity of nutrient produced.", methodology: "FAOSTAT Fertilizers by Nutrient.", limitations: "Nutrient tonnes, not product tonnes."}
+  - {slug: fertilizer-agricultural-use, name: Fertilizer agricultural use (nutrient), unit: tonnes of nutrient, domain: production, definition: "Nutrient used in agriculture.", methodology: "FAOSTAT Fertilizers by Nutrient.", limitations: "Not apparent consumption."}
+  - {slug: fertilizer-imports, name: Fertilizer imports (nutrient), unit: tonnes of nutrient, domain: trade, definition: "Nutrient imported.", methodology: "FAOSTAT Fertilizers by Nutrient.", limitations: "Nutrient tonnes."}
+  - {slug: fertilizer-exports, name: Fertilizer exports (nutrient), unit: tonnes of nutrient, domain: trade, definition: "Nutrient exported.", methodology: "FAOSTAT Fertilizers by Nutrient.", limitations: "Nutrient tonnes."}
+  # Trade
+  - {slug: agricultural-export-value, name: Agricultural export value, unit: USD, domain: trade, definition: "Value of exports of an FAO agricultural item or aggregate.", methodology: "FAOSTAT trade; 1000 USD converted.", limitations: "Nominal; FAO definitions differ from USDA trade aggregates."}
+  - {slug: agricultural-import-value, name: Agricultural import value, unit: USD, domain: trade, definition: "Value of imports of an FAO agricultural item or aggregate.", methodology: "FAOSTAT trade; 1000 USD converted.", limitations: "Nominal; FAO definitions differ from USDA trade aggregates."}
+  - {slug: agricultural-export-quantity, name: Agricultural export quantity, unit: tonnes, domain: trade, definition: "Quantity exported.", methodology: "FAOSTAT trade.", limitations: "Product weight as traded."}
+  - {slug: agricultural-import-quantity, name: Agricultural import quantity, unit: tonnes, domain: trade, definition: "Quantity imported.", methodology: "FAOSTAT trade.", limitations: "Product weight as traded."}
+  # Food security and nutrition assistance
+  - {slug: food-insecurity-prevalence, name: Household food insecurity, unit: percent of households, domain: food_security, definition: "Share of households that were uncertain of having, or unable to acquire, enough food for all members at some time during the year because of insufficient money or other resources (low plus very low food security).", methodology: "USDA 18-item food security scale in the CPS Food Security Supplement, as published by ERS.", limitations: "Survey estimate with sampling error; state values are three-year averages."}
+  - {slug: very-low-food-security-prevalence, name: Very low food security, unit: percent of households, domain: food_security, definition: "Share of households in which eating patterns of one or more members were disrupted and food intake reduced at times during the year because of limited resources.", methodology: "As above.", limitations: "As above."}
+  - {slug: snap-participation, name: SNAP participation (average monthly), unit: persons, domain: food_security, definition: "Average monthly number of people receiving SNAP benefits in the fiscal year.", methodology: "FNS program data; thousands converted to persons.", limitations: "Fiscal years; subject to revision."}
+  - {slug: snap-average-benefit, name: SNAP average benefit per person, unit: USD per person per month, domain: food_security, definition: "Average monthly benefit per participant.", methodology: "FNS program data.", limitations: "Nominal; temporary pandemic-era emergency allotments raised FY2020-FY2023 values."}
+  - {slug: snap-benefits, name: SNAP total benefits, unit: USD, domain: food_security, definition: "Total value of SNAP benefits issued in the fiscal year.", methodology: "FNS program data; millions converted.", limitations: "Nominal."}
+  - {slug: snap-total-cost, name: SNAP total program cost, unit: USD, domain: food_security, definition: "Benefits plus the federal share of administrative and other program costs.", methodology: "FNS program data; millions converted.", limitations: "Nominal."}
+  # Census of Agriculture (adapter written; not loaded without a NASS key)
+  - {slug: farm-operations, name: Farms (Census of Agriculture), unit: farms, domain: economic, definition: "Number of farm operations: places from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year.", methodology: "USDA NASS Census of Agriculture.", limitations: "Not loaded in this database (requires a NASS API key)."}
+  - {slug: land-in-farms, name: Land in farms, unit: acres, domain: production, definition: "Acres operated by farms, including cropland, pasture and woodland.", methodology: "USDA NASS Census of Agriculture.", limitations: "Not loaded in this database (requires a NASS API key)."}
+  - {slug: market-value-ag-products-sold, name: Market value of agricultural products sold, unit: USD, domain: economic, definition: "Gross market value before taxes and production expenses of all agricultural products sold or removed from the place.", methodology: "USDA NASS Census of Agriculture.", limitations: "Not loaded in this database (requires a NASS API key)."}

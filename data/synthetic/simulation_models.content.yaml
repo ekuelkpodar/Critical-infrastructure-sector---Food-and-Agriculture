@@ -1,0 +1,74 @@
+table: simulation_models
+items:
+  - slug: supply-disruption
+    name: Supply interruption and recovery (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional food supply network loses part of its production for an uncertain time. Compare how reserve inventory, supplier diversification, spare capacity and recovery planning change service continuity.
+    details:
+      method: "Monte Carlo simulation over a daily inventory balance. Each run draws the disruption start, depth and duration and daily demand from probability distributions, then tracks inventory and unmet demand."
+      assumptions:
+        - One fictional product and one aggregate customer; demand is normally distributed around a constant mean.
+        - A disruption removes a share of primary production; diversified supply is unaffected.
+        - Recovery is linear over the recovery period; recovery planning shortens the drawn duration.
+        - No prices, no real farms or facilities, no specific food - quantities are abstract units.
+      outputs: [Service level (share of demand met), "Inventory trajectory with 5th-95th percentile band", Days with unmet demand, Time to recover inventory]
+      limitations: "Illustrative only. Real supply chains have contracts, logistics, substitution and market responses that are not modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: inventory-dynamics
+    name: Inventory and demand dynamics (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of a fictional distributor shows how ordering delays and demand shocks create inventory swings, and how ordering policy damps them.
+    details:
+      method: "System dynamics: two stocks (inventory and supply line) integrated with a fixed time step; orders follow an anchor-and-adjust rule."
+      assumptions:
+        - Deterministic; a single step change in demand.
+        - Orders arrive after a fixed delivery delay.
+        - The decision maker corrects a fraction of the inventory gap each day and may or may not account for orders already placed.
+      outputs: [Inventory over time, Orders placed versus demand, Peak-to-trough inventory swing, Unmet demand]
+      limitations: "A teaching model of the bullwhip effect, not a forecast."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: network-redundancy
+    name: Network redundancy and rerouting (network science)
+    category: Network science
+    summary: A randomly generated fictional supply network with farms, processors, distribution centres and stores. See how added redundancy changes the share of customers that stay connected when random links are interrupted.
+    details:
+      method: "Graph analysis with random link failures (percolation). Reachability from any supplier to each customer is evaluated across many random trials."
+      assumptions:
+        - The network is generated from the random seed; it resembles no real network.
+        - Failures are random and independent. The model does not rank, search for or optimise which links to remove.
+        - A customer is served if any path from any supplier remains.
+      outputs: [Share of customers served versus share of links interrupted, Comparison of baseline and added-redundancy networks, Network diagram]
+      limitations: "Connectivity only; capacities and flows are not modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: recovery-queue
+    name: Order backlog recovery (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: After an outage, a fictional food packaging line works through a backlog of orders. Explore how shifts, workforce availability and repair time affect how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): orders arrive at random, wait for a limited number of crews, and are processed; an outage halts processing for a period."
+      assumptions:
+        - Exponential inter-arrival and processing times.
+        - Workforce availability scales the number of crews.
+        - First-in, first-out processing.
+      outputs: [Backlog over time, Average and 95th percentile waiting time, Time until backlog returns to normal]
+      limitations: "A queueing illustration; it does not represent any real plant schedule."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: animal-disease-outbreak
+    name: Animal disease outbreak on fictional farms (stochastic network model)
+    category: Epidemic model
+    summary: A contagious animal disease enters one of many fictional farms linked by shared trucks, people and equipment. Compare how biosecurity, faster detection, movement controls and advance protection limit how many farms are affected.
+    details:
+      method: "Stochastic farm-level susceptible-infectious-controlled model on a random contact network, repeated over many Monte Carlo runs. Each day an infectious farm can infect its contacts; detected farms are placed under control and stop transmitting; movement controls start after the first detection."
+      assumptions:
+        - Farms are identical, fictional nodes on a randomly generated contact network.
+        - Transmission chance per contact is abstract and is not calibrated to any real pathogen or species.
+        - Detection delay is exponentially distributed around the chosen average.
+        - Biosecurity, movement controls and advance protection reduce transmission in simple proportional ways.
+      outputs: [Infectious farms over time with 5th-95th percentile band, Cumulative farms affected, Share of farms affected, Outbreak duration, Probability the outbreak stays very small]
+      limitations: "A teaching model of why early detection and biosecurity matter. It is not a forecast, does not represent any real disease, species, region or farm, and must not be used for response decisions."
+    sources: [applied-insight-synthetic, usda-aphis]
+    last_verified: 2026-12-20

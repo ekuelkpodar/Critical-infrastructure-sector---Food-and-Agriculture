@@ -1,0 +1,695 @@
+# Agricultural commodity profiles (Crops and Livestock modules). These are educational descriptions.
+# They state no statistics: production, area, yield, inventory, cash receipts and trade are served
+# from statistical_observations, keyed `commodity:<slug>`, and each value keeps its source, period
+# and dataset version. `faostat_items` and `ers_receipts` name the source series behind those keys.
+# Several FAOSTAT labels describe a different scope from the commodity's ERS receipts. For example,
+# FAOSTAT "Beef (cattle meat)" counts meat output, while ERS "Cattle and calves" counts cash receipts
+# for live animals. The page shows each series under its own label and never adds them together.
+table: commodities
+items:
+  # ------------------------------------------------------------------ grains and oilseeds
+  - slug: corn
+    name: Corn
+    category: Feed grains
+    commodity_type: crop
+    scientific_name: Zea mays
+    summary: The most widely planted U.S. field crop. Most of it goes to animal feed, ethanol and processed food ingredients rather than straight to the dinner plate.
+    faostat_items: ["Maize (corn)"]
+    ers_receipts: ["Corn"]
+    naics: ["111150"]
+    details:
+      what_it_is: A tall annual grass grown for its starchy kernels. Field corn (dent corn) dominates U.S. acreage; sweet corn and popcorn are separate, much smaller crops.
+      how_it_is_produced: Planted in spring and harvested in autumn with combines. It needs nitrogen fertilizer, weed and pest management and, in drier areas, irrigation. Harvested grain is dried and stored on farms or delivered to country elevators.
+      major_uses: [Livestock and poultry feed, Fuel ethanol (with distillers grains returned as feed), "Food and industrial products from wet and dry milling: starch, sweeteners, corn oil, meal", Exports]
+      value_chain: ["Seed, fertilizer and crop protection suppliers", Farm production and on-farm storage, Country and terminal elevators, "Feed mills, ethanol plants and corn processors", "Livestock producers, food manufacturers and export terminals"]
+      where_it_is_grown: Concentrated in the Midwestern Corn Belt, with production in most states.
+      risks_and_resilience: [Drought and heat during pollination, Fertilizer and fuel price swings, "Transport bottlenecks on rail, barge and the Mississippi River system", Pests and diseases such as corn rootworm and tar spot]
+      food_dollar_connection: Corn reaches consumers mostly indirectly, through meat, dairy, eggs and sweeteners, so a small share of a food dollar spent on those products traces back to the corn farm.
+    sources: [ers-farm-income, faostat, usda-nass, usda-ers, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "DEPENDS_ON_CATEGORY material:nitrogen-fertilizer", "DEPENDS_ON_CATEGORY material:seed", "DEPENDS_ON_CATEGORY material:crop-protection-products", "DEPENDS_ON_CATEGORY material:diesel-fuel", "SUPPLIES_CATEGORY material:animal-feed", "facility:grain-elevator", "facility:export-grain-terminal", "segment:crop-production", "journey:corn-field-to-everything", "commodity:soybeans"]
+    last_verified: 2026-12-20
+
+  - slug: soybeans
+    name: Soybeans
+    category: Oilseeds
+    commodity_type: crop
+    scientific_name: Glycine max
+    summary: A legume crushed into protein-rich meal for animal feed and oil for cooking, food processing and biofuel. It is one of the largest U.S. agricultural exports.
+    faostat_items: ["Soybeans"]
+    ers_receipts: ["Soybeans"]
+    naics: ["111110"]
+    details:
+      what_it_is: An annual legume whose seeds contain both protein and oil. As a legume, it fixes much of its own nitrogen with the help of soil bacteria.
+      how_it_is_produced: Usually grown in rotation with corn, planted in late spring and harvested in autumn. Beans are stored, then sold to crushers, exporters or food processors.
+      major_uses: ["Soybean meal for poultry, swine, dairy and aquaculture feed", "Soybean oil for cooking oils, margarine, processed foods and biodiesel or renewable diesel", "Whole-bean foods such as tofu, soy milk and edamame", Exports of whole beans]
+      value_chain: [Input suppliers, Farm production, Elevators and export terminals, Oilseed crushing plants, "Feed manufacturers, food manufacturers and biofuel producers"]
+      where_it_is_grown: Concentrated in the Midwest and the Mississippi Delta, overlapping heavily with corn.
+      risks_and_resilience: [Export market dependence and trade policy, Weather in key growing months, Diseases and pests such as soybean cyst nematode, River and rail logistics for exports]
+      food_dollar_connection: Like corn, soybeans reach most consumers indirectly through animal products and vegetable oil.
+    sources: [ers-farm-income, faostat, usda-nass, usda-fas, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "DEPENDS_ON_CATEGORY material:seed", "DEPENDS_ON_CATEGORY material:crop-protection-products", "SUPPLIES_CATEGORY material:animal-feed", "commodity:corn", "facility:export-grain-terminal", "segment:crop-production", "journey:corn-field-to-everything"]
+    last_verified: 2026-12-20
+
+  - slug: wheat
+    name: Wheat
+    category: Food grains
+    commodity_type: crop
+    scientific_name: Triticum aestivum and Triticum durum
+    summary: The main U.S. food grain, milled into flour for bread, pasta, baked goods and breakfast cereals. Classes such as hard red winter, soft red winter, hard red spring, white and durum suit different foods.
+    faostat_items: ["Wheat"]
+    ers_receipts: ["Wheat"]
+    naics: ["111140"]
+    details:
+      what_it_is: A cereal grass grown in winter varieties (sown in autumn, harvested the next summer) and spring varieties (sown in spring). Protein content and kernel hardness determine which foods each class suits.
+      how_it_is_produced: Often grown without irrigation on the Great Plains and in the Pacific Northwest. It is harvested by combine, stored in elevators and graded by class and quality.
+      major_uses: ["Flour for bread, rolls, tortillas, crackers and cakes", Durum semolina for pasta, Breakfast cereals, Exports, Some animal feed]
+      value_chain: [Input suppliers, Farm production, Country and terminal elevators, Flour mills, "Bakeries, pasta makers and cereal manufacturers", Retail and food service]
+      where_it_is_grown: Great Plains (winter wheat), Northern Plains (spring wheat and durum) and the Pacific Northwest (white wheat).
+      risks_and_resilience: [Drought and freeze damage, Global price competition, Diseases such as rusts and Fusarium head blight, Grain dust hazards in storage and milling]
+      food_dollar_connection: The farm share of a loaf of bread is small. Most of the retail price pays for milling, baking, packaging, transport and retailing.
+    sources: [ers-farm-income, faostat, usda-nass, usda-ers, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "facility:grain-elevator", "facility:flour-mill", "facility:export-grain-terminal", "segment:crop-production", "journey:bread-wheat-to-loaf", "DEPENDS_ON_CATEGORY material:nitrogen-fertilizer", "safety:grain-handling-safety"]
+    last_verified: 2026-12-20
+
+  - slug: rice
+    name: Rice
+    category: Food grains
+    commodity_type: crop
+    scientific_name: Oryza sativa
+    summary: A food grain grown in flooded fields. U.S. rice comes as long-grain, medium-grain and short-grain types, and a significant part of the crop is exported.
+    faostat_items: ["Rice (paddy)"]
+    ers_receipts: ["Rice"]
+    naics: ["111160"]
+    details:
+      what_it_is: A cereal grass usually grown in shallow standing water, harvested as rough (paddy) rice and milled to brown or white rice.
+      how_it_is_produced: Requires level fields, reliable water supply and levees. After harvest, rough rice is dried, stored and milled.
+      major_uses: [Table rice, "Processed foods, cereals and pet food", Brewing, Exports]
+      value_chain: [Input and water suppliers, Farm production, Dryers and storage, Rice mills, Food manufacturers, Retail and food service]
+      where_it_is_grown: The Mississippi Delta and Gulf Coast (mostly long-grain) and California's Sacramento Valley (mostly medium- and short-grain).
+      risks_and_resilience: [Water availability and drought restrictions, Export market competition, Energy costs for pumping and drying]
+      food_dollar_connection: Rice is sold with relatively little processing, so the farm's share of its retail price tends to be higher than for heavily processed foods.
+    sources: [ers-farm-income, faostat, usda-nass, usda-ers, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "DEPENDS_ON_CATEGORY material:irrigation-water", "segment:crop-production", "guidance:water-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: sorghum
+    name: Sorghum
+    category: Feed grains
+    commodity_type: crop
+    scientific_name: Sorghum bicolor
+    summary: A drought-tolerant grain used for animal feed, ethanol, exports and, increasingly, gluten-free foods.
+    faostat_items: ["Sorghum"]
+    ers_receipts: ["Sorghum"]
+    naics: ["111199"]
+    details:
+      what_it_is: A heat- and drought-tolerant cereal grass. Grain sorghum is harvested for seed; forage sorghum is cut for silage.
+      how_it_is_produced: Often grown where rainfall is too low or unreliable for corn. It is harvested by combine and handled like other grains.
+      major_uses: [Livestock feed, Fuel ethanol, Exports, Gluten-free flour and foods]
+      value_chain: [Input suppliers, Farm production, Elevators, "Feed mills, ethanol plants and exporters"]
+      where_it_is_grown: Mainly the central and southern Great Plains.
+      risks_and_resilience: [Export market concentration, Pests such as the sugarcane aphid]
+      food_dollar_connection: Sorghum reaches consumers mostly through livestock products and a growing range of specialty foods.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "SUPPLIES_CATEGORY material:animal-feed", "segment:crop-production", "guidance:drought-and-severe-weather"]
+    last_verified: 2026-12-20
+
+  - slug: barley
+    name: Barley
+    category: Feed grains
+    commodity_type: crop
+    scientific_name: Hordeum vulgare
+    summary: A small grain grown mainly for malting (beer and distilled spirits) and animal feed.
+    faostat_items: ["Barley"]
+    ers_receipts: ["Barley"]
+    naics: ["111199"]
+    details:
+      what_it_is: A cereal grass grown in cool climates. Malting barley must meet tight quality specifications; barley that misses them is sold as feed.
+      how_it_is_produced: Usually grown under contract with maltsters in the Northern Plains and Intermountain West.
+      major_uses: [Malt for brewing and distilling, Livestock feed, Food uses such as pearled barley]
+      value_chain: [Input suppliers, Farm production, Malt houses, Breweries and distilleries, Feed mills]
+      where_it_is_grown: Northern Plains, Idaho, Montana and the Pacific Northwest.
+      risks_and_resilience: [Quality downgrades from weather damage, Concentrated buyers]
+      food_dollar_connection: Most barley value reaches consumers through beverages, which ERS tracks separately from food in the food dollar.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "segment:beverage-manufacturing", "industry:3121", "segment:crop-production"]
+    last_verified: 2026-12-20
+
+  - slug: oats
+    name: Oats
+    category: Feed grains
+    commodity_type: crop
+    scientific_name: Avena sativa
+    summary: A small grain eaten as oatmeal and in cereals, and fed to horses and other livestock. The United States imports much of the oats it mills.
+    faostat_items: ["Oats"]
+    ers_receipts: ["Oats"]
+    naics: ["111199"]
+    details:
+      what_it_is: A cool-season cereal grass often grown as a rotation or cover crop.
+      how_it_is_produced: Grown in the northern states. Milling oats must meet quality standards for food use.
+      major_uses: [Oatmeal and breakfast cereals, Oat flour and oat-based drinks, Animal feed, Cover crop and forage]
+      value_chain: [Farm production, Elevators, Oat millers, Cereal and food manufacturers]
+      where_it_is_grown: Upper Midwest and Northern Plains.
+      risks_and_resilience: [Reliance on imports for milling supplies, Small domestic acreage]
+      food_dollar_connection: Breakfast cereals carry high processing, packaging and marketing costs, so the oat farmer's share of the price is small.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "segment:crop-production", "industry:3112"]
+    last_verified: 2026-12-20
+
+  - slug: cotton
+    name: Cotton
+    category: Fiber and oilseed
+    commodity_type: crop
+    scientific_name: Gossypium hirsutum and Gossypium barbadense
+    summary: Grown mainly for fiber, but cottonseed is also a food and feed product. Cottonseed oil is used in cooking, and cottonseed meal and hulls feed dairy cattle.
+    faostat_items: ["Seed cotton", "Cotton lint (trade)"]
+    ers_receipts: ["Cotton"]
+    naics: ["111920"]
+    details:
+      what_it_is: A shrubby plant whose seed bolls produce lint fiber. Upland cotton dominates; extra-long-staple Pima cotton is grown in the West.
+      how_it_is_produced: Harvested mechanically, then ginned to separate lint from seed. Lint goes to textile mills, many of them overseas; seed goes to crushers and dairies.
+      major_uses: [Textile fiber, Cottonseed oil, Cottonseed meal and whole seed for cattle feed]
+      value_chain: [Input suppliers, Farm production, Cotton gins, "Warehouses and merchants", "Textile mills (largely export) and cottonseed crushers"]
+      where_it_is_grown: The Southern states from the Carolinas to Texas, plus Arizona and California.
+      risks_and_resilience: [Heavy export dependence, Drought in West Texas, Pest pressure]
+      food_dollar_connection: Only the cottonseed portion enters the food system, as vegetable oil and dairy feed.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1119", "SUPPLIES_CATEGORY material:animal-feed", "segment:crop-production", "commodity:dairy-milk"]
+    last_verified: 2026-12-20
+
+  - slug: hay
+    name: Hay and forage
+    category: Forage
+    commodity_type: crop
+    scientific_name: null
+    summary: Dried grasses and legumes such as alfalfa that feed cattle, horses, sheep and goats. It is a high-value crop that rarely appears on a grocery receipt.
+    faostat_items: []
+    ers_receipts: ["Hay"]
+    naics: ["111940"]
+    details:
+      what_it_is: Grass, alfalfa and other forages cut, dried and baled, or chopped for haylage and silage.
+      how_it_is_produced: Fields are cut several times a season. Hay is mostly used on the farm that grows it or sold locally, because it is bulky to transport; some alfalfa is exported.
+      major_uses: [Dairy cattle rations, Beef cow and calf feeding, Horse feed, Exports of alfalfa and grass hay]
+      value_chain: [Farm production, Local hay markets, "Dairies, ranches and stables"]
+      where_it_is_grown: Nationwide; alfalfa is important in the West, often irrigated.
+      risks_and_resilience: [Drought cuts supply and raises prices for livestock producers, Irrigation water competition in the West]
+      food_dollar_connection: Hay reaches consumers through milk, beef and lamb.
+    sources: [ers-farm-income, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1119", "SUPPLIES_CATEGORY material:animal-feed", "commodity:dairy-milk", "commodity:cattle", "guidance:drought-and-severe-weather"]
+    last_verified: 2026-12-20
+
+  - slug: peanuts
+    name: Peanuts
+    category: Oilseeds
+    commodity_type: crop
+    scientific_name: Arachis hypogaea
+    summary: A legume grown in the Southeast and used mostly for peanut butter, snacks and confectionery. Peanuts are one of the major food allergens.
+    faostat_items: ["Peanuts (in shell)"]
+    ers_receipts: ["Peanuts"]
+    naics: ["111992"]
+    details:
+      what_it_is: A legume whose pods develop underground. Varieties include runner, Virginia, Spanish and Valencia types.
+      how_it_is_produced: Dug, inverted to dry in the field, then picked, cleaned and stored before shelling.
+      major_uses: [Peanut butter, Snack and in-shell peanuts, Candy and baked goods, Peanut oil]
+      value_chain: [Farm production, Buying points and warehouses, Shellers, "Peanut butter, snack and confectionery manufacturers"]
+      where_it_is_grown: Georgia and the surrounding Southeastern states, plus Texas.
+      risks_and_resilience: ["Aflatoxin control during growing, drying and storage", Allergen management in manufacturing, Weather at harvest]
+      food_dollar_connection: Shelling, roasting and branded manufacturing account for much of the retail price.
+    sources: [ers-farm-income, faostat, usda-nass, fda, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1119", "safety:allergen-control", "incident:peanut-corporation-salmonella-2008", "segment:crop-production"]
+    last_verified: 2026-12-20
+
+  - slug: dry-beans
+    name: Dry beans
+    category: Pulses
+    commodity_type: crop
+    scientific_name: Phaseolus vulgaris
+    summary: Pinto, black, navy, kidney and other beans harvested dry. They are a low-cost protein source in many diets and in food assistance programmes.
+    faostat_items: ["Dry beans"]
+    ers_receipts: ["Dry beans"]
+    naics: ["111130"]
+    details:
+      what_it_is: Edible seeds of common bean plants, harvested when mature and dry.
+      how_it_is_produced: Grown in the northern states, harvested, cleaned and graded, then packaged dry or canned.
+      major_uses: [Packaged dry beans, Canned beans and refried beans, Exports, Food assistance commodities]
+      value_chain: [Farm production, Bean processors and elevators, Canners and packagers, Retail and food service]
+      where_it_is_grown: North Dakota, Michigan, Minnesota, Nebraska and other northern states.
+      risks_and_resilience: [Harvest weather, Small number of specialised processors]
+      food_dollar_connection: Dry packaged beans carry relatively little processing; canned beans carry more.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "segment:crop-production", "segment:food-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: canola
+    name: Canola
+    category: Oilseeds
+    commodity_type: crop
+    scientific_name: Brassica napus
+    summary: An oilseed bred from rapeseed to give an edible, low-erucic-acid oil. The meal is used as animal feed.
+    faostat_items: ["Rapeseed (canola)"]
+    ers_receipts: []
+    naics: ["111120"]
+    details:
+      what_it_is: A cool-season oilseed in the mustard family. "Canola" refers to varieties meeting specific quality standards for oil and meal.
+      how_it_is_produced: Grown mainly in North Dakota and other northern areas, harvested and crushed for oil and meal.
+      major_uses: [Cooking oil and food processing, Renewable diesel and biodiesel feedstock, Canola meal for feed]
+      value_chain: [Farm production, Crushing plants, Food and biofuel manufacturers]
+      where_it_is_grown: Mostly North Dakota, with smaller areas in the Pacific Northwest and Plains.
+      risks_and_resilience: [Competition with imported canola and oil, Biofuel policy shifts demand]
+      food_dollar_connection: Canola reaches consumers as cooking oil and as an ingredient.
+      data_note: ERS does not publish a separate canola cash-receipts series in the Farm Income tables loaded here, so that panel shows "not available".
+    sources: [faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1111", "segment:crop-production", "commodity:soybeans"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ fruits, vegetables, nuts
+  - slug: potatoes
+    name: Potatoes
+    category: Vegetables
+    commodity_type: crop
+    scientific_name: Solanum tuberosum
+    summary: The leading U.S. vegetable crop by volume. More are sold as frozen fries, chips and dehydrated products than as fresh table potatoes.
+    faostat_items: ["Potatoes"]
+    ers_receipts: ["Potatoes"]
+    naics: ["111211"]
+    details:
+      what_it_is: Starchy tubers grown from seed potatoes.
+      how_it_is_produced: Planted in spring, harvested in late summer and autumn, and kept in climate-controlled storage for months.
+      major_uses: [Frozen products such as fries, Chips and snacks, Fresh table potatoes, Dehydrated potatoes, Seed potatoes]
+      value_chain: [Certified seed growers, Farm production and storage, Packers and processors, "Retail, quick-service restaurants and exporters"]
+      where_it_is_grown: Idaho, Washington, Wisconsin and other northern states.
+      risks_and_resilience: [Storage diseases, Long-term contracts with processors, Pest and virus control in seed]
+      food_dollar_connection: For frozen fries sold through restaurants, food-service costs dominate the consumer price.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1112", "industry:3114", "segment:crop-production", "segment:food-service"]
+    last_verified: 2026-12-20
+
+  - slug: tomatoes
+    name: Tomatoes
+    category: Vegetables
+    commodity_type: crop
+    scientific_name: Solanum lycopersicum
+    summary: Grown both for the fresh market and for processing into paste, sauce and canned tomatoes. Imports supply much of the fresh market in winter.
+    faostat_items: ["Tomatoes"]
+    ers_receipts: ["Tomatoes"]
+    naics: ["111219"]
+    details:
+      what_it_is: A warm-season fruit grown as a vegetable. Processing varieties and fresh-market varieties are grown and handled very differently.
+      how_it_is_produced: Processing tomatoes are machine-harvested in large fields and trucked straight to canneries. Fresh tomatoes are often hand-picked, and some are grown in greenhouses.
+      major_uses: ["Paste, sauce, ketchup and canned tomatoes", Fresh market slicing tomatoes]
+      value_chain: [Seed and transplant suppliers, Farm production or greenhouse, Packinghouses or canneries, Distributors, Retail and food service]
+      where_it_is_grown: California for processing; Florida, California and greenhouses for fresh market.
+      risks_and_resilience: [Seasonal import dependence, Heat and water stress, Produce safety requirements]
+      food_dollar_connection: Processed tomato products carry significant manufacturing and packaging costs.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1112", "facility:greenhouse-cea", "facility:produce-packinghouse", "safety:produce-safety", "segment:crop-production"]
+    last_verified: 2026-12-20
+
+  - slug: lettuce
+    name: Lettuce and leafy greens
+    category: Vegetables
+    commodity_type: crop
+    scientific_name: Lactuca sativa
+    summary: Romaine, iceberg and leaf lettuce, often sold fresh-cut and bagged. Because they are eaten raw, leafy greens are a focus of produce safety work.
+    faostat_items: ["Lettuce and chicory"]
+    ers_receipts: ["Lettuce"]
+    naics: ["111219"]
+    details:
+      what_it_is: Cool-season leafy vegetables harvested by hand or machine.
+      how_it_is_produced: Production shifts seasonally between coastal California and the Arizona and southern California desert. Lettuce is cooled quickly after harvest, then packed in the field or processed into salad mixes.
+      major_uses: [Fresh heads, Packaged salads and fresh-cut products, Food service]
+      value_chain: [Seed suppliers, Farm production, Cooling and packing, Fresh-cut processors, Cold-chain distributors, Retail and food service]
+      where_it_is_grown: California and Arizona dominate, with seasonal and greenhouse production elsewhere.
+      risks_and_resilience: ["Microbial contamination risk from water, soil amendments or nearby animals", Cold-chain breaks, Labor availability at harvest]
+      food_dollar_connection: Packaged salads include substantial processing, packaging and cold-chain costs.
+    sources: [ers-farm-income, faostat, usda-nass, fda-outbreaks, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1112", "safety:produce-safety", "safety:cold-chain-temperature-control", "incident:romaine-ecoli-2018", "journey:salad-field-to-bowl", "segment:crop-production", "DEPENDS_ON_CATEGORY material:farm-labor"]
+    last_verified: 2026-12-20
+
+  - slug: apples
+    name: Apples
+    category: Fruit
+    commodity_type: crop
+    scientific_name: Malus domestica
+    summary: The leading U.S. tree fruit. Apples are sold fresh for months after harvest thanks to controlled-atmosphere storage, and are also processed into juice, sauce and slices.
+    faostat_items: ["Apples"]
+    ers_receipts: ["Apples"]
+    naics: ["111331"]
+    details:
+      what_it_is: Tree fruit grown in orchards that take years to come into full production.
+      how_it_is_produced: Hand-harvested in late summer and autumn, then packed or put into controlled-atmosphere storage that slows ripening.
+      major_uses: [Fresh fruit, Juice and cider, Applesauce and slices]
+      value_chain: [Nurseries, Orchards, Packinghouses and storage, Processors, Retail and exporters]
+      where_it_is_grown: Washington leads, followed by New York, Michigan, Pennsylvania and others.
+      risks_and_resilience: [Spring frost and hail, Harvest labor, Export market access]
+      food_dollar_connection: Fresh apples carry storage, packing and retail costs on top of the farm price.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1113", "facility:produce-packinghouse", "facility:cold-storage-warehouse", "segment:crop-production", "DEPENDS_ON_CATEGORY material:pollination-services"]
+    last_verified: 2026-12-20
+
+  - slug: oranges
+    name: Oranges
+    category: Fruit
+    commodity_type: crop
+    scientific_name: Citrus sinensis
+    summary: Florida oranges go mostly to juice; California oranges go mostly to the fresh market. Citrus greening disease has sharply reduced Florida production.
+    faostat_items: ["Oranges"]
+    ers_receipts: ["Oranges"]
+    naics: ["111310"]
+    details:
+      what_it_is: Citrus tree fruit grown in frost-free regions.
+      how_it_is_produced: Hand-harvested from groves; juice oranges go to processing plants, fresh oranges to packinghouses.
+      major_uses: [Orange juice, Fresh fruit]
+      value_chain: [Nurseries, Groves, Juice processors or packinghouses, Distributors, Retail]
+      where_it_is_grown: Florida and California, with smaller production in Texas and Arizona.
+      risks_and_resilience: ["Citrus greening (huanglongbing), spread by the Asian citrus psyllid", Hurricanes and freezes, Growing reliance on imported juice]
+      food_dollar_connection: Juice processing, packaging and distribution add significant cost.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1113", "journey:orange-juice-grove-to-glass", "threat:plant-pest-introduction", "segment:crop-production", "industry:3114"]
+    last_verified: 2026-12-20
+
+  - slug: grapes
+    name: Grapes
+    category: Fruit
+    commodity_type: crop
+    scientific_name: Vitis vinifera
+    summary: Grown for wine, raisins, juice and fresh table grapes, mostly in California. FAOSTAT trade figures for wine are kept as their own product series and are not attributed to grapes.
+    faostat_items: ["Grapes"]
+    ers_receipts: ["Grapes"]
+    naics: ["111332"]
+    details:
+      what_it_is: A vine fruit grown in vineyards for different end uses with different varieties.
+      how_it_is_produced: Wine grapes are crushed at wineries; raisin grapes are dried, often in the field; table grapes are hand-picked and cold-stored.
+      major_uses: [Wine, Raisins, Fresh table grapes, Juice and concentrate]
+      value_chain: [Nurseries, Vineyards, "Wineries, raisin packers or packinghouses", Distributors and retail]
+      where_it_is_grown: California dominates; Washington, New York and Oregon also produce wine and juice grapes.
+      risks_and_resilience: [Drought and water allocation, Wildfire smoke, Labor availability]
+      food_dollar_connection: Wine falls under beverages in ERS food-dollar accounts.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1113", "segment:beverage-manufacturing", "industry:3121", "segment:crop-production"]
+    last_verified: 2026-12-20
+
+  - slug: strawberries
+    name: Strawberries
+    category: Fruit
+    commodity_type: crop
+    scientific_name: Fragaria × ananassa
+    summary: A perishable, labor-intensive fruit picked by hand, cooled within hours and shipped through the cold chain.
+    faostat_items: ["Strawberries"]
+    ers_receipts: ["Strawberries"]
+    naics: ["111333"]
+    details:
+      what_it_is: A low-growing perennial grown as an annual crop for fresh and frozen markets.
+      how_it_is_produced: Harvested by hand into retail containers in the field, then rapidly cooled and shipped.
+      major_uses: [Fresh fruit, Frozen berries, Jams and ingredients]
+      value_chain: [Nurseries, Farms, Cooling facilities, Cold-chain distributors, Retail]
+      where_it_is_grown: California dominates, with Florida supplying the winter market.
+      risks_and_resilience: [Labor availability, Cold-chain dependence, Very short shelf life]
+      food_dollar_connection: Rapid cooling, cold transport and losses in distribution make up much of the retail price.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1113", "DEPENDS_ON_CATEGORY material:farm-labor", "DEPENDS_ON_CATEGORY material:refrigeration", "safety:cold-chain-temperature-control", "segment:cold-chain-logistics"]
+    last_verified: 2026-12-20
+
+  - slug: almonds
+    name: Almonds
+    category: Tree nuts
+    commodity_type: crop
+    scientific_name: Prunus dulcis
+    summary: A California tree nut whose bloom depends on honey bee pollination. Much of the crop is exported.
+    faostat_items: ["Almonds (in shell)", "Almonds, shelled (trade)"]
+    ers_receipts: ["Almonds"]
+    naics: ["111335"]
+    details:
+      what_it_is: A tree nut grown in irrigated orchards.
+      how_it_is_produced: Rented honey bee colonies pollinate the orchards in late winter. At harvest, machines shake the nuts from the trees; they dry on the ground, are swept up and hulled.
+      major_uses: [Snack nuts, Ingredients for confectionery and baking, Almond milk and butter, Exports]
+      value_chain: [Nurseries, Orchards, Beekeepers, Hullers and shellers, Processors and exporters]
+      where_it_is_grown: California's Central Valley.
+      risks_and_resilience: [Pollinator health, Water availability, Export market access]
+      food_dollar_connection: Almonds are sold both as a lightly processed snack and as an ingredient in manufactured foods.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1113", "DEPENDS_ON_CATEGORY material:pollination-services", "DEPENDS_ON_CATEGORY material:irrigation-water", "commodity:honey", "safety:allergen-control"]
+    last_verified: 2026-12-20
+
+  - slug: sugar-beets
+    name: Sugar beets
+    category: Sweeteners
+    commodity_type: crop
+    scientific_name: Beta vulgaris
+    summary: A root crop processed into refined sugar. Beets supply a large share of U.S.-produced sugar.
+    faostat_items: ["Sugar beet"]
+    ers_receipts: ["Sugar beets"]
+    naics: ["111991"]
+    details:
+      what_it_is: A beet variety with a high sucrose content.
+      how_it_is_produced: Grown under contract with grower-owned processing cooperatives. Beets are harvested in autumn, piled and processed through the winter.
+      major_uses: [Refined sugar, Beet pulp and molasses for feed]
+      value_chain: [Seed and input suppliers, Farms, Beet processing factories, Food manufacturers and retail]
+      where_it_is_grown: The Red River Valley of Minnesota and North Dakota, plus Idaho, Michigan and other northern states.
+      risks_and_resilience: [Storage losses in piles, Federal sugar policy, Concentrated processing]
+      food_dollar_connection: Sugar is an ingredient in many manufactured foods and beverages.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1119", "industry:3113", "commodity:sugarcane", "segment:crop-production"]
+    last_verified: 2026-12-20
+
+  - slug: sugarcane
+    name: Sugarcane
+    category: Sweeteners
+    commodity_type: crop
+    scientific_name: Saccharum officinarum (hybrids)
+    summary: A tropical grass crushed for raw sugar. It is grown in Florida, Louisiana and Texas.
+    faostat_items: ["Sugar cane"]
+    ers_receipts: ["Sugarcane"]
+    naics: ["111930"]
+    details:
+      what_it_is: A tall perennial grass that stores sucrose in its stalks.
+      how_it_is_produced: Harvested in autumn and winter and taken quickly to nearby raw sugar mills, then refined.
+      major_uses: [Raw and refined sugar, Molasses]
+      value_chain: [Farms, Raw sugar mills, Refineries, Food manufacturers]
+      where_it_is_grown: Florida, Louisiana and Texas.
+      risks_and_resilience: [Hurricanes, Combustible sugar dust in refining]
+      food_dollar_connection: Sugar reaches consumers mainly as an ingredient.
+    sources: [ers-farm-income, faostat, usda-nass, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1119", "industry:3113", "commodity:sugar-beets", "incident:imperial-sugar-dust-explosion-2008"]
+    last_verified: 2026-12-20
+
+  - slug: honey
+    name: Honey and pollination
+    category: Specialty
+    commodity_type: livestock
+    scientific_name: Apis mellifera
+    summary: Honey bees produce honey and, often more valuable, pollinate fruit, nut and seed crops. Beekeepers move colonies across the country to serve orchards.
+    faostat_items: ["Natural honey"]
+    ers_receipts: ["Honey"]
+    naics: ["112910"]
+    details:
+      what_it_is: Managed honey bee colonies kept for honey, beeswax and contract pollination.
+      how_it_is_produced: Commercial beekeepers move hives seasonally, for example to California almond orchards in late winter, then to other crops and honey-producing areas.
+      major_uses: [Honey, Beeswax, Crop pollination services]
+      value_chain: [Beekeepers, Growers renting colonies, Honey packers, Retail]
+      where_it_is_grown: Nationwide; migratory operations serve crops in many states.
+      risks_and_resilience: ["Colony losses from parasites such as Varroa mites, disease and forage loss", Pesticide exposure, Imported honey competition and adulteration]
+      food_dollar_connection: The value of pollination shows up in the crops bees pollinate rather than in honey sales.
+    sources: [ers-farm-income, faostat, usda-nass, usda-ars, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1129", "SUPPLIES_CATEGORY material:pollination-services", "commodity:almonds", "threat:economically-motivated-adulteration"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ livestock, poultry, dairy
+  - slug: cattle
+    name: Cattle and beef
+    category: Meat animals
+    commodity_type: livestock
+    scientific_name: Bos taurus
+    summary: Beef cattle move from cow-calf ranches to stocker operations and feedlots, then to packing plants. Cattle and calves are the largest single source of U.S. farm cash receipts in most years.
+    faostat_items: ["Cattle", "Beef (cattle meat, bone-in)", "Beef, boneless (trade)"]
+    ers_receipts: ["Cattle and calves"]
+    naics: ["112111", "112112"]
+    details:
+      what_it_is: Cattle raised for beef. The national cattle herd moves through multi-year cycles of expansion and liquidation.
+      how_it_is_produced: Calves are born on pasture-based cow-calf operations, grow on grass as stockers, and are usually finished on grain in feedlots before slaughter at federally inspected plants.
+      major_uses: [Beef cuts and ground beef, "Hides, tallow and other by-products", Dairy beef from cull dairy cows]
+      value_chain: [Cow-calf ranches, Stocker and backgrounding operations, Feedlots, Packing and processing plants, Distributors, Retail and food service]
+      where_it_is_grown: Cow-calf operations nationwide; feedlots concentrated in the Plains.
+      risks_and_resilience: [Drought reduces pasture and forces herd sales, Concentrated packing capacity, Foreign animal diseases such as foot-and-mouth disease, Feed costs]
+      biosecurity: Herd health programmes, movement records and USDA APHIS disease surveillance support early detection. Foot-and-mouth disease is absent from the United States and is a key preparedness focus.
+      food_dollar_connection: Beef carries packing, processing, distribution and retail or restaurant costs. The rancher's share of retail beef prices is higher than for most processed foods.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, usda-fsis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1121", "facility:feedlot", "facility:meat-poultry-processing-plant", "REGULATED_BY regulation:fmia", "DEPENDS_ON_CATEGORY material:animal-feed", "DEPENDS_ON_CATEGORY material:animal-health-products", "threat:animal-disease-introduction", "journey:burger-pasture-to-plate", "incident:jbs-ransomware-2021", "commodity:hay", "segment:animal-production", "industry:3116"]
+    last_verified: 2026-12-20
+
+  - slug: dairy-milk
+    name: Dairy (milk)
+    category: Livestock products
+    commodity_type: livestock
+    scientific_name: Bos taurus
+    summary: Dairy cows produce milk every day of the year, so dairy farms, haulers and processing plants run continuously. Milk becomes fluid milk, cheese, butter, yogurt, ice cream and dry ingredients.
+    faostat_items: ["Raw cow milk"]
+    ers_receipts: ["Dairy products (milk)"]
+    naics: ["112120"]
+    details:
+      what_it_is: Raw milk from dairy cows, sold by farmers, often through cooperatives, to processors.
+      how_it_is_produced: Cows are milked two or three times a day, sometimes by robotic milking systems. Milk is cooled in farm bulk tanks and collected by insulated tanker trucks.
+      major_uses: [Fluid milk, Cheese, Butter and cream, Yogurt and ice cream, Dry milk and whey ingredients]
+      value_chain: [Feed and genetics suppliers, Dairy farms, Milk haulers and cooperatives, Dairy processing plants, Distributors and retail]
+      where_it_is_grown: California, Wisconsin, Idaho, Texas, New York and many other states.
+      risks_and_resilience: ["Milk cannot be stored long on farms, so hauling or processing disruptions force milk dumping", Power outages affect milking and cooling, Federal milk marketing order pricing, Animal disease]
+      biosecurity: Herd health monitoring and on-farm biosecurity limit disease spread. Pasteurisation is the central food safety step for milk.
+      food_dollar_connection: Processing, packaging and refrigerated distribution add substantial cost, especially for cheese and branded products.
+    sources: [ers-farm-income, faostat, usda-nass, usda-ams, fda, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1121", "facility:dairy-farm", "facility:dairy-processing-plant", "technology:robotic-milking", "DEPENDS_ON_CATEGORY material:animal-feed", "DEPENDS_ON_CATEGORY material:electricity", "journey:milk-farm-to-fridge", "segment:animal-production", "industry:3115", "guidance:power-outage-planning"]
+    last_verified: 2026-12-20
+
+  - slug: hogs
+    name: Hogs and pork
+    category: Meat animals
+    commodity_type: livestock
+    scientific_name: Sus scrofa domesticus
+    summary: Pigs are raised mostly in specialised indoor operations, often under contract, and processed into fresh pork, ham, bacon and sausage. The United States is a major pork exporter.
+    faostat_items: ["Hogs (pigs)", "Pork (pig meat, bone-in)", "Pork, boneless (trade)"]
+    ers_receipts: ["Hogs"]
+    naics: ["112210"]
+    details:
+      what_it_is: Swine raised for meat through farrowing, nursery and finishing stages.
+      how_it_is_produced: Production is highly specialised and often integrated by contract. Biosecure barns house pigs by stage, and finished hogs go to large packing plants.
+      major_uses: [Fresh pork, "Ham, bacon and sausage", Exports, By-products]
+      value_chain: [Genetics and feed suppliers, "Sow, nursery and finishing operations", Packing plants, Processors, "Retail, food service and exporters"]
+      where_it_is_grown: Iowa, Minnesota, North Carolina, Illinois and other states.
+      risks_and_resilience: ["African swine fever has never been detected in the United States and is a top preparedness priority", Packing plant disruptions back up animals on farms, Export market access, Feed costs]
+      biosecurity: Strict entry protocols, shower-in and shower-out practices, truck washing and movement controls protect herds.
+      food_dollar_connection: Processing into ham, bacon and sausage adds manufacturing and marketing costs.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, usda-fsis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1122", "facility:swine-operation", "facility:meat-poultry-processing-plant", "REGULATED_BY regulation:fmia", "threat:animal-disease-introduction", "safety:on-farm-biosecurity", "incident:covid-19-meatpacking-2020", "segment:animal-production", "industry:3116"]
+    last_verified: 2026-12-20
+
+  - slug: broilers
+    name: Broilers (chicken)
+    category: Poultry
+    commodity_type: livestock
+    scientific_name: Gallus gallus domesticus
+    summary: Chickens raised for meat, mostly by contract growers for vertically integrated companies that own the birds, feed mills, hatcheries and processing plants.
+    faostat_items: ["Chickens (all)", "Chicken meat", "Chicken meat (trade)"]
+    ers_receipts: ["Broilers"]
+    naics: ["112320"]
+    details:
+      what_it_is: Meat-type chickens raised in climate-controlled houses for several weeks before processing.
+      how_it_is_produced: Integrators supply chicks and feed to contract growers, then process the birds in plants inspected by USDA FSIS.
+      major_uses: ["Whole birds, parts and deboned meat", Further-processed and prepared foods, Exports]
+      value_chain: [Breeder flocks and hatcheries, Feed mills, Contract grow-out farms, Processing plants, Distributors, Retail and food service]
+      where_it_is_grown: Concentrated in the Southeast, including Georgia, Arkansas, Alabama, North Carolina and Mississippi.
+      risks_and_resilience: [Highly pathogenic avian influenza, Heat stress and power failures in poultry houses, Feed cost and supply]
+      biosecurity: Controlled access to houses, dedicated clothing and footwear, wild bird and rodent control and flock monitoring.
+      food_dollar_connection: Chicken is often sold in further-processed or restaurant forms, where processing and food-service costs dominate.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, usda-fsis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1123", "facility:poultry-house", "facility:meat-poultry-processing-plant", "REGULATED_BY regulation:ppia", "threat:animal-disease-introduction", "incident:hpai-2022-present", "technology:animal-housing-environmental-controls", "journey:chicken-egg-to-entree", "segment:animal-production"]
+    last_verified: 2026-12-20
+
+  - slug: turkeys
+    name: Turkeys
+    category: Poultry
+    commodity_type: livestock
+    scientific_name: Meleagris gallopavo
+    summary: Turkeys are raised in barns and processed into whole birds, deli meat and ground turkey. Highly pathogenic avian influenza has hit turkey flocks hard.
+    faostat_items: ["Turkeys", "Turkey meat"]
+    ers_receipts: ["Turkeys"]
+    naics: ["112330"]
+    details:
+      what_it_is: Domestic turkeys raised for meat.
+      how_it_is_produced: Often grown under contract with integrators and processed in FSIS-inspected plants.
+      major_uses: [Whole birds, Deli meat, Ground turkey and parts]
+      value_chain: [Breeders and hatcheries, Grow-out farms, Processing plants, Retail and food service]
+      where_it_is_grown: Minnesota, North Carolina, Arkansas, Indiana and others.
+      risks_and_resilience: [Highly pathogenic avian influenza, Seasonal demand peaks at holidays]
+      biosecurity: The same core poultry biosecurity practices as broilers, with attention to wild bird contact.
+      food_dollar_connection: Deli and further-processed products carry substantial manufacturing costs.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1123", "facility:poultry-house", "REGULATED_BY regulation:ppia", "incident:hpai-2014-2015", "incident:hpai-2022-present", "threat:animal-disease-introduction"]
+    last_verified: 2026-12-20
+
+  - slug: eggs
+    name: Eggs
+    category: Poultry
+    commodity_type: livestock
+    scientific_name: Gallus gallus domesticus
+    summary: Table and breaking-stock eggs come from laying hens kept in large complexes. Avian influenza outbreaks that remove laying flocks have caused large, visible swings in retail egg prices.
+    faostat_items: ["Hen eggs in shell"]
+    ers_receipts: ["Chicken eggs"]
+    naics: ["112310"]
+    details:
+      what_it_is: Shell eggs for retail and food service, and eggs broken for liquid, frozen and dried egg products.
+      how_it_is_produced: Laying hens in conventional cage, enriched colony, cage-free or free-range systems. Eggs are washed, graded and packed, often on site.
+      major_uses: [Shell eggs, "Egg products for bakeries, food manufacturers and food service", "Hatching eggs (for broilers, a separate supply)"]
+      value_chain: [Breeders and pullet growers, Layer farms, Grading and packing, Egg products plants, Retail and food service]
+      where_it_is_grown: Iowa, Ohio, Indiana, Pennsylvania, Texas and others.
+      risks_and_resilience: [Highly pathogenic avian influenza can remove large flocks at once, Rebuilding a laying flock takes months, State cage-free requirements change housing]
+      biosecurity: Large layer complexes need rigorous biosecurity because one introduction can affect a very large number of birds.
+      food_dollar_connection: Eggs are lightly processed, so farm prices pass through to retail relatively quickly; the CPI eggs series shows this clearly.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, usda-ams, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1123", "facility:poultry-house", "REGULATED_BY regulation:epia", "incident:hpai-2022-present", "threat:animal-disease-introduction", "journey:chicken-egg-to-entree"]
+    last_verified: 2026-12-20
+
+  - slug: sheep-lambs
+    name: Sheep and lambs
+    category: Meat animals
+    commodity_type: livestock
+    scientific_name: Ovis aries
+    summary: A small U.S. livestock sector producing lamb, mutton and wool, much of it on western rangeland. Imports supply a large share of lamb consumed.
+    faostat_items: ["Sheep", "Sheep meat"]
+    ers_receipts: ["Sheep and lambs"]
+    naics: ["112410"]
+    details:
+      what_it_is: Sheep raised for meat and wool.
+      how_it_is_produced: Range flocks in the West and farm flocks elsewhere; lambs are finished on pasture or in feedlots.
+      major_uses: [Lamb and mutton, Wool]
+      value_chain: [Ranches and farm flocks, Feedlots, Packing plants, Retail and food service]
+      where_it_is_grown: Texas, California, Colorado, Wyoming and other western states.
+      risks_and_resilience: [Predation, Labor availability, Import competition]
+      biosecurity: Scrapie eradication and flock health programmes.
+      food_dollar_connection: Lamb is a small part of U.S. meat spending.
+      data_note: Some recent series for this commodity are missing in the source. Those years show as not available.
+    sources: [ers-farm-income, faostat, usda-nass, usda-aphis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1124", "REGULATED_BY regulation:fmia", "segment:animal-production"]
+    last_verified: 2026-12-20
+
+  - slug: aquaculture
+    name: Aquaculture
+    category: Aquaculture
+    commodity_type: aquaculture
+    scientific_name: null
+    summary: Farmed fish, shellfish and aquatic plants, including catfish, trout, salmon, oysters, clams and tilapia. Domestic aquaculture supplies a minority of U.S. seafood; much is imported.
+    faostat_items: []
+    ers_receipts: ["Aquaculture"]
+    naics: ["112511", "112512", "112519"]
+    details:
+      what_it_is: Raising aquatic animals and plants under controlled conditions in ponds, raceways, net pens, tanks or shellfish beds.
+      how_it_is_produced: Methods range from freshwater ponds and flow-through raceways to marine net pens, shellfish farms and land-based recirculating systems.
+      major_uses: [Food fish and shellfish, Baitfish and ornamental fish, Stock enhancement]
+      value_chain: [Hatcheries, Feed suppliers, Farms, Processing plants, Distributors, Retail and food service]
+      where_it_is_grown: Catfish in the Mississippi Delta and Alabama; trout in Idaho; shellfish along both coasts.
+      risks_and_resilience: [Water quality and oxygen management, Aquatic animal disease, Import competition, Power for aeration and pumping]
+      biosecurity: Aquatic animal health programmes, quarantine of new stock and water source management.
+      food_dollar_connection: Seafood is a small but growing part of food spending.
+    sources: [ers-farm-income, usda-nass, usda-aphis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1125", "commodity:catfish", "segment:aquaculture-fisheries", "DEPENDS_ON_CATEGORY material:animal-feed", "DEPENDS_ON_CATEGORY material:electricity"]
+    last_verified: 2026-12-20
+
+  - slug: catfish
+    name: Catfish
+    category: Aquaculture
+    commodity_type: aquaculture
+    scientific_name: Ictalurus punctatus (and hybrids)
+    summary: The largest U.S. aquaculture species by value in most years. Farm-raised catfish grow in freshwater ponds in the Mississippi Delta and Alabama.
+    faostat_items: []
+    ers_receipts: ["Catfish (aquaculture)"]
+    naics: ["112511"]
+    details:
+      what_it_is: Channel catfish and channel-blue hybrids raised for food.
+      how_it_is_produced: Fish are fed floating feed made largely from soybean meal and corn. Ponds are aerated, and fish are harvested live and trucked to processing plants.
+      major_uses: [Fresh and frozen fillets, Restaurant and retail seafood]
+      value_chain: [Hatcheries, Feed mills, Pond farms, Processing plants, Distributors, Retail and food service]
+      where_it_is_grown: Mississippi, Alabama, Arkansas and other Southern states.
+      risks_and_resilience: [Feed costs, Low oxygen events in hot weather, Imported competitor products]
+      biosecurity: Pond health monitoring and disease management.
+      food_dollar_connection: Processing and restaurant preparation add much of the cost.
+      regulatory_note: Siluriformes fish, including catfish, are inspected by USDA FSIS rather than FDA. This is a notable exception in seafood oversight.
+    sources: [ers-farm-income, usda-nass, usda-fsis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:1125", "commodity:aquaculture", "journey:catfish-pond-to-plate", "commodity:soybeans", "commodity:corn", "REGULATED_BY regulation:fmia", "segment:aquaculture-fisheries"]
+    last_verified: 2026-12-20

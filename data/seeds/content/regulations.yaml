@@ -1,0 +1,818 @@
+table: regulatory_documents
+# Food and Agriculture Sector (Sector 10) regulatory intelligence. Status information verified against
+# official agency pages and secondary reporting on 2026-12-20. Plain-language summaries only: no
+# standards text is reproduced. Nothing here is legal advice; applicability depends on the facts of
+# each operation and must be confirmed against the official text and with qualified counsel.
+sources:
+  - {slug: fda-fdca, name: "Federal Food, Drug, and Cosmetic Act (FD&C Act)", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/regulatory-information/laws-enforced-fda/federal-food-drug-and-cosmetic-act-fdc-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-fsma-full-text, name: Full Text of the Food Safety Modernization Act (FSMA), publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/full-text-food-safety-modernization-act-fsma", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-pchf-rule, name: "FSMA Final Rule for Preventive Controls for Human Food", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-preventive-controls-human-food", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-pcaf-rule, name: "FSMA Final Rule for Preventive Controls for Animal Food", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-preventive-controls-animal-food", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-produce-safety-rule, name: "FSMA Final Rule on Produce Safety", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-produce-safety", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-fsvp-rule, name: "FSMA Final Rule on Foreign Supplier Verification Programs (FSVP) for Importers of Food for Humans and Animals", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-foreign-supplier-verification-programs-fsvp-importers-food-humans-and-animals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-sanitary-transport-rule, name: "FSMA Final Rule on Sanitary Transportation of Human and Animal Food", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-sanitary-transportation-human-and-animal-food", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-ia-rule, name: "FSMA Final Rule for Mitigation Strategies to Protect Food Against Intentional Adulteration", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-mitigation-strategies-protect-food-against-intentional-adulteration", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-ftr-rule, name: "FSMA Final Rule on Requirements for Additional Traceability Records for Certain Foods", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ftr-extension-proposal, name: "Requirements for Additional Traceability Records for Certain Foods; Compliance Date Extension (proposed rule, 7 Aug 2025)", publisher: Federal Register / U.S. Food and Drug Administration, url: "https://www.federalregister.gov/documents/2025/08/07/2025-14967/requirements-for-additional-traceability-records-for-certain-foods-compliance-date-extension", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-21-cfr-117, name: "21 CFR Part 117 (Current Good Manufacturing Practice, Hazard Analysis, and Risk-Based Preventive Controls for Human Food)", publisher: Electronic Code of Federal Regulations, url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-117", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-21-cfr-1-subpart-s, name: "21 CFR Part 1 Subpart S (Additional Traceability Records for Certain Foods)", publisher: Electronic Code of Federal Regulations, url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-S", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fsis-fmia, name: Federal Meat Inspection Act, publisher: USDA Food Safety and Inspection Service, url: "https://www.fsis.usda.gov/policy/food-safety-acts/federal-meat-inspection-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fsis-ppia, name: Poultry Products Inspection Act, publisher: USDA Food Safety and Inspection Service, url: "https://www.fsis.usda.gov/policy/food-safety-acts/poultry-products-inspection-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fsis-epia, name: Egg Products Inspection Act, publisher: USDA Food Safety and Inspection Service, url: "https://www.fsis.usda.gov/policy/food-safety-acts/egg-products-inspection-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: federal-select-agent-program, name: Federal Select Agent Program, publisher: USDA APHIS and CDC, url: "https://www.selectagents.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: aphis-ppq, name: Plant Protection and Quarantine, publisher: USDA Animal and Plant Health Inspection Service, url: "https://www.aphis.usda.gov/plant-health", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-fifra-summary, name: Summary of the Federal Insecticide, Fungicide, and Rodenticide Act, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/laws-regulations/summary-federal-insecticide-fungicide-and-rodenticide-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ams-paca, name: Perishable Agricultural Commodities Act (PACA), publisher: USDA Agricultural Marketing Service, url: "https://www.ams.usda.gov/rules-regulations/paca", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ams-packers-stockyards, name: Packers and Stockyards Act, publisher: USDA Agricultural Marketing Service, url: "https://www.ams.usda.gov/rules-regulations/packers-and-stockyards-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ers-farm-commodity-policy, name: Farm & Commodity Policy, publisher: USDA Economic Research Service, url: "https://www.ers.usda.gov/topics/farm-economy/farm-commodity-policy", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-pl-115-334, name: "H.R.2 - Agriculture Improvement Act of 2018 (Pub. L. 115-334)", publisher: Congress.gov, url: "https://www.congress.gov/bill/115th-congress/house-bill/2", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-pl-119-21, name: "H.R.1 - An Act to provide for reconciliation pursuant to title II of H. Con. Res. 14 (Pub. L. 119-21)", publisher: Congress.gov, url: "https://www.congress.gov/bill/119th-congress/house-bill/1", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-pl-107-188, name: "H.R.3448 - Public Health Security and Bioterrorism Preparedness and Response Act of 2002 (Pub. L. 107-188)", publisher: Congress.gov, url: "https://www.congress.gov/bill/107th-congress/house-bill/3448", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-pl-111-353, name: "H.R.2751 - FDA Food Safety Modernization Act (Pub. L. 111-353)", publisher: Congress.gov, url: "https://www.congress.gov/bill/111th-congress/house-bill/2751", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-circia, name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA), publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-nsm-22, name: National Security Memorandum on Critical Infrastructure Security and Resilience, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/national-security-memorandum-critical-infrastructure-security-and-resilience", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-eo-14239, name: "Executive Order 14239, Achieving Efficiency Through State and Local Preparedness (21 Mar 2025)", publisher: Federal Register, url: "https://www.federalregister.gov/documents/2025/03/21/2025-04973/achieving-efficiency-through-state-and-local-preparedness", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: calrecycle-sb1383, name: "California's Short-Lived Climate Pollutant Reduction Strategy (SB 1383 organic waste reduction)", publisher: California Department of Resources Recycling and Recovery (CalRecycle), url: "https://calrecycle.ca.gov/organics/slcp/", license: State government work (summarised only), access_method: manual}
+  - {slug: epa-sustainable-food, name: Sustainable Management of Food, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/sustainable-management-food", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- FSMA family
+  - slug: fsma
+    name: FDA Food Safety Modernization Act (FSMA)
+    category: Food safety law
+    summary: The 2011 law that shifted U.S. food safety from responding to contamination toward preventing it. It gave FDA new authority over food facilities, farms, imports and transport, implemented through a set of foundational rules.
+    issuing_authority: U.S. Congress (administered by FDA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2011-01-04"
+    revision_date: null
+    effective_date: "2011-01-04"
+    legal_status: "In force. Implemented through the seven foundational FSMA rules (2015-2016), the 2022 Food Traceability Rule and related guidance; compliance dates for individual rules vary."
+    official_url: "https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/food-safety-modernization-act-fsma"
+    versions:
+      - {label: Signed into law, date: "2011-01-04", change_summary: "Pub. L. 111-353 signed; amended the Federal Food, Drug, and Cosmetic Act with prevention, inspection, import and response provisions, including mandatory recall authority."}
+      - {label: Preventive controls rules final, date: "2015-09-17", change_summary: "Final rules for preventive controls for human food and animal food published."}
+      - {label: Produce safety and FSVP rules final, date: "2015-11-27", change_summary: "Final rules on produce safety, foreign supplier verification programs and third-party certification published."}
+      - {label: Sanitary transportation and intentional adulteration rules final, date: "2016-05-27", change_summary: "Sanitary transportation rule (April 2016) and intentional adulteration rule (May 2016) completed the foundational rule set."}
+      - {label: Food Traceability Rule final, date: "2022-11-21", change_summary: "Section 204 rule on additional traceability records for foods on the Food Traceability List published."}
+    details:
+      scope: Food for humans and animals regulated by FDA, covering domestic facilities, farms growing produce, importers, transporters, and FDA's inspection, recall and administrative detention powers. Meat, poultry and egg products under USDA FSIS jurisdiction are largely outside its scope.
+      applicability: Depends on the type of operation, size, the food handled and specific exemptions (for example qualified facilities and certain small farms). Check each implementing rule and FDA guidance rather than the statute alone.
+      relevant_controls: [food-defense-integration, supply-chain-risk-management, third-party-risk, incident-response-plan]
+    sources: [fda-fsma, fda-fsma-full-text, congress-pl-111-353]
+    related: ["regulation:fdca", "regulation:fsma-pchf", "regulation:fsma-pcaf", "regulation:fsma-produce-safety", "regulation:fsma-fsvp", "regulation:fsma-sanitary-transportation", "regulation:fsma-intentional-adulteration", "regulation:fsma-food-traceability", "org:fda", "segment:food-manufacturing", "safety:recall-readiness", "course:fsma-overview"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-pchf
+    name: "FSMA Preventive Controls for Human Food Rule (21 CFR Part 117)"
+    category: FSMA rule
+    summary: Requires most food facilities registered with FDA to keep a written food safety plan built on hazard analysis and risk-based preventive controls, alongside updated good manufacturing practices.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2015-09-17"
+    revision_date: null
+    effective_date: "2015-11-16"
+    legal_status: "In force. Compliance dates were phased by business size between 2016 and 2018 and have passed for all size categories."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-preventive-controls-human-food"
+    versions:
+      - {label: Final rule, date: "2015-09-17", change_summary: "Established 21 CFR Part 117: modernized current good manufacturing practices plus hazard analysis and risk-based preventive controls."}
+      - {label: First compliance date (larger businesses), date: "2016-09-19", change_summary: "Businesses other than small and very small businesses had to comply with the preventive controls requirements."}
+    details:
+      scope: Facilities that manufacture, process, pack or hold human food and must register with FDA under section 415 of the FD&C Act. Requires hazard analysis, preventive controls (process, allergen, sanitation and supply-chain controls), monitoring, corrective actions, verification, a recall plan and oversight by a preventive controls qualified individual.
+      applicability: Exemptions and modified requirements apply to qualified facilities (very small businesses), certain low-risk on-farm activities and facilities already subject to seafood or juice HACCP or low-acid canned food rules for those products. Confirm status against the current eCFR text.
+      relevant_controls: [supply-chain-risk-management, third-party-risk, food-defense-integration, incident-response-plan]
+    sources: [fda-pchf-rule, ecfr-21-cfr-117]
+    related: ["BELONGS_TO regulation:fsma", "safety:preventive-controls-human-food", "safety:haccp", "safety:allergen-control", "safety:sanitation-ssops", "safety:environmental-monitoring-listeria", "safety:recall-readiness", "facility:dairy-processing-plant", "facility:flour-mill", "facility:beverage-plant", "segment:food-manufacturing", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-pcaf
+    name: "FSMA Preventive Controls for Animal Food Rule (21 CFR Part 507)"
+    category: FSMA rule
+    summary: Sets good manufacturing practices and, for most facilities, a hazard analysis and preventive controls plan for animal food, including pet food and livestock feed.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2015-09-17"
+    revision_date: null
+    effective_date: "2015-11-16"
+    legal_status: "In force. Phased compliance dates for CGMPs and preventive controls ran from 2016 to 2019 and have passed."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-preventive-controls-animal-food"
+    versions:
+      - {label: Final rule, date: "2015-09-17", change_summary: "Established 21 CFR Part 507 with animal food CGMPs and hazard analysis and risk-based preventive controls."}
+    details:
+      scope: Facilities that manufacture, process, pack or hold animal food and must register with FDA, including feed mills, pet food plants and some human food facilities that send by-products to animal feed.
+      applicability: Human food by-products diverted to animal food are subject to limited requirements if already held under human food CGMPs. Small and very small business provisions and exemptions apply; check the current regulation.
+      relevant_controls: [supply-chain-risk-management, third-party-risk, food-defense-integration]
+    sources: [fda-pcaf-rule, fda-fsma]
+    related: ["BELONGS_TO regulation:fsma", "safety:preventive-controls-animal-food", "material:animal-feed", "segment:agricultural-inputs", "industry:3111", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-produce-safety
+    name: "FSMA Produce Safety Rule (21 CFR Part 112)"
+    category: FSMA rule
+    summary: Sets science-based minimum standards for growing, harvesting, packing and holding fruits and vegetables usually eaten raw, covering water, soil amendments, animals, worker hygiene, equipment and sprouts.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2015-11-27"
+    revision_date: "2024-05-06"
+    effective_date: "2016-01-26"
+    legal_status: "In force. Pre-harvest agricultural water requirements were replaced by a 2024 final rule with its own phased compliance dates by farm size; verify current dates on FDA's produce safety page."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-produce-safety"
+    versions:
+      - {label: Final rule, date: "2015-11-27", change_summary: "Established 21 CFR Part 112 standards for covered produce farms."}
+      - {label: Pre-harvest agricultural water final rule, date: "2024-05-06", change_summary: "Replaced the original pre-harvest agricultural water testing requirements with a systems-based agricultural water assessment approach."}
+    details:
+      scope: Farms growing covered produce (most fruits and vegetables eaten raw) above a sales threshold. Major areas are agricultural water, biological soil amendments, sprouts, domesticated and wild animals, worker training and health and hygiene, and equipment, tools and buildings.
+      applicability: Produce rarely consumed raw, produce for personal consumption, very small farms below the sales threshold and produce receiving commercial processing that adequately reduces pathogens are exempt or eligible for exemptions. State departments of agriculture conduct many inspections under cooperative agreements.
+      relevant_controls: [risk-assessment, supply-chain-risk-management]
+    sources: [fda-produce-safety-rule, fda-fsma]
+    related: ["BELONGS_TO regulation:fsma", "safety:produce-safety", "commodity:lettuce", "commodity:tomatoes", "commodity:strawberries", "facility:produce-packinghouse", "segment:crop-production", "incident:romaine-ecoli-2018", "org:fda", "org:nasda"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-fsvp
+    name: "FSMA Foreign Supplier Verification Programs (FSVP) Rule (21 CFR Part 1, Subpart L)"
+    category: FSMA rule
+    summary: Makes U.S. importers responsible for verifying that their foreign suppliers produce food with the same level of public health protection required of domestic producers.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal; applies to imports)
+    doc_type: regulation
+    publication_date: "2015-11-27"
+    revision_date: null
+    effective_date: "2016-01-26"
+    legal_status: "In force. Initial compliance dates began in 2017; check FDA guidance for current enforcement priorities."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-foreign-supplier-verification-programs-fsvp-importers-food-humans-and-animals"
+    versions:
+      - {label: Final rule, date: "2015-11-27", change_summary: "Established FSVP requirements for importers of human and animal food."}
+    details:
+      scope: Importers of food for humans and animals. Requires hazard analysis, evaluation of foreign supplier performance and food risk, supplier verification activities, corrective actions and identification of the importer at entry.
+      applicability: Modified requirements apply to very small importers and certain food from countries with officially recognized or equivalent food safety systems; some products (for example juice and seafood under existing HACCP rules) are handled differently.
+      relevant_controls: [supply-chain-risk-management, third-party-risk, risk-assessment]
+    sources: [fda-fsvp-rule, fda-fsma]
+    related: ["BELONGS_TO regulation:fsma", "safety:foreign-supplier-verification", "segment:food-wholesale-distribution", "org:fda", "org:usda-fas"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-sanitary-transportation
+    name: "FSMA Sanitary Transportation of Human and Animal Food Rule (21 CFR Part 1, Subpart O)"
+    category: FSMA rule
+    summary: Requires shippers, loaders, carriers and receivers moving food by motor or rail vehicle to use sanitary practices, including temperature control, so food is not made unsafe in transit.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2016-04-06"
+    revision_date: null
+    effective_date: "2016-06-06"
+    legal_status: "In force. Compliance dates for small and other businesses (2017-2018) have passed."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-sanitary-transportation-human-and-animal-food"
+    versions:
+      - {label: Final rule, date: "2016-04-06", change_summary: "Established requirements for vehicles and equipment, transportation operations, training and records."}
+    details:
+      scope: Shippers, loaders, receivers and carriers transporting human and animal food in the United States by motor or rail vehicle, covering vehicle and equipment design and cleaning, temperature control, prevention of cross-contact and contamination, carrier training and records.
+      applicability: Exclusions include certain small businesses below revenue thresholds, food fully enclosed by a container (except temperature-controlled food), live food animals and some farm transport. Confirm against current FDA guidance.
+      relevant_controls: [supply-chain-risk-management, third-party-risk]
+    sources: [fda-sanitary-transport-rule, fda-fsma]
+    related: ["BELONGS_TO regulation:fsma", "safety:sanitary-transportation", "safety:cold-chain-temperature-control", "segment:cold-chain-logistics", "facility:cold-storage-warehouse", "facility:food-distribution-center", "sector:transportation-systems", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-intentional-adulteration
+    name: "FSMA Mitigation Strategies to Protect Food Against Intentional Adulteration Rule (21 CFR Part 121)"
+    category: FSMA rule
+    summary: The food defense rule. Requires larger food facilities to prepare a food defense plan that identifies vulnerable points where an attack intended to cause wide-scale harm could occur, and to put mitigation strategies in place.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2016-05-27"
+    revision_date: null
+    effective_date: "2016-07-26"
+    legal_status: "In force. Compliance dates ran from 2019 (larger businesses) to 2021 (small businesses); FDA began routine inspections in 2020."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-mitigation-strategies-protect-food-against-intentional-adulteration"
+    versions:
+      - {label: Final rule, date: "2016-05-27", change_summary: "Established 21 CFR Part 121 food defense plan requirements."}
+      - {label: First compliance date, date: "2019-07-26", change_summary: "Businesses other than small and very small businesses had to comply."}
+    details:
+      scope: Registered food facilities that manufacture, process, pack or hold food. Requires a written food defense plan with a vulnerability assessment, mitigation strategies at actionable process steps, monitoring, corrective actions, verification, training and records. Focused on acts intended to cause wide-scale public health harm, including insider attacks, not economically motivated adulteration.
+      applicability: Very small businesses (below a revenue threshold) are exempt except for documentation of status; holding of food (other than in liquid storage tanks), packing and labeling where the container does not contact food, and farms are among the exemptions. This summary is educational, not a compliance determination.
+      relevant_controls: [food-defense-integration, physical-access-control, governance-roles, security-awareness-training, logging-monitoring, incident-response-plan]
+    sources: [fda-ia-rule, fda-food-defense]
+    related: ["BELONGS_TO regulation:fsma", "safety:food-defense-plans", "threat:intentional-adulteration", "threat:insider-threat", "guidance:food-defense-vulnerability-thinking", "guidance:insider-risk-awareness", "course:food-defense", "segment:food-manufacturing", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: fsma-food-traceability
+    name: "FSMA Food Traceability Rule (Section 204; 21 CFR Part 1, Subpart S)"
+    category: FSMA rule
+    summary: Requires businesses that manufacture, process, pack or hold foods on FDA's Food Traceability List to keep key data elements for critical tracking events and provide an electronic sortable spreadsheet to FDA within 24 hours on request, so contaminated food can be traced faster.
+    issuing_authority: U.S. Food and Drug Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2022-11-21"
+    revision_date: "2025-08-07"
+    effective_date: "2023-01-20"
+    legal_status: "In force; compliance date extended. The original compliance date of 20 January 2026 was pushed to 20 July 2028. FDA proposed the 30-month extension on 7 August 2025, and the Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026 directed FDA not to enforce the rule before 20 July 2028; FDA says it will comply. The rule's requirements are unchanged. A Federal Register citation for a final extension rule was not located during verification; check FDA's Food Traceability Rule page."
+    official_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods"
+    versions:
+      - {label: Proposed rule, date: "2020-09-23", change_summary: "FDA proposed additional traceability recordkeeping for foods on a draft Food Traceability List."}
+      - {label: Final rule, date: "2022-11-21", change_summary: "Final rule published with an effective date of 20 January 2023 and compliance date of 20 January 2026."}
+      - {label: Intent to extend announced, date: "2025-03-20", change_summary: "FDA announced it intended to extend the compliance date by 30 months."}
+      - {label: Compliance date extension proposed, date: "2025-08-07", change_summary: "Proposed rule to move the compliance date to 20 July 2028; requirements not amended."}
+      - {label: Congressional non-enforcement directive, date: "2025-11", change_summary: "FY2026 continuing appropriations act directed FDA not to enforce the rule before 20 July 2028."}
+    details:
+      scope: Persons who manufacture, process, pack or hold foods on the Food Traceability List (for example leafy greens, fresh-cut fruits and vegetables, tomatoes, shell eggs, certain cheeses, finfish and shellfish). Requires a traceability plan, traceability lot codes and key data elements for critical tracking events such as harvesting, cooling, initial packing, shipping, receiving and transformation.
+      applicability: Full and partial exemptions exist for small producers, small retail food establishments and restaurants, certain farm-to-consumer sales and foods that receive a kill step, among others. Because the compliance date moved, confirm current dates and FDA enforcement discretion before planning.
+      relevant_controls: [data-classification, supply-chain-risk-management, third-party-risk, backup-testing, offline-backups, incident-response-plan]
+    sources: [fda-ftr-rule, fr-ftr-extension-proposal, ecfr-21-cfr-1-subpart-s]
+    related: ["BELONGS_TO regulation:fsma", "safety:food-traceability", "safety:recall-readiness", "technology:traceability-systems", "technology:digital-traceability-ledgers", "commodity:lettuce", "commodity:tomatoes", "commodity:eggs", "segment:grocery-retail", "segment:food-wholesale-distribution", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: fdca
+    name: "Federal Food, Drug, and Cosmetic Act (FD&C Act)"
+    category: Food safety law
+    summary: The foundational federal law that prohibits adulterated or misbranded food in interstate commerce and gives FDA its core authority over most of the U.S. food supply, food additives, labeling and animal feed.
+    issuing_authority: U.S. Congress (administered by FDA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1938-06-25"
+    revision_date: "2011-01-04"
+    effective_date: null
+    legal_status: "In force. Amended many times; FSMA (2011) is the most significant recent food amendment."
+    official_url: "https://www.fda.gov/regulatory-information/laws-enforced-fda/federal-food-drug-and-cosmetic-act-fdc-act"
+    versions:
+      - {label: Enacted, date: "1938-06-25", change_summary: "Replaced the Pure Food and Drug Act of 1906 with broader adulteration, misbranding and standards-of-identity provisions."}
+      - {label: Food Additives Amendment, date: "1958", change_summary: "Required premarket approval of food additives and created the GRAS concept."}
+      - {label: Nutrition Labeling and Education Act, date: "1990", change_summary: "Required nutrition labeling for most packaged foods."}
+      - {label: Bioterrorism Act amendments, date: "2002-06-12", change_summary: "Added food facility registration, prior notice of imports, records access and administrative detention."}
+      - {label: FSMA amendments, date: "2011-01-04", change_summary: "Added preventive controls, produce safety, import verification and mandatory recall authority."}
+    details:
+      scope: Food (other than meat, poultry and most egg products regulated by USDA FSIS), food additives, dietary supplements, animal food and feed, labeling, and FDA enforcement tools such as seizure, injunction and recall.
+      applicability: Applies to food in or affecting interstate commerce. Jurisdiction between FDA and USDA depends on the product; mixed products and shell eggs involve both agencies.
+      relevant_controls: [incident-reporting, supply-chain-risk-management]
+    sources: [fda-fdca, fda]
+    related: ["regulation:fsma", "regulation:bioterrorism-act-2002", "org:fda", "segment:food-manufacturing", "industry:311"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- USDA inspection
+  - slug: fmia
+    name: Federal Meat Inspection Act (FMIA)
+    category: Meat, poultry and egg inspection
+    summary: Requires USDA inspection of cattle, swine, sheep, goats and equines before and after slaughter and of meat processing for products sold in interstate commerce, and reinspection of imported meat.
+    issuing_authority: U.S. Congress (administered by USDA FSIS)
+    jurisdiction: United States (federal; states may run equivalent intrastate programs)
+    doc_type: law
+    publication_date: "1906"
+    revision_date: "1967"
+    effective_date: null
+    legal_status: "In force. Implemented through 9 CFR Chapter III, including the 1996 Pathogen Reduction/HACCP rule."
+    official_url: "https://www.fsis.usda.gov/policy/food-safety-acts/federal-meat-inspection-act"
+    versions:
+      - {label: Meat Inspection Act, date: "1906", change_summary: "Established federal inspection of meat for interstate and foreign commerce."}
+      - {label: Wholesome Meat Act, date: "1967", change_summary: "Required state inspection programs to be at least equal to federal inspection."}
+      - {label: Pathogen Reduction/HACCP final rule, date: "1996-07-25", change_summary: "FSIS required HACCP systems, sanitation SOPs and pathogen testing in meat and poultry establishments."}
+    details:
+      scope: Slaughter and processing of amenable livestock species and meat food products; continuous inspection in federally inspected establishments, labeling approval, and import reinspection. Siluriformes fish (catfish) were moved to FSIS jurisdiction under this Act by the 2008 and 2014 farm bills.
+      applicability: Establishments selling meat across state lines require a federal grant of inspection; custom-exempt and state-inspected plants have different rules.
+      relevant_controls: [food-defense-integration, incident-reporting]
+    sources: [fsis-fmia, usda-fsis]
+    related: ["safety:haccp", "safety:pathogen-reduction-meat-poultry", "safety:sanitation-ssops", "facility:meat-poultry-processing-plant", "commodity:cattle", "commodity:hogs", "commodity:catfish", "industry:3116", "org:usda-fsis", "incident:boars-head-listeria-2024"]
+    last_verified: 2026-12-20
+
+  - slug: ppia
+    name: Poultry Products Inspection Act (PPIA)
+    category: Meat, poultry and egg inspection
+    summary: Requires USDA inspection of domesticated birds at slaughter and of poultry products processed for interstate commerce, paralleling the meat inspection law.
+    issuing_authority: U.S. Congress (administered by USDA FSIS)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1957"
+    revision_date: "1968"
+    effective_date: null
+    legal_status: "In force. Implemented through 9 CFR Part 381 and related FSIS regulations and directives."
+    official_url: "https://www.fsis.usda.gov/policy/food-safety-acts/poultry-products-inspection-act"
+    versions:
+      - {label: Enacted, date: "1957", change_summary: "Required federal inspection of poultry products in interstate commerce."}
+      - {label: Wholesome Poultry Products Act, date: "1968", change_summary: "Required state programs to be at least equal to federal inspection."}
+    details:
+      scope: Slaughter and processing of domesticated birds (chickens, turkeys, ducks, geese and others) and poultry products, including labeling and pathogen reduction performance standards.
+      applicability: Certain small producers and custom operations have exemptions; FSIS directives and notices change frequently, so check current FSIS policy.
+      relevant_controls: [food-defense-integration, incident-reporting]
+    sources: [fsis-ppia, usda-fsis]
+    related: ["safety:haccp", "safety:pathogen-reduction-meat-poultry", "facility:meat-poultry-processing-plant", "commodity:broilers", "commodity:turkeys", "industry:3116", "org:usda-fsis"]
+    last_verified: 2026-12-20
+
+  - slug: epia
+    name: Egg Products Inspection Act (EPIA)
+    category: Meat, poultry and egg inspection
+    summary: Requires continuous USDA inspection of plants that break shell eggs to make liquid, frozen or dried egg products, and provides for surveillance of shell egg handling.
+    issuing_authority: U.S. Congress (administered by USDA FSIS and AMS; FDA shares shell egg authority)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1970"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. FSIS inspects egg products; AMS conducts shell egg surveillance; FDA regulates shell egg production safety under its own egg safety rule."
+    official_url: "https://www.fsis.usda.gov/policy/food-safety-acts/egg-products-inspection-act"
+    versions:
+      - {label: Enacted, date: "1970", change_summary: "Established mandatory inspection of egg products processing."}
+    details:
+      scope: Egg products plants, imported egg products, and restrictions on the movement of certain shell eggs (restricted eggs) unfit for human consumption.
+      applicability: Jurisdiction over eggs is split among agencies; shell egg producers should also check FDA requirements.
+      relevant_controls: [food-defense-integration]
+    sources: [fsis-epia, usda-fsis]
+    related: ["commodity:eggs", "safety:pathogen-reduction-meat-poultry", "org:usda-fsis", "org:usda-ams", "org:fda", "incident:hpai-2022-present"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- biosecurity
+  - slug: bioterrorism-act-2002
+    name: Public Health Security and Bioterrorism Preparedness and Response Act of 2002
+    category: Food defense law
+    summary: Post-2001 law that, for food, required FDA registration of food facilities, prior notice of imported food, recordkeeping to identify immediate previous sources and recipients, and gave FDA administrative detention authority.
+    issuing_authority: U.S. Congress (food provisions administered by FDA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2002-06-12"
+    revision_date: "2011-01-04"
+    effective_date: "2002-06-12"
+    legal_status: "In force. Food facility registration (renewed biennially since FSMA), prior notice and records requirements remain operative; FSMA strengthened several provisions."
+    official_url: "https://www.congress.gov/bill/107th-congress/house-bill/3448"
+    versions:
+      - {label: Enacted, date: "2002-06-12", change_summary: "Pub. L. 107-188 signed; Title III addressed food and drug supply protection and Title II included agricultural select agent provisions."}
+      - {label: FSMA amendments, date: "2011-01-04", change_summary: "Required biennial facility registration renewal and expanded records access and administrative detention standards."}
+    details:
+      scope: Domestic and foreign facilities that manufacture, process, pack or hold food for U.S. consumption; importers (prior notice); and persons who manufacture, process, pack, transport, distribute, receive, hold or import food (one-up, one-down records).
+      applicability: Farms, restaurants and retail food establishments are exempt from facility registration. Records requirements have their own exemptions.
+      relevant_controls: [food-defense-integration, data-classification, incident-response-plan]
+    sources: [congress-pl-107-188, fda-food-defense]
+    related: ["regulation:fdca", "regulation:agricultural-bioterrorism-protection-act", "regulation:fsma", "safety:food-defense-plans", "safety:food-traceability", "threat:intentional-adulteration", "org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: agricultural-bioterrorism-protection-act
+    name: Agricultural Bioterrorism Protection Act of 2002 (Federal Select Agent Program)
+    category: Animal and plant health
+    summary: Part of the 2002 Bioterrorism Act that requires registration and security for anyone possessing, using or transferring biological agents and toxins that could severely threaten animal or plant health. APHIS and CDC run the resulting Federal Select Agent Program.
+    issuing_authority: U.S. Congress (administered by USDA APHIS with CDC)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2002-06-12"
+    revision_date: "2017-01-19"
+    effective_date: "2002-06-12"
+    legal_status: "Program active. Implemented through 7 CFR Part 331 and 9 CFR Part 121 (APHIS) alongside CDC's 42 CFR Part 73; select agent lists are reviewed biennially."
+    official_url: "https://www.selectagents.gov/"
+    versions:
+      - {label: Enacted, date: "2002-06-12", change_summary: "Subtitle B of Title II of Pub. L. 107-188 created USDA select agent authority for animal and plant pathogens."}
+      - {label: Biennial review final rule, date: "2017-01-19", change_summary: "Updated select agent regulations, including inactivation and security provisions."}
+    details:
+      scope: Laboratories and other entities that possess, use or transfer listed agents and toxins of concern to livestock, poultry and crops, such as the agents of foot-and-mouth disease and highly pathogenic avian influenza. Requires registration, security risk assessments of personnel, security, biosafety and incident response plans, and reporting of theft, loss or release.
+      applicability: Mainly research, diagnostic and vaccine facilities; farms are not typically registrants, but diagnostic findings trigger reporting obligations.
+      relevant_controls: [physical-access-control, account-lifecycle, incident-reporting, incident-response-plan]
+    sources: [federal-select-agent-program, usda-aphis]
+    related: ["regulation:bioterrorism-act-2002", "regulation:animal-health-protection-act", "regulation:plant-protection-act", "threat:animal-disease-introduction", "threat:plant-pest-introduction", "org:usda-aphis", "org:cdc", "safety:one-health"]
+    last_verified: 2026-12-20
+
+  - slug: animal-health-protection-act
+    name: Animal Health Protection Act (AHPA)
+    category: Animal and plant health
+    summary: Consolidated USDA's authority to prevent, detect, control and eradicate livestock and poultry diseases and pests, including import and interstate movement restrictions, quarantine, depopulation and indemnity payments.
+    issuing_authority: U.S. Congress (administered by USDA APHIS)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2002-05-13"
+    revision_date: null
+    effective_date: "2002-05-13"
+    legal_status: "In force. Underpins APHIS emergency response to foreign animal diseases such as highly pathogenic avian influenza; implemented through 9 CFR."
+    official_url: "https://www.aphis.usda.gov/"
+    versions:
+      - {label: Enacted, date: "2002-05-13", change_summary: "Enacted as Title X, Subtitle E of the Farm Security and Rural Investment Act of 2002 (7 U.S.C. 8301 et seq.), replacing many older animal disease statutes."}
+    details:
+      scope: Importation, entry, exportation and interstate movement of animals and animal products; inspection, seizure, quarantine and destruction of animals; cooperative programs with states; compensation for destroyed animals.
+      applicability: Producers, dealers, markets, importers and transporters of livestock and poultry. Disease-specific rules (for example HPAI indemnity and biosecurity audit conditions) change during outbreaks; check APHIS announcements.
+      relevant_controls: [incident-reporting, business-continuity, communications-plan]
+    sources: [usda-aphis, usda-aphis-hpai]
+    related: ["threat:animal-disease-introduction", "safety:on-farm-biosecurity", "guidance:foreign-animal-disease-response", "incident:hpai-2014-2015", "incident:hpai-2022-present", "commodity:broilers", "commodity:cattle", "commodity:hogs", "segment:animal-production", "org:usda-aphis", "org:woah"]
+    last_verified: 2026-12-20
+
+  - slug: plant-protection-act
+    name: Plant Protection Act (PPA)
+    category: Animal and plant health
+    summary: Gives USDA authority to prevent the introduction and spread of plant pests and noxious weeds through import controls, interstate movement rules, quarantines and emergency measures.
+    issuing_authority: U.S. Congress (administered by USDA APHIS Plant Protection and Quarantine)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2000-06-20"
+    revision_date: null
+    effective_date: "2000-06-20"
+    legal_status: "In force. Implemented through 7 CFR Chapter III; farm bills have periodically funded plant pest and disease programs under it."
+    official_url: "https://www.aphis.usda.gov/plant-health"
+    versions:
+      - {label: Enacted, date: "2000-06-20", change_summary: "Enacted as Title IV of the Agricultural Risk Protection Act of 2000 (7 U.S.C. 7701 et seq.), consolidating earlier plant quarantine and pest laws."}
+    details:
+      scope: Movement of plants, plant products, biological control organisms, noxious weeds and articles that could carry plant pests; domestic quarantines and emergency eradication; permits for certain genetically engineered organisms.
+      applicability: Importers, nurseries, growers, shippers and researchers. Specific pest quarantines vary by commodity and region.
+      relevant_controls: [incident-reporting, supply-chain-risk-management]
+    sources: [aphis-ppq, usda-aphis]
+    related: ["threat:plant-pest-introduction", "segment:crop-production", "commodity:oranges", "commodity:apples", "org:usda-aphis", "technology:gene-editing-crops"]
+    last_verified: 2026-12-20
+
+  - slug: fifra
+    name: Federal Insecticide, Fungicide, and Rodenticide Act (FIFRA)
+    category: Pesticides
+    summary: Requires EPA registration of pesticides before sale or distribution and governs labeling, use restrictions and applicator certification. Using a pesticide inconsistently with its label is a violation.
+    issuing_authority: U.S. Congress (administered by EPA with state lead agencies)
+    jurisdiction: United States (federal; states enforce and may add requirements)
+    doc_type: law
+    publication_date: "1947"
+    revision_date: "1996-08-03"
+    effective_date: null
+    legal_status: "In force. Pesticide tolerances in food are set under the FD&C Act; registration review and fee provisions (PRIA) are periodically reauthorized."
+    official_url: "https://www.epa.gov/laws-regulations/summary-federal-insecticide-fungicide-and-rodenticide-act"
+    versions:
+      - {label: Enacted, date: "1947", change_summary: "Original federal pesticide registration and labeling law administered by USDA."}
+      - {label: Federal Environmental Pesticide Control Act, date: "1972", change_summary: "Rewrote FIFRA; authority moved to EPA with risk-benefit registration standards and restricted-use classification."}
+      - {label: Food Quality Protection Act, date: "1996-08-03", change_summary: "Set a health-based standard for food tolerances with added protection for children and required periodic re-evaluation."}
+    details:
+      scope: Manufacture, sale, distribution and use of pesticides including herbicides, insecticides, fungicides and rodenticides; worker protection and applicator certification rules under 40 CFR Parts 170 and 171.
+      applicability: Registrants, distributors, dealers, commercial and private applicators and farms. State pesticide regulatory agencies license applicators and enforce use requirements.
+      relevant_controls: [physical-access-control]
+    sources: [epa-fifra-summary, epa-pesticides]
+    related: ["material:crop-protection-products", "safety:pesticide-residue-management", "facility:ag-retail-input-dealer", "guidance:agrochemical-and-fertilizer-storage-security", "segment:agricultural-inputs", "org:epa"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- markets
+  - slug: paca
+    name: Perishable Agricultural Commodities Act (PACA)
+    category: Agricultural marketing
+    summary: Promotes fair trading in fresh and frozen fruits and vegetables by licensing dealers, prohibiting unfair practices and creating a statutory trust that protects unpaid produce sellers.
+    issuing_authority: U.S. Congress (administered by USDA AMS)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1930-06-10"
+    revision_date: "1984"
+    effective_date: null
+    legal_status: "In force. Implemented through 7 CFR Part 46 by the AMS PACA Division."
+    official_url: "https://www.ams.usda.gov/rules-regulations/paca"
+    versions:
+      - {label: Enacted, date: "1930-06-10", change_summary: "Created licensing and fair-trading rules for produce commission merchants, dealers and brokers."}
+      - {label: Trust amendments, date: "1984", change_summary: "Added the PACA trust giving unpaid sellers priority claims on produce-related assets of buyers."}
+    details:
+      scope: Commission merchants, dealers and brokers buying or selling fresh and frozen fruits and vegetables in interstate or foreign commerce above set volumes, including many retailers and food service buyers.
+      applicability: Licensing thresholds and trust preservation steps (such as written notice and payment terms) matter; consult AMS guidance and counsel for disputes.
+      relevant_controls: [payment-verification, third-party-risk]
+    sources: [ams-paca, usda-ams]
+    related: ["segment:food-wholesale-distribution", "segment:grocery-retail", "commodity:lettuce", "commodity:apples", "threat:business-email-compromise", "org:usda-ams"]
+    last_verified: 2026-12-20
+
+  - slug: packers-stockyards-act
+    name: Packers and Stockyards Act
+    category: Agricultural marketing
+    summary: Prohibits unfair, deceptive and anticompetitive practices in livestock, meat and poultry markets, and protects payment to livestock sellers and poultry growers.
+    issuing_authority: U.S. Congress (administered by USDA AMS Packers and Stockyards Division)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1921-08-15"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Implemented through 9 CFR Part 201. Several rules on poultry grower contracting and market integrity were finalized in 2023-2024; their implementation and any later changes should be verified with AMS."
+    official_url: "https://www.ams.usda.gov/rules-regulations/packers-and-stockyards-act"
+    versions:
+      - {label: Enacted, date: "1921-08-15", change_summary: "Established federal oversight of meatpackers, stockyards, market agencies and dealers."}
+      - {label: Poultry coverage and payment protections, date: "1935-1987", change_summary: "Later amendments extended coverage to live poultry dealers and added prompt payment and statutory trust provisions."}
+    details:
+      scope: Packers, live poultry dealers, swine contractors, stockyards, market agencies and livestock dealers; covers payment, bonding, trust, scales and weighing, and unfair practices.
+      applicability: Registration and bonding requirements depend on role and volume. Interpretation of competitive-injury standards has been contested; check current AMS rules.
+      relevant_controls: [payment-verification]
+    sources: [ams-packers-stockyards, usda-ams]
+    related: ["segment:animal-production", "facility:meat-poultry-processing-plant", "facility:feedlot", "commodity:cattle", "commodity:hogs", "commodity:broilers", "org:usda-ams"]
+    last_verified: 2026-12-20
+
+  - slug: farm-bill
+    name: Farm Bill (omnibus federal farm and food legislation)
+    category: Farm policy
+    summary: The multiyear omnibus law that authorizes most federal farm and food programs, including commodity support, crop insurance, conservation, SNAP, trade promotion, research and rural development. The 2018 Farm Bill, kept alive by extensions, is being succeeded by a new five-year bill passed by Congress in December 2026.
+    issuing_authority: U.S. Congress (administered mainly by USDA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2018-12-20"
+    revision_date: "2025-07-04"
+    effective_date: null
+    legal_status: "Transition. The Agriculture Improvement Act of 2018 (Pub. L. 115-334) expired in 2023 and was extended several times, most recently through 30 September 2026. Pub. L. 119-21 (4 July 2025) separately enacted major commodity, crop insurance and SNAP changes. A new five-year bill, the Farm, Food, and National Security Act of 2026, passed the House on 11 December 2026 and the Senate (88-9) on 18 December 2026; the President said he would sign it, but enactment was not confirmed as of 2026-12-20. Verify the public law number and effective dates on congress.gov."
+    official_url: "https://www.congress.gov/bill/115th-congress/house-bill/2"
+    versions:
+      - {label: Agriculture Improvement Act of 2018, date: "2018-12-20", change_summary: "Pub. L. 115-334 signed; five-year authorization of commodity, conservation, nutrition, trade, credit, research, forestry, horticulture and crop insurance programs."}
+      - {label: First extension, date: "2023-11-16", change_summary: "Continuing appropriations act extended expiring 2018 Farm Bill authorities, generally through FY2024 or crop year 2024."}
+      - {label: Second extension, date: "2024-12-21", change_summary: "American Relief Act, 2025 extended authorities, generally through FY2025 or crop year 2025."}
+      - {label: Reconciliation law (Pub. L. 119-21), date: "2025-07-04", change_summary: "Raised commodity reference prices and revenue guarantees from crop year 2025, expanded crop insurance premium support, and changed SNAP work requirements and state cost-sharing (administrative share rising from FY2027; benefit share tied to error rates)."}
+      - {label: Third extension, date: "2025-11", change_summary: "FY2026 continuing appropriations act extended remaining 2018 authorities, generally through 30 September 2026."}
+      - {label: Farm, Food, and National Security Act of 2026 (passed Congress), date: "2026-12-18", change_summary: "New five-year farm bill passed both chambers and was sent to the President; reported to reauthorize programs through FY2031. Signature not confirmed at verification."}
+    details:
+      scope: Titles typically cover commodities, conservation, trade, nutrition (SNAP and food distribution programs), credit, rural development, research and extension, forestry, energy, horticulture and crop insurance. Programs with permanent baseline (such as crop insurance and SNAP) continue under permanent law even when the farm bill lapses; others lapse without extension.
+      applicability: Producers, landowners, food assistance participants and states administering SNAP. Program rules flow through USDA agency regulations (FSA, RMA, NRCS, FNS and others), which lag statutory changes; confirm current rules with the administering agency.
+      relevant_controls: []
+    sources: [congress-pl-115-334, congress-pl-119-21, ers-farm-commodity-policy, congress-gov]
+    related: ["org:usda", "org:usda-fsa", "org:usda-rma", "org:usda-nrcs", "org:usda-fns", "segment:food-assistance", "guidance:crop-insurance-and-risk-tools", "material:agricultural-credit", "course:agricultural-economics", "course:regulatory-landscape"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- national policy
+  - slug: hspd-9
+    name: "Homeland Security Presidential Directive 9 (HSPD-9): Defense of United States Agriculture and Food"
+    category: National security policy
+    summary: The 2004 presidential directive that established a national policy to defend the agriculture and food system against terrorist attacks, major disasters and other emergencies, covering awareness, vulnerability assessment, surveillance, response and recovery, and research.
+    issuing_authority: The White House
+    jurisdiction: United States (federal executive branch)
+    doc_type: guidance
+    publication_date: "2004-01-30"
+    revision_date: null
+    effective_date: "2004-01-30"
+    legal_status: "No revocation found as of 2026-12-20; treated as in effect. Its sector partnership framework was later absorbed into PPD-21 (2013) and NSM-22 (2024). Verify current status with the White House or DHS before relying on it."
+    official_url: null
+    versions:
+      - {label: Issued, date: "2004-01-30", change_summary: "Directed USDA, HHS, DHS, EPA and others to build surveillance networks, vulnerability assessments, response and recovery capabilities, and countermeasure research for agriculture and food."}
+    details:
+      scope: Federal coordination to protect agriculture and food from intentional, accidental and natural threats, including animal and plant disease surveillance networks, veterinary stockpiles, laboratory networks, and food defense research.
+      applicability: Directs federal agencies; private owners and operators are affected indirectly through programs, laboratory networks and partnerships it established. The publication date shown is the date commonly cited for signature; confirm against the official text.
+      relevant_controls: [threat-intelligence-sharing, food-defense-integration, incident-response-plan]
+    sources: [cisa-food-ag-sector, fda-food-defense]
+    related: ["regulation:nsm-22", "regulation:nipp-2013", "regulation:food-ag-ssp-2015", "sector:food-and-agriculture", "org:usda", "org:fda", "threat:intentional-adulteration", "threat:animal-disease-introduction", "guidance:public-private-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: nsm-22
+    name: "National Security Memorandum 22 (NSM-22): Critical Infrastructure Security and Resilience"
+    category: National security policy
+    summary: The April 2024 presidential memorandum that replaced PPD-21 as the framework for U.S. critical infrastructure policy, kept the 16 sectors, renamed sector-specific agencies as Sector Risk Management Agencies, and set expectations for minimum security and resilience requirements.
+    issuing_authority: The White House
+    jurisdiction: United States (federal executive branch)
+    doc_type: guidance
+    publication_date: "2024-04-30"
+    revision_date: null
+    effective_date: "2024-04-30"
+    legal_status: "Under review; no formal revocation found as of 2026-12-20. Executive Order 14239 (18 March 2025) directed a review of NSM-22 with recommendations for modification, and a 2026 National Resilience Strategy was later issued. NSPM-19 (11 December 2026) on cybersecurity did not, per its public fact sheet, mention NSM-22. Verify current status with the White House and CISA."
+    official_url: "https://www.cisa.gov/national-security-memorandum-critical-infrastructure-security-and-resilience"
+    versions:
+      - {label: PPD-21 (predecessor), date: "2013-02-12", change_summary: "Presidential Policy Directive 21 defined the 16 critical infrastructure sectors and sector-specific agencies."}
+      - {label: NSM-22 issued, date: "2024-04-30", change_summary: "Superseded PPD-21; designated Sector Risk Management Agencies (USDA and HHS/FDA for Food and Agriculture) and directed a national risk management cycle."}
+      - {label: Placed under review, date: "2025-03-18", change_summary: "Executive Order 14239 listed NSM-22 among policies to be reviewed and possibly modified."}
+    details:
+      scope: Federal roles for critical infrastructure security and resilience, including CISA as national coordinator, Sector Risk Management Agencies, risk assessments and sector risk management plans. USDA and HHS (through FDA) are co-SRMAs for Food and Agriculture.
+      applicability: Directs federal agencies; affects owners and operators through SRMA programs, information sharing and any requirements set by regulators. Because the policy is under review, check for changes before citing specific directives.
+      relevant_controls: [governance-roles, risk-assessment, threat-intelligence-sharing, incident-reporting]
+    sources: [cisa-nsm-22, fr-eo-14239, cisa-sectors]
+    related: ["regulation:hspd-9", "regulation:nipp-2013", "regulation:food-ag-ssp-2015", "regulation:circia", "sector:food-and-agriculture", "org:cisa", "org:usda", "org:fda", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-20
+
+  - slug: nipp-2013
+    name: "National Infrastructure Protection Plan 2013: Partnering for Critical Infrastructure Security and Resilience"
+    category: National security policy
+    summary: The national plan describing how government and industry partner to manage risk to critical infrastructure, through sector coordinating councils, government coordinating councils and a shared risk management framework.
+    issuing_authority: U.S. Department of Homeland Security
+    jurisdiction: United States (national; voluntary partnership framework)
+    doc_type: guidance
+    publication_date: "2013-12"
+    revision_date: null
+    effective_date: null
+    legal_status: "Most recent published NIPP found as of 2026-12-20. NSM-22 called for a successor national infrastructure risk management plan; publication of a replacement was not confirmed during verification. Verify with CISA."
+    official_url: "https://www.cisa.gov/resources-tools/resources/nipp-2013-partnering-critical-infrastructure-security-and-resilience"
+    versions:
+      - {label: NIPP 2006, date: "2006", change_summary: "First National Infrastructure Protection Plan."}
+      - {label: NIPP 2009, date: "2009", change_summary: "Updated plan emphasizing resilience alongside protection."}
+      - {label: NIPP 2013, date: "2013-12", change_summary: "Aligned with PPD-21; streamlined the risk management framework and partnership model."}
+    details:
+      scope: The voluntary public-private partnership structure (including the Food and Agriculture Sector Coordinating Council and Government Coordinating Council), the critical infrastructure risk management framework, and the basis for sector-specific plans.
+      applicability: Voluntary for private owners and operators; guides federal and state partners.
+      relevant_controls: [risk-assessment, governance-roles, threat-intelligence-sharing]
+    sources: [dhs-nipp, cisa-sectors]
+    related: ["regulation:food-ag-ssp-2015", "regulation:nsm-22", "guidance:public-private-coordination", "org:cisa", "org:food-ag-isac", "sector:food-and-agriculture"]
+    last_verified: 2026-12-20
+
+  - slug: food-ag-ssp-2015
+    name: Food and Agriculture Sector-Specific Plan (2015)
+    category: National security policy
+    summary: The joint USDA, HHS/FDA and sector partner plan describing the Food and Agriculture Sector's risk profile, goals and priorities for security and resilience, built on the NIPP 2013 framework.
+    issuing_authority: U.S. Department of Agriculture and U.S. Department of Health and Human Services (FDA), with sector partners
+    jurisdiction: United States (national; voluntary)
+    doc_type: guidance
+    publication_date: "2015"
+    revision_date: "2020-12-17"
+    effective_date: null
+    legal_status: "Most recent published Food and Agriculture sector plan found as of 2026-12-20 (CISA page revision dated 17 December 2020). NSM-22 called for sector risk management plans; a successor plan was not confirmed during verification. Verify with USDA, FDA and CISA."
+    official_url: "https://www.cisa.gov/resources-tools/resources/food-and-agriculture-sector-specific-plan-2015"
+    versions:
+      - {label: 2010 plan, date: "2010", change_summary: "Earlier Food and Agriculture Sector-Specific Plan."}
+      - {label: 2015 plan, date: "2015", change_summary: "Updated the 2010 plan in line with NIPP 2013 and PPD-21."}
+    details:
+      scope: Sector profile (farms, food manufacturing, distribution, retail and food service), dependencies on water, energy, transportation and communications, risk landscape including animal and plant disease, food contamination and cyber threats, and joint priorities.
+      applicability: Voluntary planning reference for owners, operators and government partners; useful context for exercises and risk assessments.
+      relevant_controls: [risk-assessment, supply-chain-risk-management, business-continuity, threat-intelligence-sharing]
+    sources: [food-ag-ssp-2015, cisa-food-ag-sector]
+    related: ["regulation:nipp-2013", "regulation:nsm-22", "regulation:hspd-9", "sector:food-and-agriculture", "org:usda", "org:fda", "org:cisa", "course:cross-sector-dependencies", "guidance:public-private-coordination"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- cybersecurity
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework (CSF) 2.0
+    category: Cybersecurity framework
+    summary: A voluntary, outcome-based framework organized around six functions (Govern, Identify, Protect, Detect, Respond, Recover) that any organization, from a family farm cooperative to a multinational food processor, can use to manage cybersecurity risk.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2024-02-26"
+    revision_date: null
+    effective_date: null
+    legal_status: "Current version. Voluntary; referenced by many sector programs and by the CISA Cybersecurity Performance Goals."
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Version 1.0, date: "2014-02-12", change_summary: "Original Framework for Improving Critical Infrastructure Cybersecurity."}
+      - {label: Version 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management and refined identity and self-assessment content."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Added the Govern function, broadened scope beyond critical infrastructure and added implementation examples and quick-start guides."}
+    details:
+      scope: Enterprise cybersecurity risk management across IT and operational technology, including supply chain risk.
+      applicability: Voluntary. Food and agriculture organizations commonly use it with OT-specific guidance (NIST SP 800-82, ISA/IEC 62443) for plant control systems.
+      relevant_controls: [governance-roles, cybersecurity-policy, asset-inventory, risk-assessment, supply-chain-risk-management, mfa, logging-monitoring, incident-response-plan, recovery-plan, security-metrics]
+    sources: [nist-csf-2]
+    related: ["regulation:cisa-cpg", "regulation:nist-sp-800-82", "regulation:isa-iec-62443", "org:nist", "course:cybersecurity-for-agriculture", "threat:ransomware", "sector:information-technology"]
+    last_verified: 2026-12-20
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: Incident reporting
+    summary: Law requiring covered critical infrastructure entities to report substantial cyber incidents to CISA within 72 hours and ransom payments within 24 hours, once CISA's implementing rule takes effect.
+    issuing_authority: U.S. Congress (implemented by CISA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-03-15"
+    revision_date: "2024-04-04"
+    effective_date: null
+    legal_status: "Law enacted; reporting obligations not yet in effect. CISA published a proposed rule on 4 April 2024 and held town halls in June 2026; as of 2026-12-20 CISA states it continues to work on the final rule, and no final rule had been published. Trade press reported the final rule under OMB review from October 2026 (unconfirmed). Proposed rule; final rule not published as of verification."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"
+    versions:
+      - {label: Enacted, date: "2022-03-15", change_summary: "Signed as Division Y of the Consolidated Appropriations Act, 2022."}
+      - {label: Proposed rule, date: "2024-04-04", change_summary: "NPRM defined covered entities (including sector-based criteria for Food and Agriculture), covered incidents, report contents and timelines; comments closed 3 July 2024."}
+      - {label: Town hall meetings, date: "2026-06-15", change_summary: "CISA held town halls (15-18 June 2026) to gather further input on scope and burden."}
+    details:
+      scope: Covered entities in critical infrastructure sectors as defined in the final rule. Proposed criteria would reach many larger food manufacturers, processors and distributors, among others.
+      applicability: Not yet enforceable. Organizations should prepare incident classification, 72-hour reporting workflows and ransom-payment decision processes, and watch CISA.gov/CIRCIA for the final rule.
+      relevant_controls: [incident-reporting, incident-response-plan, forensics-readiness, logging-monitoring, communications-plan]
+    sources: [cisa-circia, federal-register]
+    related: ["org:cisa", "threat:ransomware", "regulation:nsm-22", "regulation:cisa-cpg", "course:ransomware-preparedness", "incident:jbs-ransomware-2021", "sector:food-and-agriculture"]
+    last_verified: 2026-12-20
+
+  - slug: cisa-cpg
+    name: CISA Cross-Sector Cybersecurity Performance Goals (CPGs) 2.0
+    category: Cybersecurity framework
+    summary: A short, prioritized set of voluntary cybersecurity practices that CISA recommends for critical infrastructure owners and operators of every size, mapped to NIST CSF 2.0.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2022-10-27"
+    revision_date: "2025-12-11"
+    effective_date: null
+    legal_status: "Current version 2.0 (December 2025). Voluntary."
+    official_url: "https://www.cisa.gov/cpg"
+    versions:
+      - {label: Version 1.0, date: "2022-10-27", change_summary: "Initial cross-sector performance goals."}
+      - {label: Version 1.0.1, date: "2023-03-21", change_summary: "Realigned to NIST CSF functions and adjusted some goals."}
+      - {label: Version 2.0, date: "2025-12-11", change_summary: "Added a governance component and goals on third-party risk, zero trust and incident communication; aligned to NIST CSF 2.0."}
+    details:
+      scope: High-impact baseline practices such as multifactor authentication, asset inventory, log collection, backups, vulnerability management, OT-specific practices and incident planning.
+      applicability: Voluntary. A practical starting point for small and mid-size food and agriculture businesses with limited security staff.
+      relevant_controls: [mfa, asset-inventory, ot-asset-inventory, offline-backups, patch-management, vulnerability-management, logging-monitoring, security-awareness-training, incident-response-plan, third-party-risk, governance-roles]
+    sources: [cisa-cpg]
+    related: ["regulation:nist-csf-2", "org:cisa", "course:cybersecurity-for-agriculture", "threat:ransomware", "threat:business-email-compromise"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-82
+    name: "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security"
+    category: Cybersecurity framework
+    summary: NIST guidance on securing operational technology such as the PLCs, SCADA and HMIs that run food plants, grain handling, cold storage and irrigation, while respecting safety and uptime requirements.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary)
+    doc_type: guidance
+    publication_date: "2023-09-28"
+    revision_date: null
+    effective_date: null
+    legal_status: "Current revision (Rev. 3). Voluntary guidance."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    versions:
+      - {label: Original, date: "2011-06", change_summary: "Guide to Industrial Control Systems (ICS) Security."}
+      - {label: Revision 2, date: "2015-05", change_summary: "Updated ICS guidance and tailored overlay of SP 800-53 controls."}
+      - {label: Revision 3, date: "2023-09-28", change_summary: "Broadened scope from ICS to OT generally and updated the OT overlay for SP 800-53 Rev. 5."}
+    details:
+      scope: OT architectures, risk management, security program development and a control overlay for OT environments.
+      applicability: Voluntary; relevant to food processing plants, beverage plants, dairy processing, cold storage and connected farm infrastructure.
+      relevant_controls: [ot-asset-inventory, it-ot-separation, network-segmentation, secure-remote-access, ot-network-monitoring, manual-operations-fallback, vendor-access-control, removable-media-control]
+    sources: [nist-sp-800-82r3]
+    related: ["regulation:isa-iec-62443", "regulation:nist-csf-2", "technology:food-plant-plc", "technology:food-plant-scada", "technology:hmi-operator-stations", "threat:ot-disruption", "course:ot-security-in-food-processing", "org:nist"]
+    last_verified: 2026-12-20
+
+  - slug: isa-iec-62443
+    name: ISA/IEC 62443 series (Security for industrial automation and control systems)
+    category: Cybersecurity framework
+    summary: An international consensus series of standards for securing industrial automation and control systems, covering asset owner programs, system design with zones and conduits, and secure product development by suppliers.
+    issuing_authority: ISA and IEC
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: "Voluntary consensus standards; individual parts are published and revised on separate schedules. Check ISA or IEC for the current edition of each part."
+    official_url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+    versions: []
+    details:
+      scope: Roles of asset owners, integrators and product suppliers; security levels; zones and conduits; system and component security requirements; secure development lifecycle.
+      applicability: Voluntary. Increasingly specified in procurement for food plant automation, packaging lines and process equipment.
+      relevant_controls: [network-segmentation, it-ot-separation, secure-software-development, vendor-access-control, secure-configuration, ot-asset-inventory]
+    sources: [isa-62443]
+    related: ["regulation:nist-sp-800-82", "technology:food-plant-plc", "technology:food-plant-scada", "technology:clean-in-place-systems", "threat:ot-disruption", "threat:supply-chain-software-compromise", "segment:food-manufacturing"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- food safety standards
+  - slug: codex-food-hygiene
+    name: "Codex General Principles of Food Hygiene (CXC 1-1969)"
+    category: Food safety standard
+    summary: The Codex Alimentarius code of practice that sets out the international baseline of good hygiene practices across the food chain and, in its HACCP chapter, the seven HACCP principles. Widely used as the reference for national rules and private schemes.
+    issuing_authority: Codex Alimentarius Commission (FAO/WHO)
+    jurisdiction: International (voluntary; referenced in WTO SPS context)
+    doc_type: voluntary_standard
+    publication_date: "1969"
+    revision_date: "2020"
+    effective_date: null
+    legal_status: "Current text as revised in 2020 (with later editorial amendments). Voluntary international standard; becomes binding only where adopted into national law."
+    official_url: "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/"
+    versions:
+      - {label: Adopted, date: "1969", change_summary: "Original General Principles of Food Hygiene."}
+      - {label: HACCP annex, date: "1997", change_summary: "Added HACCP system and guidelines for its application."}
+      - {label: 2020 revision, date: "2020", change_summary: "Restructured into good hygiene practices and HACCP chapters, introduced food safety culture and allergen management concepts."}
+    details:
+      scope: Primary production through to consumption; establishment design, training, cleaning, pest control, personal hygiene, control of operations, product information and transport; HACCP principles and application steps.
+      applicability: Voluntary for businesses; governments and certification schemes reference it. Summarised here, not reproduced.
+      relevant_controls: []
+    sources: [codex]
+    related: ["org:codex", "org:fao", "safety:haccp", "safety:sanitation-ssops", "safety:food-safety-culture", "safety:allergen-control", "regulation:iso-22000"]
+    last_verified: 2026-12-20
+
+  - slug: iso-22000
+    name: "ISO 22000:2018 Food safety management systems"
+    category: Food safety standard
+    summary: The international standard for food safety management systems for any organization in the food chain, combining HACCP principles, prerequisite programs and the ISO management system structure.
+    issuing_authority: International Organization for Standardization (ISO)
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2018-06"
+    revision_date: "2024"
+    effective_date: null
+    legal_status: "Current edition ISO 22000:2018 with a 2024 amendment on climate change considerations. Voluntary; certifiable. Check ISO for revision activity."
+    official_url: "https://www.iso.org/standard/65464.html"
+    versions:
+      - {label: First edition, date: "2005", change_summary: "Original ISO 22000 food safety management system standard."}
+      - {label: Second edition, date: "2018-06", change_summary: "Adopted the ISO high-level structure, clarified risk concepts and the two PDCA cycles."}
+      - {label: Amendment 1, date: "2024", change_summary: "Added climate change considerations to context and interested parties clauses, as for other ISO management system standards."}
+    details:
+      scope: Requirements for planning, implementing, operating, maintaining and updating a food safety management system, including hazard control plans and prerequisite programs.
+      applicability: Voluntary. FSSC 22000, a GFSI-recognized scheme, builds on ISO 22000 with sector-specific prerequisite programs. Summarised here, not reproduced.
+      relevant_controls: []
+    sources: [iso-22000]
+    related: ["regulation:gfsi-benchmarking", "regulation:codex-food-hygiene", "safety:haccp", "safety:food-safety-culture", "segment:food-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: gfsi-benchmarking
+    name: GFSI Benchmarking Requirements
+    category: Food safety standard
+    summary: Requirements published by the Global Food Safety Initiative against which private food safety certification programmes (such as BRCGS, FSSC 22000, SQF and IFS) are benchmarked and recognized. Many retailers and food service buyers require suppliers to hold a GFSI-recognized certificate.
+    issuing_authority: Global Food Safety Initiative (Consumer Goods Forum)
+    jurisdiction: International (voluntary, market-driven)
+    doc_type: voluntary_standard
+    publication_date: "2024-12"
+    revision_date: null
+    effective_date: null
+    legal_status: "Current version 2024 (published December 2024), replacing version 2020.1; certification programme owners transition to v2024 on GFSI's schedule. Voluntary."
+    official_url: "https://mygfsi.com/"
+    versions:
+      - {label: Version 2020.1, date: "2020", change_summary: "Introduced food safety culture and other updated requirements."}
+      - {label: Version 2024, date: "2024-12", change_summary: "Revised governance, process and implementation handbooks after public consultation."}
+    details:
+      scope: Governance and operations of certification programme owners, plus food safety management, good practice and HACCP requirements across scopes such as farming, processing, storage and distribution.
+      applicability: Not a law. Commercial requirement in many supply contracts. Summarised here, not reproduced.
+      relevant_controls: [third-party-risk, supply-chain-risk-management]
+    sources: [gfsi]
+    related: ["regulation:iso-22000", "regulation:codex-food-hygiene", "safety:food-safety-culture", "safety:haccp", "segment:grocery-retail", "org:fmi"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- state
+  - slug: sb-1383-style-food-waste-laws
+    name: "State organic waste and food recovery laws (example: California SB 1383)"
+    category: State law
+    summary: A growing set of state and local laws restrict landfilling of organic waste and require larger food generators to donate surplus edible food. California's SB 1383 is the most comprehensive example, with goals of a 75% cut in landfilled organic waste and recovery of 20% of edible food that would otherwise be discarded, both by 2025.
+    issuing_authority: State legislatures and agencies (example - California Legislature and CalRecycle)
+    jurisdiction: United States (state and local; varies by state)
+    doc_type: guidance
+    publication_date: "2016-09-19"
+    revision_date: null
+    effective_date: "2022-01-01"
+    legal_status: "Overview only. California SB 1383 is in force, with CalRecycle regulations effective 1 January 2022 and phased edible food recovery obligations; other states (for example Massachusetts, Vermont, New York, Connecticut, Rhode Island, New Jersey and Washington) have their own organic waste or food donation rules with different thresholds and dates. Verify current requirements with the relevant state agency."
+    official_url: "https://calrecycle.ca.gov/organics/slcp/"
+    versions:
+      - {label: California SB 1383 signed, date: "2016-09-19", change_summary: "Set statewide targets to reduce short-lived climate pollutants, including methane from landfilled organic waste."}
+      - {label: CalRecycle regulations effective, date: "2022-01-01", change_summary: "Jurisdictions required to provide organics collection; Tier 1 commercial edible food generators (for example supermarkets and food distributors) required to arrange recovery."}
+      - {label: Tier 2 generators phased in, date: "2024-01-01", change_summary: "Edible food recovery obligations extended to Tier 2 generators such as larger restaurants, hotels and institutional food services."}
+    details:
+      scope: Organic waste collection and diversion, edible food donation by commercial generators, recordkeeping and contracts with food recovery organizations, and local enforcement. Federal policy (the EPA food recovery hierarchy and liability protections under the Bill Emerson Good Samaritan Food Donation Act) provides context but is not covered in detail here.
+      applicability: Varies by state, generator type and size. This entry summarises a policy trend for awareness and is not a compliance determination for any jurisdiction.
+      relevant_controls: []
+    sources: [calrecycle-sb1383, epa-sustainable-food]
+    related: ["segment:grocery-retail", "segment:food-service", "segment:food-assistance", "facility:food-bank", "facility:grocery-store", "facility:restaurant-kitchen", "org:feeding-america", "org:epa"]
+    last_verified: 2026-12-20

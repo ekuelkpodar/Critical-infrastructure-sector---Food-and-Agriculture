@@ -1,0 +1,1016 @@
+table: learning_courses
+items:
+  # ------------------------------------------------------------------ FOUNDATIONS
+  - slug: introduction-to-food-and-agriculture
+    name: Introduction to the Food and Agriculture Sector
+    category: Foundations
+    level: beginner
+    summary: What the Food and Agriculture Sector includes, why it is one of the 16 U.S. critical infrastructure sectors, who shares responsibility for it, and how the Atlas organizes it.
+    details:
+      objectives:
+        - Explain in plain language why food and agriculture is treated as critical infrastructure
+        - Describe the main parts of the sector, from farm inputs and production to processing, distribution, retail and food service
+        - Identify USDA and HHS (through FDA) as the agencies that share the Sector Risk Management Agency role
+        - Navigate the Atlas modules that cover each part of the sector
+      further_reading:
+        - "CISA, Food and Agriculture Sector profile"
+        - "Food and Agriculture Sector-Specific Plan (2015)"
+        - "National Infrastructure Protection Plan (NIPP 2013)"
+        - "USDA ERS, Ag and Food Statistics: Charting the Essentials"
+    sources: [cisa-food-ag-sector, cisa-sectors, food-ag-ssp-2015, usda, fda, applied-insight-editorial]
+    related:
+      - RELATED_TO sector:food-and-agriculture
+      - RELATED_TO org:usda
+      - RELATED_TO org:fda
+      - RELATED_TO org:cisa
+      - RELATED_TO regulation:food-ag-ssp-2015
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-food-is-critical-infrastructure
+        title: Why food is critical infrastructure
+        body:
+          - "Critical infrastructure is the set of systems and assets so essential that their loss would seriously harm national security, the economy, public health or safety. Food belongs on that list for an obvious reason: every person needs to eat every day, and most people depend on a long chain of farms, factories, trucks and stores they never see."
+          - "U.S. national policy groups critical infrastructure into 16 sectors, and Food and Agriculture is one of them. In the Atlas it is Sector 10. The sector covers the businesses and systems that grow, raise, process, store, move, sell and serve food, along with the inputs and services that keep them running."
+          - "The sector is unusual because it is so spread out. It includes huge food manufacturing plants and small family farms, national grocery chains and corner restaurants, global commodity traders and local food banks. Most of these are privately owned, so protecting the sector depends on partnership between government and industry."
+          - "Food and agriculture also depends on other sectors. Farms and food plants need electricity, water, fuel, transportation, communications and financial services. A disruption in any of those can show up later as empty shelves or higher prices, which is why the Atlas has a cross-sector view."
+        key_terms:
+          - {term: Critical infrastructure, definition: "Systems and assets whose loss or disruption would have a debilitating effect on security, the economy, public health or safety."}
+          - {term: Food and Agriculture Sector, definition: "The U.S. critical infrastructure sector covering food and agricultural production, processing, distribution, retail and food service, and their supporting inputs."}
+          - {term: Interdependency, definition: "A reliance between sectors, such as food processing depending on electricity and water."}
+          - {term: Owner and operator, definition: "The business or organization that owns or runs an asset and is responsible for its day-to-day safety and security."}
+        see_also: [/overview, /cross-sector, /ecosystem]
+      - slug: who-is-responsible
+        title: Who shares responsibility
+        body:
+          - "Each critical infrastructure sector has one or more Sector Risk Management Agencies. For Food and Agriculture, that role is shared by the U.S. Department of Agriculture and the Department of Health and Human Services, which acts mainly through the Food and Drug Administration."
+          - "The split roughly follows the regulatory map. USDA is responsible for much of agricultural production, animal and plant health, and the inspection of meat, poultry and certain egg products. FDA is responsible for the safety of most other foods, including produce, dairy, seafood and packaged foods, and for animal feed."
+          - "Other agencies play important parts. CISA coordinates national critical infrastructure security and resilience, including cybersecurity guidance. EPA regulates pesticides. CDC tracks foodborne illness. State and local agencies carry out many inspections and emergency responses."
+          - "Industry groups and information sharing organizations connect companies with each other and with government. The Organizations module in the Atlas lists these bodies and links them to the topics they work on."
+        key_terms:
+          - {term: Sector Risk Management Agency, definition: "A federal agency designated to lead risk management and coordination for a critical infrastructure sector. For Food and Agriculture, USDA and HHS (FDA) share the role."}
+          - {term: USDA, definition: "The U.S. Department of Agriculture, responsible for farm programs, animal and plant health, meat and poultry inspection, nutrition assistance and agricultural statistics."}
+          - {term: FDA, definition: "The U.S. Food and Drug Administration, part of HHS, responsible for the safety of most foods other than meat, poultry and certain egg products."}
+        see_also: [/organizations, /organizations/usda, /organizations/fda, /regulations]
+      - slug: map-of-the-sector
+        title: A map of the sector and the Atlas
+        body:
+          - "It helps to picture the sector as a chain. At one end are agricultural inputs such as seed, fertilizer, feed, fuel and machinery. Next come crop and animal production. Then food manufacturing turns raw commodities into products. Wholesale distribution, cold storage and transportation move products, and grocery retail and food service put food in front of consumers."
+          - "Food assistance programs and food banks form another important link, helping households that cannot always afford enough food. Research and extension services support all parts of the chain with new knowledge."
+          - "The Atlas follows the same structure. The Ecosystem and Supply Chain views show how the parts connect. The Crops, Livestock and Inputs modules go deeper on production. The Industries pages use official industry codes to show food manufacturing. The Food Dollar, Economy and Food Security modules explain the money and the people."
+          - "Every number in the Atlas is tied to a named source and year. When you want a figure, open the module, check the source note and the date, and remember that official statistics are snapshots that are revised over time."
+        key_terms:
+          - {term: Supply chain, definition: "The linked set of businesses and activities that move a product from raw materials to the final user."}
+          - {term: Segment, definition: "A major part of the sector in the Atlas, such as crop production, food manufacturing or grocery retail."}
+          - {term: Agricultural input, definition: "A good or service a farm buys to produce crops or animals, such as seed, fertilizer, feed, fuel or labor."}
+        see_also: [/ecosystem, /supply-chain, /atlas, /segments/crop-production]
+    quiz:
+      - q: How many critical infrastructure sectors does U.S. national policy define?
+        options: ["10", "12", "16", "20"]
+        answer: 2
+        explain: There are 16 sectors. Food and Agriculture is numbered Sector 10 in the Atlas.
+      - q: Which agencies share the Sector Risk Management Agency role for Food and Agriculture?
+        options: [EPA and DOE, USDA and HHS (through FDA), DHS and DOT, Treasury and Commerce]
+        answer: 1
+        explain: USDA and HHS, acting mainly through FDA, share the role for the Food and Agriculture Sector.
+      - q: Which agency inspects most meat and poultry products?
+        options: [FDA, EPA, USDA, CDC]
+        answer: 2
+        explain: USDA, through its Food Safety and Inspection Service, inspects meat, poultry and certain egg products. FDA covers most other foods.
+      - q: Who owns and operates most of the food and agriculture sector?
+        options: [The federal government, State governments, Private businesses and farms, The military]
+        answer: 2
+        explain: Most of the sector is privately owned, which is why protection depends on partnership and information sharing.
+      - q: Why does the Atlas include a cross-sector view?
+        options: ["Because food has no dependencies", "Because farms and food plants depend on energy, water, transport and other sectors", "To compare sector budgets", "To rank sectors by size"]
+        answer: 1
+        explain: Disruptions in sectors such as energy, water or transportation can ripple into the food supply.
+
+  - slug: how-food-reaches-your-table
+    name: How Food Reaches Your Table
+    category: Foundations
+    level: beginner
+    summary: Follow food from field and farm through processing, distribution and retail to your plate, using the Atlas's interactive farm-to-table journeys.
+    details:
+      objectives:
+        - Describe the main stages a food product passes through from farm to consumer
+        - Explain the role of aggregation, processing, distribution and retail in each journey
+        - Use the Atlas journeys to trace where a product could be disrupted
+        - Recognize how different foods follow very different paths
+      further_reading:
+        - "USDA ERS, Food Dollar Series documentation"
+        - "USDA AMS, Market News and grading programs"
+        - "FDA, Food Safety Modernization Act overview"
+    sources: [ers-food-dollar, usda-ams, fda-fsma, applied-insight-editorial]
+    related:
+      - RELATED_TO journey:bread-wheat-to-loaf
+      - RELATED_TO journey:milk-farm-to-fridge
+      - RELATED_TO journey:salad-field-to-bowl
+      - RELATED_TO journey:burger-pasture-to-plate
+      - RELATED_TO segment:food-wholesale-distribution
+    last_verified: 2026-12-20
+    modules:
+      - slug: stages-of-the-journey
+        title: The stages of the journey
+        body:
+          - "Almost every food passes through the same broad stages, even if the details differ. It starts with production on a farm, ranch, orchard or pond. Then the raw product is gathered together, which is called aggregation. Grain goes to an elevator, milk to a tanker, cattle to a feedlot, and fresh vegetables to a packinghouse."
+          - "Next comes processing. Some foods need very little, such as washing and packing lettuce. Others are transformed completely: wheat becomes flour and then bread, and corn can become sweeteners, oils, animal feed and fuel ethanol. Processing adds safety steps, extends shelf life and creates the products people buy."
+          - "Distribution moves products from processors to the places where people buy or eat them. This stage includes wholesalers, distribution centers, cold storage warehouses and trucks, trains and ships. Perishable foods need refrigeration at every step, which is called the cold chain."
+          - "Finally, retail and food service put food in front of consumers through grocery stores, restaurants, schools and hospitals. Each stage adds cost, and the Food Dollar course explains how those costs add up to the price on the shelf."
+        key_terms:
+          - {term: Aggregation, definition: "Collecting raw products from many farms into larger lots, for example at a grain elevator or packinghouse."}
+          - {term: Processing, definition: "Turning raw agricultural products into food products through steps such as milling, cooking, pasteurizing, cutting or packaging."}
+          - {term: Distribution, definition: "Moving and storing products between processors and the stores, restaurants and institutions that sell or serve them."}
+          - {term: Food service, definition: "Businesses and institutions that prepare and serve meals away from home, such as restaurants, cafeterias and caterers."}
+        see_also: [/journeys, /supply-chain, /facilities/grain-elevator, /facilities/food-distribution-center]
+      - slug: four-journeys-compared
+        title: Four journeys compared
+        body:
+          - "Bread shows a long, mostly dry journey. Wheat is harvested, stored at elevators, milled into flour, baked, packaged and delivered. Because grain and flour are shelf-stable, storage can smooth out the timing between one harvest and the next."
+          - "Milk shows a short, fast, refrigerated journey. Milk is collected from dairy farms often, kept cold, pasteurized at a dairy plant and shipped quickly to stores. A delay of hours, not weeks, can matter, so power and transport are especially important."
+          - "A salad shows a fresh produce journey. Lettuce and other greens are harvested, cooled quickly, washed, packed and shipped cold to stores and restaurants. Fresh produce is usually eaten raw, so preventing contamination in the field and packinghouse is critical."
+          - "A burger combines several journeys. Cattle move from pasture to feedlot to a processing plant, while wheat for the bun, tomatoes and lettuce, and dairy for cheese follow their own paths. Open each journey in the Atlas to see its stages, facilities, inputs and the points where it could be disrupted."
+        key_terms:
+          - {term: Shelf-stable, definition: "Able to be stored safely at room temperature for a long time, like grain, flour and canned goods."}
+          - {term: Perishable, definition: "Likely to spoil quickly without refrigeration or other preservation."}
+          - {term: Packinghouse, definition: "A facility where fresh produce is cooled, washed, sorted and packed for shipment."}
+          - {term: Pasteurization, definition: "Heating a food such as milk to a set temperature for a set time to kill harmful microorganisms."}
+        see_also: [/journeys/bread-wheat-to-loaf, /journeys/milk-farm-to-fridge, /journeys/salad-field-to-bowl, /journeys/burger-pasture-to-plate]
+      - slug: finding-weak-points
+        title: Finding the weak points
+        body:
+          - "Tracing a journey makes it easier to see where things can go wrong. A weak point is any step that many products must pass through, that has few alternatives, or that cannot wait. Examples include a single processing plant serving a region, a key transport route, or refrigeration that depends on continuous power."
+          - "Weak points are not always physical. Many farms and food companies depend on software for ordering, scheduling, temperature monitoring and traceability. A cyber incident at a processor or distributor can stop shipments even when the plant itself is undamaged."
+          - "Workers are another link. Harvesting, processing and transport all depend on people, and illness, labor shortages or unsafe conditions can slow the whole chain."
+          - "The Atlas marks dependencies on each journey page and links them to the Resilience and Simulation modules, where you can explore what happens when one step is disrupted. This kind of thinking is useful for planners, students and businesses alike."
+        key_terms:
+          - {term: Chokepoint, definition: "A step in a supply chain that many products must pass through, so a disruption there has wide effects."}
+          - {term: Cold chain, definition: "The unbroken series of refrigerated storage and transport steps that keeps perishable food at safe temperatures."}
+          - {term: Traceability, definition: "The ability to follow a food product and its ingredients backward and forward through the supply chain."}
+        see_also: [/resilience, /simulation, /journeys/chicken-egg-to-entree]
+    quiz:
+      - q: What is aggregation in a food supply chain?
+        options: [Selling food to consumers, Collecting raw products from many farms into larger lots, Cooking food in a restaurant, Testing food in a laboratory]
+        answer: 1
+        explain: Aggregation gathers products from many farms, for example at a grain elevator or packinghouse.
+      - q: Why is the milk journey more time-sensitive than the bread journey?
+        options: [Milk is shelf-stable, Milk is perishable and must stay cold, Wheat is harvested every day, Bread is never stored]
+        answer: 1
+        explain: Milk is perishable and depends on refrigeration and quick transport, while grain and flour can be stored.
+      - q: What is the cold chain?
+        options: [A list of frozen foods, The unbroken series of refrigerated storage and transport steps, A type of grain elevator, A government inspection program]
+        answer: 1
+        explain: The cold chain keeps perishable foods at safe temperatures from farm to consumer.
+      - q: Why is preventing contamination especially important for fresh salad greens?
+        options: [They are always cooked, They are usually eaten raw, They are never washed, They are stored for years]
+        answer: 1
+        explain: Because salad greens are usually eaten raw, there is no cooking step to kill pathogens.
+      - q: Which of these is an example of a non-physical weak point?
+        options: [A bridge on a transport route, A cyber incident affecting ordering and scheduling software, A grain bin, A tractor]
+        answer: 1
+        explain: Software and data systems are part of the supply chain, and a cyber incident can halt shipments without physical damage.
+
+  # ------------------------------------------------------------------ ECONOMICS
+  - slug: understanding-the-food-dollar
+    name: Understanding the Food Dollar
+    category: Economics
+    level: beginner
+    summary: Learn how USDA's Economic Research Service divides each dollar spent on domestically produced food among farms and the industries that move food to consumers, and how to use the Atlas Food Dollar Explorer.
+    details:
+      objectives:
+        - Explain what the ERS Food Dollar Series measures and what it does not
+        - Distinguish the farm share, the marketing bill, industry groups and primary factors
+        - Use the Food Dollar Explorer to compare years and food-at-home versus food-away-from-home spending
+        - Avoid common misreadings of the farm share
+      further_reading:
+        - "USDA ERS, Food Dollar Series documentation"
+        - "USDA ERS, Food Expenditure Series"
+        - "BEA, Input-Output Accounts"
+    sources: [ers-food-dollar, ers-food-expenditure, bea-io]
+    related:
+      - RELATED_TO segment:food-manufacturing
+      - RELATED_TO segment:food-service
+      - RELATED_TO segment:grocery-retail
+      - RELATED_TO org:usda-ers
+      - RELATED_TO journey:bread-wheat-to-loaf
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-the-food-dollar-measures
+        title: What the food dollar measures
+        body:
+          - "When you spend a dollar on food produced in the United States, that dollar is shared among many businesses: farms, food processors, packagers, transport companies, wholesalers, retailers, restaurants, energy suppliers and others. The Food Dollar Series, published by USDA's Economic Research Service, estimates how that dollar is divided."
+          - "The series is built from national input-output accounts, which describe how industries buy from and sell to each other. ERS uses these accounts to trace spending on domestically produced food back through the supply chain."
+          - "ERS presents the food dollar in three ways. The marketing bill series splits it into the farm share and the marketing share. The industry group series splits it among 13 industry groups, such as farm production, food processing, packaging, transportation, retail trade and food services. The primary factor series splits it among 4 primary factors: salaries and benefits, property income, taxes, and imports."
+          - "The food dollar covers domestic spending on food. It is an average across all foods and all buyers, so it does not tell you the split for a particular product such as a loaf of bread or a gallon of milk."
+        key_terms:
+          - {term: Food dollar, definition: "An ERS estimate of how a dollar spent on domestically produced food is divided among farms and other industries in the supply chain."}
+          - {term: Industry group, definition: "One of the 13 groups of industries ERS uses to divide the food dollar, such as food processing or food services."}
+          - {term: Primary factor, definition: "One of the 4 categories of payments ERS uses to divide the food dollar: salaries and benefits, property income, taxes, and imports."}
+          - {term: Input-output accounts, definition: "National statistics describing how industries buy from and sell to each other, used to build the food dollar."}
+        see_also: [/food-dollar, /economy, /data]
+      - slug: farm-share-and-marketing-bill
+        title: The farm share and the marketing bill
+        body:
+          - "The farm share is the portion of the food dollar paid to farms for raw agricultural commodities. The rest, called the marketing share or marketing bill, pays for everything that happens after the farm gate: processing, packaging, transport, wholesale, retail, food service, energy, finance, advertising and more."
+          - "The Food Dollar Explorer shows the farm share for each year in the series. Use it to see how the share changes over time, rather than relying on a number quoted from memory."
+          - "A small farm share does not by itself mean farmers are treated unfairly or that retailers earn large profits. Modern food includes a lot of processing, convenience and service, and many of those costs are wages paid to workers along the chain."
+          - "The split also differs for food eaten at home and food eaten away from home. A restaurant meal includes cooking, serving and the cost of the building, so the farm share of that dollar is smaller. The Explorer lets you compare the two."
+        key_terms:
+          - {term: Farm share, definition: "The portion of the food dollar paid to farms for raw agricultural commodities."}
+          - {term: Marketing bill, definition: "The portion of the food dollar that pays for activities after the farm gate, such as processing, transport, retail and food service."}
+          - {term: Food at home, definition: "Food bought from stores and prepared at home."}
+          - {term: Food away from home, definition: "Food bought from restaurants, cafeterias and other food service outlets."}
+        see_also: [/food-dollar, /segments/food-service, /segments/grocery-retail]
+      - slug: using-the-explorer
+        title: Using the Food Dollar Explorer
+        body:
+          - "Start by choosing a series: marketing bill, industry group or primary factor. Then choose a year. The Explorer shows each part of the dollar with its source and release date."
+          - "Compare years carefully. ERS revises the series when the underlying input-output accounts are updated, so a number from an older release may not match the current one. The Atlas stores the release it ingested and shows it in the source note."
+          - "The values are shares of a nominal dollar. They describe how spending is divided, not how much food costs or how prices changed. For price changes, look at consumer and producer price indexes in the Economy module."
+          - "Try a simple exercise. Pick the most recent year, note the share for food processing, food services and farm production, and then compare the same groups ten years earlier. Write down what changed and think about what might explain it."
+        key_terms:
+          - {term: Nominal, definition: "Measured in current dollars, without adjusting for inflation."}
+          - {term: Revision, definition: "A change a statistical agency makes to previously published figures when better data become available."}
+          - {term: Price index, definition: "A measure of how prices for a fixed set of goods change over time, such as the Consumer Price Index or Producer Price Index."}
+        see_also: [/food-dollar, /economy, /statistics]
+    quiz:
+      - q: Into how many industry groups does the ERS Food Dollar divide domestic food spending?
+        options: ["4", "8", "13", "20"]
+        answer: 2
+        explain: The industry group series divides the food dollar among 13 industry groups.
+      - q: What are the 4 primary factors in the Food Dollar Series?
+        options: ["Corn, wheat, soybeans and cattle", "Salaries and benefits, property income, taxes, and imports", "Farms, factories, stores and restaurants", "Fuel, fertilizer, seed and feed"]
+        answer: 1
+        explain: The primary factor series splits the dollar among salaries and benefits, property income, taxes, and imports.
+      - q: What is the farm share?
+        options: [The profit earned by grocery stores, The portion of the food dollar paid to farms for raw commodities, The share of farms owned by corporations, The share of food that is exported]
+        answer: 1
+        explain: The farm share is the portion of the food dollar paid to farms for raw agricultural commodities.
+      - q: Why is the farm share of a restaurant meal usually smaller than for food bought at a store?
+        options: ["Restaurants use no farm products", "The restaurant dollar also pays for cooking, serving and the building", "Farms charge restaurants less", "Restaurant food is imported"]
+        answer: 1
+        explain: Food away from home includes more services, so a smaller part of the dollar goes to farms.
+      - q: Where should you look to find the farm share for a particular year?
+        options: ["A news headline from memory", "The Food Dollar Explorer, which shows the share for each year with its source", "A crop yield chart", "The Livestock module"]
+        answer: 1
+        explain: The Explorer shows the farm share for each year with the ERS release it came from.
+
+  # ------------------------------------------------------------------ PRODUCTION
+  - slug: crops-101
+    name: Crops 101
+    category: Production
+    level: beginner
+    summary: An introduction to the major U.S. crops, from field crops like corn, soybeans and wheat to fruits, vegetables and nuts, and how to read crop data in the Atlas.
+    details:
+      objectives:
+        - Distinguish field crops from specialty crops and give examples of each
+        - Describe the basic crop cycle from planting to harvest and storage
+        - Explain how crops connect to food, feed, fuel and fiber uses
+        - Find crop statistics in the Atlas and interpret their units and years
+      further_reading:
+        - "USDA NASS, Census of Agriculture"
+        - "USDA NASS, Quick Stats database"
+        - "FAOSTAT, Crops and livestock products"
+        - "USDA Office of the Chief Economist, World Agricultural Supply and Demand Estimates"
+    sources: [nass-census-ag, nass-quickstats, faostat, usda-oce-wasde]
+    related:
+      - RELATED_TO commodity:corn
+      - RELATED_TO commodity:soybeans
+      - RELATED_TO commodity:wheat
+      - RELATED_TO commodity:lettuce
+      - RELATED_TO segment:crop-production
+      - RELATED_TO industry:111
+    last_verified: 2026-12-20
+    modules:
+      - slug: types-of-crops
+        title: Types of crops
+        body:
+          - "Crops are often grouped into field crops and specialty crops. Field crops are grown on large areas and are usually stored and traded in bulk. Examples include corn, soybeans, wheat, rice, sorghum, barley, cotton and hay."
+          - "Specialty crops include fruits, vegetables, tree nuts, dried fruits and horticulture. Examples in the Atlas include apples, oranges, grapes, strawberries, tomatoes, lettuce, potatoes and almonds. Many are perishable and need careful handling, cooling and fast transport."
+          - "Crops have many uses beyond the dinner plate. Corn is used for animal feed, sweeteners, starch, oil and fuel ethanol as well as food. Soybeans are crushed into meal for animal feed and oil for cooking and industry. Cotton provides fiber and cottonseed. These connections mean a change in one market can affect many others."
+          - "In official industry codes, crop production is NAICS 111, with subsectors for oilseeds and grains, vegetables and melons, fruits and tree nuts, greenhouse and nursery crops, and other crops. The Industries pages show this structure."
+        key_terms:
+          - {term: Field crop, definition: "A crop grown on large areas and usually handled in bulk, such as corn, soybeans, wheat or cotton."}
+          - {term: Specialty crop, definition: "Fruits, vegetables, tree nuts, dried fruits and horticulture crops, as defined for USDA programs."}
+          - {term: Oilseed, definition: "A crop grown mainly for the oil in its seeds, such as soybeans, canola or peanuts."}
+          - {term: Feed grain, definition: "A grain used mainly to feed livestock, such as corn, sorghum, barley or oats."}
+        see_also: [/crops, /crops/corn, /crops/soybeans, /industries/111]
+      - slug: the-crop-cycle
+        title: The crop cycle
+        body:
+          - "Most crops follow a cycle of planning, planting, growing, harvesting and storing or marketing. Farmers choose what to plant based on soil, climate, expected prices, input costs, crop insurance options and rotation plans."
+          - "During the growing season, crops need water, nutrients, protection from weeds, insects and diseases, and suitable weather. Inputs such as seed, fertilizer, crop protection products and irrigation help manage these needs. Weather remains the biggest source of uncertainty."
+          - "Harvest timing is critical. Grain is harvested when it reaches the right moisture content and then dried and stored in bins or delivered to elevators. Fresh produce is harvested at the right ripeness and cooled quickly to protect quality and safety."
+          - "Winter wheat is planted in the fall and harvested the next summer, while spring wheat and most corn and soybeans are planted in spring. Specialty crops in warm regions may be harvested much of the year. Crop pages in the Atlas show the typical calendar for each crop."
+        key_terms:
+          - {term: Crop rotation, definition: "Growing different crops in sequence on the same field to manage soil health, pests and nutrients."}
+          - {term: Moisture content, definition: "The share of a grain's weight that is water, which affects when it can be harvested and how safely it can be stored."}
+          - {term: Winter wheat, definition: "Wheat planted in the fall that grows through winter and is harvested the following summer."}
+        see_also: [/crops/wheat, /inputs/seed, /inputs/crop-protection-products, /environment]
+      - slug: reading-crop-data
+        title: Reading crop data
+        body:
+          - "Crop statistics use a few standard measures. Planted area is how much land was sown. Harvested area is how much was actually harvested. Yield is production per unit of harvested area. Production is the total amount harvested."
+          - "Units matter. U.S. sources often use acres and bushels, while international sources such as FAOSTAT use hectares and tonnes. A bushel is a volume measure whose standard weight differs by crop, so always check the unit before comparing."
+          - "The Atlas crop pages show the source and year next to every figure. U.S. county and state detail comes from the USDA Census of Agriculture, which is conducted every five years, and from NASS surveys. International comparisons come from FAOSTAT, which harmonises national statistics to international definitions."
+          - "Production in a single year can rise or fall sharply because of weather. When you study a crop, look at several years rather than one, and remember that the most recent figures may be preliminary."
+        key_terms:
+          - {term: Yield, definition: "The amount of crop produced per unit of harvested area, such as bushels per acre or tonnes per hectare."}
+          - {term: Harvested area, definition: "The land area from which a crop was actually harvested in a given year."}
+          - {term: Bushel, definition: "A U.S. volume unit for grain whose standard weight depends on the crop."}
+        see_also: [/crops, /statistics, /atlas, /data]
+    quiz:
+      - q: Which of these is a specialty crop?
+        options: [Corn, Soybeans, Strawberries, Sorghum]
+        answer: 2
+        explain: Fruits, vegetables and tree nuts are specialty crops. Corn, soybeans and sorghum are field crops.
+      - q: Soybeans are crushed mainly into which two products?
+        options: [Flour and sugar, Meal and oil, Starch and ethanol, Fiber and seed]
+        answer: 1
+        explain: Soybean crushing produces meal, mostly for animal feed, and oil.
+      - q: What is yield?
+        options: [Total land on a farm, Production per unit of harvested area, The price of a crop, The number of farms growing a crop]
+        answer: 1
+        explain: Yield is production divided by harvested area.
+      - q: Why should you check units before comparing U.S. and international crop data?
+        options: [All sources use the same units, U.S. sources often use acres and bushels while FAOSTAT uses hectares and tonnes, Units never affect comparisons, International sources only report prices]
+        answer: 1
+        explain: Different sources use different units, and bushel weights differ by crop.
+      - q: Which NAICS subsector covers crop production?
+        options: ["111", "112", "311", "424"]
+        answer: 0
+        explain: NAICS 111 is Crop Production. NAICS 112 is Animal Production and Aquaculture.
+
+  - slug: livestock-101
+    name: Livestock 101
+    category: Production
+    level: beginner
+    summary: An introduction to U.S. animal agriculture, including cattle, hogs, poultry, eggs, dairy and aquaculture, how animals move through the supply chain, and why animal health matters to the whole sector.
+    details:
+      objectives:
+        - Describe the main U.S. livestock, poultry and aquaculture sectors
+        - Explain how animals move from farm to processing and the role of feed
+        - Recognize why animal disease is a major risk for the food supply
+        - Find livestock information and statistics in the Atlas
+      further_reading:
+        - "USDA NASS, Census of Agriculture"
+        - "USDA APHIS, Animal Health programs"
+        - "USDA FSIS, Meat and poultry inspection overview"
+        - "World Organisation for Animal Health (WOAH), animal disease information"
+    sources: [nass-census-ag, usda-aphis, usda-fsis, woah]
+    related:
+      - RELATED_TO commodity:cattle
+      - RELATED_TO commodity:hogs
+      - RELATED_TO commodity:broilers
+      - RELATED_TO commodity:dairy-milk
+      - RELATED_TO segment:animal-production
+      - RELATED_TO threat:animal-disease-introduction
+    last_verified: 2026-12-20
+    modules:
+      - slug: main-livestock-sectors
+        title: The main livestock sectors
+        body:
+          - "Animal agriculture in the United States includes beef cattle, dairy cattle, hogs, broiler chickens raised for meat, laying hens for eggs, turkeys, sheep and lambs, and aquaculture such as catfish. Each has its own production system, facilities and markets."
+          - "Beef cattle often pass through several stages: cow-calf operations raise calves on pasture, stocker operations grow young cattle on forage, and feedlots finish them on rations high in grain before processing. Dairy farms keep cows for milk, which must be collected and cooled frequently."
+          - "Poultry production is highly coordinated. Many broiler chickens are raised by contract growers in poultry houses, using chicks and feed supplied by an integrated company that also processes the birds. Egg production takes place in layer houses, and eggs are washed, graded and packed."
+          - "Hogs are raised in specialized stages such as farrowing, nursery and finishing, often in climate-controlled buildings. Aquaculture raises fish and shellfish in ponds, tanks or net pens. In industry codes, animal production and aquaculture is NAICS 112."
+        key_terms:
+          - {term: Cow-calf operation, definition: "A farm or ranch that keeps a breeding herd of cows to produce calves."}
+          - {term: Feedlot, definition: "A facility where cattle are fed a high-energy ration to reach market weight before processing."}
+          - {term: Broiler, definition: "A chicken raised for meat."}
+          - {term: Vertical integration, definition: "When one company controls several stages of production, such as breeding, feed, growing and processing."}
+        see_also: [/livestock, /livestock/cattle, /livestock/broilers, /industries/112]
+      - slug: feed-processing-and-animal-health
+        title: Feed, processing and animal health
+        body:
+          - "Livestock depends heavily on crops. Corn and soybean meal are major feed ingredients, and hay and pasture feed cattle and other grazing animals. This links animal agriculture to grain markets, weather and fertilizer costs."
+          - "When animals reach market weight they go to meat or poultry processing plants, where USDA's Food Safety and Inspection Service provides inspection. Processing plants are large and specialized, so a closure can affect farmers who have animals ready for market and have few other options."
+          - "Animal health is a core concern. Contagious diseases can spread quickly between farms and can lead to animal losses, movement restrictions and trade limits. USDA's Animal and Plant Health Inspection Service leads federal efforts to prevent, detect and respond to animal diseases."
+          - "Biosecurity means the practices that keep disease out of a farm and stop it from spreading: controlling visitors and vehicles, cleaning equipment, isolating new animals and monitoring health. The Food Safety and Emergency modules describe these practices, and the Incidents module covers past animal disease outbreaks such as highly pathogenic avian influenza."
+        key_terms:
+          - {term: Biosecurity, definition: "Practices that prevent disease from entering a farm or spreading between animals and farms."}
+          - {term: Foreign animal disease, definition: "A serious animal disease not normally present in the country, whose introduction would trigger an emergency response."}
+          - {term: Inspection, definition: "Government oversight of animals and products at processing plants to ensure safety and correct labeling."}
+        see_also: [/food-safety/on-farm-biosecurity, /emergency/foreign-animal-disease-response, /incidents/hpai-2022-present, /inputs/animal-feed]
+    quiz:
+      - q: What is a feedlot?
+        options: [A grain mill, A facility where cattle are fed to market weight, A dairy processing plant, A pasture for calves]
+        answer: 1
+        explain: Feedlots finish cattle on high-energy rations before processing.
+      - q: What does vertical integration mean in poultry production?
+        options: ["Stacking birds in tall buildings", "One company controlling several stages such as breeding, feed, growing and processing", "Selling eggs directly to consumers", "Raising chickens without feed"]
+        answer: 1
+        explain: Integrated companies often supply chicks and feed to contract growers and process the birds.
+      - q: Which agency provides inspection at meat and poultry processing plants?
+        options: [USDA FSIS, FDA, EPA, OSHA]
+        answer: 0
+        explain: USDA's Food Safety and Inspection Service inspects meat and poultry processing.
+      - q: What is biosecurity?
+        options: [A computer security product, Practices that keep disease out of a farm and stop it spreading, A type of animal feed, A meat grading system]
+        answer: 1
+        explain: Biosecurity covers visitor control, cleaning, isolation of new animals and health monitoring.
+      - q: Why does a processing plant closure affect farmers?
+        options: [It has no effect on farmers, Farmers with animals ready for market may have few other places to send them, It lowers feed prices only, It only affects consumers]
+        answer: 1
+        explain: Processing capacity is concentrated, so a closure can leave animals with nowhere to go.
+
+  - slug: agricultural-inputs-and-fertilizer
+    name: Agricultural Inputs and Fertilizer
+    category: Production
+    level: intermediate
+    summary: Understand the goods and services farms buy, including seed, fertilizer, feed, fuel, machinery, labor and credit, with a closer look at nitrogen, phosphate and potash and how fertilizer links agriculture to energy and global trade.
+    details:
+      objectives:
+        - Identify the main categories of agricultural inputs and why each matters
+        - Explain the three primary crop nutrients and where each comes from
+        - Describe how natural gas prices and global trade affect fertilizer supply
+        - Use the Inputs module and fertilizer data in the Atlas
+      further_reading:
+        - "USDA ERS, Fertilizer Use and Price"
+        - "USDA ERS, Farm Income and Wealth Statistics (production expenses)"
+        - "FAOSTAT, Fertilizers by nutrient"
+        - "EPA, Agriculture and pesticides resources"
+    sources: [ers-fertilizer, ers-farm-income, faostat, epa-pesticides, eia]
+    related:
+      - RELATED_TO material:nitrogen-fertilizer
+      - RELATED_TO material:phosphate-fertilizer
+      - RELATED_TO material:potash
+      - RELATED_TO material:natural-gas
+      - RELATED_TO segment:agricultural-inputs
+      - RELATED_TO sector:chemical
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-farms-buy
+        title: What farms buy
+        body:
+          - "Farms are businesses that buy many goods and services to produce crops and animals. These purchases are called inputs. The main categories are seed, fertilizer, crop protection products, animal feed, animal health products, fuel, electricity, machinery, irrigation water, labor, packaging and credit."
+          - "Inputs connect agriculture to other sectors. Fertilizer and crop protection products come from the chemical sector. Fuel and electricity come from the energy sector. Machinery comes from manufacturing. Credit comes from the financial services sector. Problems in those sectors can raise farm costs or delay planting and harvest."
+          - "USDA's farm income statistics track farm production expenses by category. The Economy module shows these expenses with their source and year, so you can see which inputs are the largest costs and how they change."
+          - "Input timing matters. Fertilizer and seed must be in place before planting, feed must arrive every day, and fuel is needed at harvest. Because farm work follows the seasons, a short supply disruption at the wrong time can have a large effect."
+        key_terms:
+          - {term: Agricultural input, definition: "A good or service a farm buys to produce crops or animals."}
+          - {term: Production expenses, definition: "The total costs farms pay for inputs, as measured in USDA farm income statistics."}
+          - {term: Crop protection products, definition: "Herbicides, insecticides, fungicides and other products used to protect crops from pests and diseases."}
+          - {term: Agricultural credit, definition: "Loans that farms use to buy land, equipment and seasonal inputs."}
+        see_also: [/inputs, /inputs/seed, /inputs/animal-feed, /economy]
+      - slug: fertilizer-and-nutrients
+        title: Fertilizer and the three primary nutrients
+        body:
+          - "Plants need many nutrients, but three are applied in the largest amounts: nitrogen, phosphorus and potassium, often written N, P and K. Fertilizer labels show the share of each nutrient, usually as nitrogen, phosphate and potash."
+          - "Most nitrogen fertilizer starts with ammonia made by combining nitrogen from the air with hydrogen, usually from natural gas. That is why natural gas prices strongly influence nitrogen fertilizer costs. Common nitrogen products include anhydrous ammonia, urea and urea ammonium nitrate solutions."
+          - "Phosphate fertilizer is made from mined phosphate rock, usually treated with sulfuric acid. Potash is mined from underground deposits of potassium salts. Because these minerals are found in only some places, a large part of global supply comes from a limited number of countries, and international trade is essential."
+          - "Applying the right amount of fertilizer at the right time and place helps yields while reducing nutrient losses to water and air. Precision agriculture tools such as variable-rate application help farms do this."
+        key_terms:
+          - {term: Nitrogen fertilizer, definition: "Fertilizer supplying nitrogen, most of it derived from ammonia made with natural gas."}
+          - {term: Phosphate, definition: "The form in which phosphorus content is reported on fertilizer labels; produced mainly from mined phosphate rock."}
+          - {term: Potash, definition: "Potassium-bearing fertilizer, mined from deposits of potassium salts."}
+          - {term: Anhydrous ammonia, definition: "A concentrated nitrogen fertilizer stored as a liquid under pressure, which requires careful handling and secure storage."}
+        see_also: [/inputs/nitrogen-fertilizer, /inputs/phosphate-fertilizer, /inputs/potash, /inputs/natural-gas]
+      - slug: input-risks
+        title: Input risks and resilience
+        body:
+          - "Input markets can change quickly. Energy price spikes, trade restrictions, plant outages, transport bottlenecks and weather can all reduce supply or raise prices. Because farmers often buy inputs months before they sell their crop, price swings can squeeze farm income."
+          - "Some inputs also carry safety and security responsibilities. Anhydrous ammonia and ammonium nitrate must be stored and handled carefully, and agricultural retailers follow safety and security rules. The Physical Security module explains storage security principles at a high level."
+          - "Farms and agribusinesses manage input risk in several ways: buying ahead, using contracts, keeping some inventory, diversifying suppliers and using risk management tools. The Resilience module explains these strategies."
+          - "When studying input risk, combine several Atlas views: the Inputs pages for each input, the Economy module for expenses and prices, the Trade module for import dependence, and the Cross-Sector view for links to energy and chemicals."
+        key_terms:
+          - {term: Input price risk, definition: "The chance that the cost of inputs such as fertilizer, feed or fuel will rise unexpectedly."}
+          - {term: Agricultural retailer, definition: "A business that sells and often applies fertilizer, seed and crop protection products to farmers."}
+          - {term: Supplier diversification, definition: "Buying from more than one supplier or region to reduce the impact of any single disruption."}
+        see_also: [/resilience/input-price-risk-management, /physical-security/agrochemical-and-fertilizer-storage-security, /trade, /cross-sector]
+    quiz:
+      - q: What are the three primary crop nutrients?
+        options: ["Carbon, hydrogen and oxygen", "Nitrogen, phosphorus and potassium", "Calcium, iron and zinc", "Sulfur, sodium and chlorine"]
+        answer: 1
+        explain: Nitrogen, phosphorus and potassium (N, P and K) are applied in the largest amounts.
+      - q: Why do natural gas prices affect nitrogen fertilizer costs?
+        options: [Natural gas is used to transport all fertilizer, Most nitrogen fertilizer starts with ammonia made using hydrogen from natural gas, Natural gas is mined with potash, They do not affect it]
+        answer: 1
+        explain: Ammonia production typically uses natural gas as the hydrogen source and for energy.
+      - q: Where does potash come from?
+        options: [It is made from natural gas, It is mined from deposits of potassium salts, It is extracted from corn, It is produced by animals]
+        answer: 1
+        explain: Potash is mined from underground deposits of potassium salts.
+      - q: Which sector supplies fertilizer and crop protection products to agriculture?
+        options: [Water and Wastewater, Chemical, Communications, Dams]
+        answer: 1
+        explain: Fertilizer and crop protection products are made by the chemical sector, a key cross-sector dependency.
+      - q: Why can a short input disruption have a large effect on farms?
+        options: ["Farms never need inputs", "Farm work follows the seasons, so inputs must arrive at specific times", "Inputs can always be bought later at the same price", "Crops grow without nutrients"]
+        answer: 1
+        explain: Inputs such as seed and fertilizer must be in place before planting, so timing matters.
+
+  - slug: food-manufacturing-basics
+    name: Food Manufacturing Basics
+    category: Production
+    level: beginner
+    summary: How raw agricultural commodities become food products, the main food manufacturing industries in NAICS 311 and 312, and how to read County Business Patterns data for these industries.
+    details:
+      objectives:
+        - Describe the main types of food and beverage manufacturing
+        - Navigate the NAICS 311 and 312 industry structure
+        - Explain what County Business Patterns measures for food manufacturing and what it excludes
+        - Recognize the safety and technology systems that food plants depend on
+      further_reading:
+        - "U.S. Census Bureau, County Business Patterns"
+        - "U.S. Census Bureau, North American Industry Classification System"
+        - "U.S. Census Bureau, Economic Census"
+        - "FDA, Food Safety Modernization Act overview"
+    sources: [census-cbp, census-naics, census-ecn, fda-fsma]
+    related:
+      - RELATED_TO industry:311
+      - RELATED_TO industry:3112
+      - RELATED_TO industry:3115
+      - RELATED_TO industry:3116
+      - RELATED_TO industry:312
+      - RELATED_TO segment:food-manufacturing
+    last_verified: 2026-12-20
+    modules:
+      - slug: from-commodity-to-product
+        title: From commodity to product
+        body:
+          - "Food manufacturing turns raw agricultural products into foods people buy. Wheat becomes flour, pasta and bread. Milk becomes cheese, butter and yogurt. Cattle, hogs and poultry become meat products. Fruits and vegetables are canned, frozen or juiced. Corn and soybeans become sweeteners, starches and oils."
+          - "Processing serves several purposes. It makes food safer, for example by pasteurizing milk or cooking meat products. It extends shelf life through canning, freezing, drying and packaging. And it adds convenience, turning raw ingredients into ready-to-eat products."
+          - "Food plants range from small bakeries to very large meat, dairy and grain processing facilities. Many run continuously and depend on steady supplies of raw materials, packaging, energy, water and workers. A plant shutdown can back up supplies at farms and create shortages downstream."
+          - "Food plants use automation and control systems to manage temperature, cooking, mixing, filling and cleaning. These operational technology systems keep production safe and consistent, and protecting them is part of the sector's cybersecurity work."
+        key_terms:
+          - {term: Food manufacturing, definition: "Industries that transform agricultural products into food products, classified as NAICS 311."}
+          - {term: Shelf life, definition: "The length of time a food remains safe and of acceptable quality under stated storage conditions."}
+          - {term: Operational technology (OT), definition: "Hardware and software that monitor and control physical processes, such as cooking, cooling and filling in a food plant."}
+        see_also: [/industries/311, /facilities/flour-mill, /facilities/dairy-processing-plant, /technology/food-plant-plc]
+      - slug: industry-structure
+        title: The NAICS 311 and 312 structure
+        body:
+          - "The North American Industry Classification System groups food manufacturing under NAICS 311 and beverage manufacturing under NAICS 3121, part of NAICS 312. Industry groups within 311 include animal food, grain and oilseed milling, sugar and confectionery, fruit and vegetable preserving, dairy products, animal slaughtering and processing, seafood, bakeries and tortillas, and other food manufacturing."
+          - "These codes let you compare industries consistently across data sources. The Atlas Industries pages show each industry group with a plain-language description and links to related commodities, facilities and journeys."
+          - "Because classification is by primary activity, a large company with many plants may appear in several industries. An establishment is a single physical location, and statistics are usually counted by establishment rather than by company."
+          - "Industry codes are revised from time to time. The Atlas uses the 2022 NAICS edition, and older data may use earlier definitions, so check the edition when comparing across long periods."
+        key_terms:
+          - {term: NAICS, definition: "The North American Industry Classification System, a standard for classifying business establishments by primary activity."}
+          - {term: Establishment, definition: "A single physical business location, the usual unit for industry statistics."}
+          - {term: Industry group, definition: "A four-digit NAICS category, such as 3115 Dairy Product Manufacturing."}
+        see_also: [/industries, /industries/3115, /industries/3116, /industries/3121]
+      - slug: reading-cbp-data
+        title: Reading County Business Patterns data
+        body:
+          - "County Business Patterns, published by the Census Bureau, provides annual counts of establishments, employment and payroll by industry and geography. The Atlas uses it to show food manufacturing and related industries by state and county."
+          - "County Business Patterns excludes crop and animal production. That means NAICS 111 and 112 farm activity does not appear in CBP. For farm counts and production, use the USDA Census of Agriculture and NASS surveys instead."
+          - "To protect confidentiality, the Census Bureau withholds or flags some values when a county has very few establishments in an industry. In the Atlas these appear as suppressed or noise-flagged values rather than zeros."
+          - "When you read a CBP figure, check the year, the industry code and the geography. Employment counts reflect a specific pay period, so they are a snapshot rather than an annual average."
+        key_terms:
+          - {term: County Business Patterns, definition: "An annual Census Bureau series of establishment counts, employment and payroll by industry and geography; it excludes crop and animal production."}
+          - {term: Suppression, definition: "Withholding a statistic to protect the confidentiality of individual businesses."}
+          - {term: Payroll, definition: "Total wages and salaries paid by establishments in a period."}
+        see_also: [/statistics, /atlas, /data]
+    quiz:
+      - q: Which NAICS subsector covers food manufacturing?
+        options: ["111", "112", "311", "445"]
+        answer: 2
+        explain: NAICS 311 is Food Manufacturing. NAICS 3121 covers beverage manufacturing.
+      - q: Which activities does County Business Patterns exclude?
+        options: [Food manufacturing, Crop and animal production, Grocery stores, Restaurants]
+        answer: 1
+        explain: CBP excludes crop and animal production, so farm data comes from the Census of Agriculture and NASS.
+      - q: What is an establishment?
+        options: [A whole company, A single physical business location, A trade association, A government agency]
+        answer: 1
+        explain: Industry statistics are usually counted by establishment, a single physical location.
+      - q: What does pasteurization do?
+        options: [Adds color to milk, Heats food to kill harmful microorganisms, Freezes food, Removes fat]
+        answer: 1
+        explain: Pasteurization uses controlled heat to kill pathogens and is a key safety step.
+      - q: Why might a CBP county value appear as suppressed rather than as a number?
+        options: [The county has no businesses, To protect the confidentiality of a small number of establishments, The data are lost, The county is outside the United States]
+        answer: 1
+        explain: Census withholds or flags values that could reveal information about individual businesses.
+
+  - slug: food-distribution-and-cold-chain
+    name: Food Distribution and the Cold Chain
+    category: Production
+    level: intermediate
+    summary: How food moves from processors to stores and restaurants, the role of wholesalers, distribution centers and transport, and how the cold chain keeps perishable food safe.
+    details:
+      objectives:
+        - Describe the roles of wholesalers, distribution centers, cold storage and transport modes
+        - Explain how the cold chain works and why temperature control matters for safety and quality
+        - Identify the technology and energy dependencies of food distribution
+        - Use the Atlas to explore distribution facilities and resilience options
+      further_reading:
+        - "FDA, Sanitary Transportation of Human and Animal Food rule"
+        - "U.S. Census Bureau, County Business Patterns"
+        - "CISA, Food and Agriculture Sector profile"
+    sources: [fda-fsma, census-cbp, cisa-food-ag-sector, applied-insight-editorial]
+    related:
+      - RELATED_TO segment:food-wholesale-distribution
+      - RELATED_TO segment:cold-chain-logistics
+      - RELATED_TO facility:cold-storage-warehouse
+      - RELATED_TO safety:cold-chain-temperature-control
+      - RELATED_TO regulation:fsma-sanitary-transportation
+      - RELATED_TO sector:transportation-systems
+    last_verified: 2026-12-20
+    modules:
+      - slug: how-distribution-works
+        title: How distribution works
+        body:
+          - "Between the food plant and the store shelf sits a large distribution system. Wholesalers buy from many manufacturers and sell to retailers, restaurants and institutions. Large grocery chains often run their own distribution centers, while food service distributors deliver to restaurants, schools and hospitals."
+          - "Distribution centers receive full truckloads from manufacturers, store products, and then assemble mixed orders for each store or customer. They rely on warehouse management systems to track inventory and plan deliveries."
+          - "Food moves by truck, rail, barge and ship. Trucks carry most finished food to stores. Rail and barges move bulk grain and other commodities long distances, and ports handle imports and exports."
+          - "Modern distribution aims to keep inventory low and deliveries frequent. That is efficient, but it means stores and restaurants hold only limited stock, so a disruption in distribution can empty shelves quickly."
+        key_terms:
+          - {term: Wholesaler, definition: "A business that buys products in bulk from manufacturers and sells them to retailers, restaurants and institutions."}
+          - {term: Distribution center, definition: "A warehouse that receives, stores and assembles orders for delivery to stores or customers."}
+          - {term: Warehouse management system, definition: "Software that tracks inventory and manages storage, picking and shipping in a warehouse."}
+          - {term: Just-in-time, definition: "An approach that keeps inventory low by delivering goods frequently, close to when they are needed."}
+        see_also: [/segments/food-wholesale-distribution, /facilities/food-distribution-center, /technology/warehouse-management-systems, /supply-chain]
+      - slug: the-cold-chain
+        title: The cold chain
+        body:
+          - "Perishable foods such as milk, meat, seafood, fresh produce and frozen foods must be kept within safe temperature ranges from harvest or processing until they are eaten. The connected series of refrigerated steps is called the cold chain."
+          - "Temperature control slows the growth of bacteria and preserves quality. A break in the cold chain, such as a failed refrigeration unit or a truck left waiting, can make food unsafe or unsellable."
+          - "The cold chain includes pre-cooling at farms and packinghouses, refrigerated storage at plants and cold storage warehouses, refrigerated trucks and containers, and cases and freezers at stores and restaurants. Temperature monitoring systems record conditions and send alerts."
+          - "FDA's sanitary transportation rule under FSMA sets requirements for shippers, carriers and receivers to use sanitary practices, including temperature control where needed for safety. The Food Safety module explains the rule."
+        key_terms:
+          - {term: Cold chain, definition: "The unbroken series of refrigerated storage and transport steps that keeps perishable food at safe temperatures."}
+          - {term: Pre-cooling, definition: "Rapidly removing field heat from produce soon after harvest to protect quality and safety."}
+          - {term: Reefer, definition: "A refrigerated truck trailer or shipping container."}
+          - {term: Sanitary transportation, definition: "Practices that prevent food from becoming unsafe during transport, required under an FDA rule."}
+        see_also: [/segments/cold-chain-logistics, /facilities/cold-storage-warehouse, /food-safety/cold-chain-temperature-control, /regulations/fsma-sanitary-transportation]
+      - slug: distribution-resilience
+        title: Dependencies and resilience
+        body:
+          - "Distribution depends on several other sectors. Trucks need diesel fuel and drivers. Refrigeration needs electricity. Routing, ordering and temperature monitoring need communications and IT systems. A power outage, fuel shortage or cyber incident can disrupt delivery even when food is available."
+          - "Cargo theft is another risk, especially for high-value loads. Distribution companies use secure parking, verified pickups and tracking to reduce it."
+          - "Resilience measures include backup generators, redundant cold storage, multiple carriers and routes, manual procedures if software fails, and good communication with suppliers and customers."
+          - "Use the Resilience module to explore cold chain redundancy and inventory buffers, and the Simulation laboratory to see how a disruption at a distribution hub could spread to stores in a region."
+        key_terms:
+          - {term: Backup generator, definition: "Equipment that provides electricity during a power outage to keep refrigeration and operations running."}
+          - {term: Cargo theft, definition: "Theft of goods in transit or in storage, including full truckloads."}
+          - {term: Redundancy, definition: "Extra capacity or alternative paths that keep a system working if one part fails."}
+        see_also: [/resilience/cold-chain-redundancy, /resilience/inventory-buffers, /simulation, /cyber/cargo-theft]
+    quiz:
+      - q: What does a distribution center do?
+        options: ["Grows crops", "Receives, stores and assembles orders for stores or customers", "Inspects meat", "Sets food prices"]
+        answer: 1
+        explain: Distribution centers receive bulk shipments and build mixed orders for delivery.
+      - q: Why does the cold chain matter?
+        options: [It makes food taste sweeter, Keeping perishable food cold slows bacterial growth and preserves quality, It reduces packaging, It is only required for frozen desserts]
+        answer: 1
+        explain: Temperature control is essential for safety and quality of perishable foods.
+      - q: What is a reefer?
+        options: [A grain elevator, A refrigerated trailer or container, A food bank, A type of fertilizer]
+        answer: 1
+        explain: Reefers are refrigerated trailers and containers used to carry perishable food.
+      - q: Which FSMA rule covers temperature control during transport where needed for safety?
+        options: [Produce Safety rule, Sanitary Transportation rule, Foreign Supplier Verification Program, Intentional Adulteration rule]
+        answer: 1
+        explain: The Sanitary Transportation rule sets requirements for shippers, carriers and receivers.
+      - q: Why can just-in-time distribution make the food supply vulnerable?
+        options: ["It keeps large stocks in every store", "Stores hold limited inventory, so disruptions can empty shelves quickly", "It eliminates trucks", "It only applies to grain"]
+        answer: 1
+        explain: Low inventories are efficient but leave little buffer when deliveries stop.
+
+  # ------------------------------------------------------------------ ECONOMICS
+  - slug: agricultural-economics
+    name: Agricultural Economics
+    category: Economics
+    level: intermediate
+    summary: The economics of farming and food, including farm income, prices, markets, trade and risk, and how to read USDA farm income, price index and trade data in the Atlas.
+    details:
+      objectives:
+        - Explain the components of farm income and how USDA measures them
+        - Describe how supply, demand, weather and trade influence agricultural prices
+        - Interpret producer and consumer price indexes for food
+        - Describe the tools farms use to manage price and production risk
+      further_reading:
+        - "USDA ERS, Farm Income and Wealth Statistics"
+        - "BLS, Producer Price Index"
+        - "USDA ERS, Food Price Outlook"
+        - "FAOSTAT, Trade: crops and livestock products"
+        - "USDA Risk Management Agency, crop insurance"
+    sources: [ers-farm-income, bls-ppi, ers-food-price-outlook, faostat, usda-rma]
+    related:
+      - RELATED_TO org:usda-ers
+      - RELATED_TO org:usda-rma
+      - RELATED_TO regulation:farm-bill
+      - RELATED_TO guidance:crop-insurance-and-risk-tools
+      - RELATED_TO commodity:corn
+      - RELATED_TO material:agricultural-credit
+    last_verified: 2026-12-20
+    modules:
+      - slug: farm-income
+        title: Farm income
+        body:
+          - "USDA's Economic Research Service publishes farm income and wealth statistics for the farm sector as a whole and for each state. These statistics combine cash receipts from selling crops and livestock, government payments, other farm-related income and production expenses."
+          - "Net farm income is a broad measure of profit that includes changes in inventory and non-cash items. Net cash farm income focuses on cash flows. Because the two measures treat inventory differently, they can move in different directions in the same year."
+          - "Farm income varies a lot from year to year because of weather, prices and input costs. The sector-wide total also hides large differences between farms of different sizes and types. Many farm households earn much of their income off the farm."
+          - "The Economy module shows farm income components for each year from the ERS release, with the release date in the source note. ERS updates these figures several times a year, including forecasts for the current year, so always check whether a value is an estimate or a forecast."
+        key_terms:
+          - {term: Cash receipts, definition: "Money farms receive from selling crops and livestock."}
+          - {term: Net farm income, definition: "A broad measure of farm sector profit, including inventory changes and non-cash items."}
+          - {term: Net cash farm income, definition: "Farm cash receipts and other cash income minus cash expenses."}
+          - {term: Government payments, definition: "Payments to farms from federal programs, such as commodity, conservation and disaster programs."}
+        see_also: [/economy, /statistics, /data]
+      - slug: prices-and-markets
+        title: Prices and markets
+        body:
+          - "Agricultural prices are set by supply and demand, but both can change quickly. A drought can cut supply. Strong export demand or new uses such as biofuels can raise demand. Because many crops are planted once a year, supply cannot respond quickly to price changes."
+          - "Many commodities trade on futures markets, where buyers and sellers agree on prices for future delivery. Farmers, processors and traders use futures to hedge, which means locking in a price to reduce risk."
+          - "Price indexes track changes over time. The Producer Price Index from the Bureau of Labor Statistics measures prices received by domestic producers, including farm products and processed foods. The Consumer Price Index measures prices paid by consumers. Comparing them shows how price changes pass along the chain."
+          - "Trade connects U.S. agriculture to world markets. The United States exports large amounts of some commodities and imports many fruits, vegetables, seafood and other foods. The Trade module uses FAOSTAT data, which harmonises national statistics to international definitions, to show trade flows by commodity and partner."
+        key_terms:
+          - {term: Futures contract, definition: "An agreement to buy or sell a set quantity of a commodity at a set price on a future date."}
+          - {term: Hedging, definition: "Using contracts such as futures to reduce exposure to price changes."}
+          - {term: Producer Price Index, definition: "A BLS measure of average changes in prices received by domestic producers."}
+          - {term: Price inelastic, definition: "When the quantity supplied or demanded changes little in response to price, common for food in the short run."}
+        see_also: [/economy, /trade, /crops/soybeans]
+      - slug: managing-risk
+        title: Managing risk
+        body:
+          - "Farming combines production risk from weather, pests and disease with price risk, input cost risk, financial risk from debt and interest rates, and policy risk from changes in programs and trade rules."
+          - "Federal crop insurance, managed by USDA's Risk Management Agency and sold through private companies, helps farms recover from yield or revenue losses. Farm Bill commodity and disaster programs provide additional support."
+          - "Farms also manage risk by diversifying crops and livestock, using forward contracts and futures, keeping financial reserves, and investing in practices such as irrigation or soil conservation that reduce exposure to weather."
+          - "The Resilience module describes these tools, and the Simulation laboratory lets you explore how combinations of price and yield shocks affect a simplified farm budget. Simulation results are illustrative, not forecasts."
+        key_terms:
+          - {term: Crop insurance, definition: "Federally supported insurance that protects farms against yield or revenue losses."}
+          - {term: Farm Bill, definition: "Periodic federal legislation that sets farm, conservation, nutrition and related programs."}
+          - {term: Forward contract, definition: "A private agreement to sell a crop at a set price for future delivery."}
+        see_also: [/resilience/crop-insurance-and-risk-tools, /regulations/farm-bill, /simulation]
+    quiz:
+      - q: What does net cash farm income measure?
+        options: [Only government payments, Cash income minus cash expenses, The value of farmland, Total food sales at grocery stores]
+        answer: 1
+        explain: Net cash farm income focuses on cash flows, unlike net farm income which also counts inventory changes.
+      - q: What is hedging?
+        options: [Planting hedges around fields, Using contracts such as futures to reduce price risk, Buying more land, Selling all crops at harvest]
+        answer: 1
+        explain: Hedging locks in prices to reduce exposure to market swings.
+      - q: Which agency publishes the Producer Price Index?
+        options: [USDA ERS, Bureau of Labor Statistics, Census Bureau, FDA]
+        answer: 1
+        explain: BLS publishes the PPI, which includes farm products and processed foods.
+      - q: Which agency manages federal crop insurance?
+        options: [USDA Risk Management Agency, EPA, FDA, CISA]
+        answer: 0
+        explain: USDA's Risk Management Agency manages the federal crop insurance program.
+      - q: Why should you check whether a farm income value is an estimate or a forecast?
+        options: [All values are final, ERS includes forecasts for the current year and revises figures over time, Forecasts are always higher, Estimates are never published]
+        answer: 1
+        explain: ERS publishes forecasts and revises estimates, so the status of a figure matters.
+
+  # ------------------------------------------------------------------ FOOD SECURITY
+  - slug: food-security-and-nutrition-assistance
+    name: Food Security and Nutrition Assistance
+    category: Food security
+    level: beginner
+    summary: What food security means, how USDA measures household food insecurity, and how SNAP and other nutrition assistance programs and food banks help households.
+    details:
+      objectives:
+        - Define food security, low food security and very low food security
+        - Explain how ERS measures food insecurity using the CPS Food Security Supplement and an 18-item scale
+        - Describe SNAP and other major nutrition assistance programs
+        - Read food security and SNAP figures in the Atlas with their sources and years
+      further_reading:
+        - "USDA ERS, Food Security in the U.S. - Key Statistics and Graphics"
+        - "USDA ERS, Household Food Security in the United States (annual report)"
+        - "USDA FNS, SNAP Data Tables"
+        - "FAO, The State of Food Security and Nutrition in the World"
+    sources: [ers-food-security, fns-snap, usda-fns, fao]
+    related:
+      - RELATED_TO segment:food-assistance
+      - RELATED_TO org:usda-fns
+      - RELATED_TO org:feeding-america
+      - RELATED_TO facility:food-bank
+      - RELATED_TO guidance:emergency-food-distribution
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-food-security-means
+        title: What food security means
+        body:
+          - "Food security means that all household members have access at all times to enough food for an active, healthy life. Food insecurity means that at some time during the year, a household was uncertain of having, or unable to get, enough food because it lacked money or other resources."
+          - "USDA describes ranges of food security. Households with low food security report reduced quality, variety or desirability of their diet, but little reduction in how much they eat. Households with very low food security report that eating patterns were disrupted and food intake was reduced at times because they could not afford enough food."
+          - "Food security is about access, not just supply. The country can produce plenty of food while some households still struggle to afford it. Income, prices, employment, health, transportation and where people live all play a part."
+          - "Internationally, FAO and its partners use related but different measures, so international and U.S. figures should not be compared directly."
+        key_terms:
+          - {term: Food security, definition: "Access by all household members at all times to enough food for an active, healthy life."}
+          - {term: Food insecurity, definition: "Uncertain or limited access to enough food at some time during the year because of a lack of money or other resources."}
+          - {term: Low food security, definition: "Reduced quality, variety or desirability of diet with little or no reduction in food intake."}
+          - {term: Very low food security, definition: "Disrupted eating patterns and reduced food intake at times because the household could not afford enough food."}
+        see_also: [/food-security, /overview]
+      - slug: how-it-is-measured
+        title: How food insecurity is measured
+        body:
+          - "USDA's Economic Research Service measures household food security each year using the Food Security Supplement to the Current Population Survey, a national household survey run by the Census Bureau for the Bureau of Labor Statistics."
+          - "The measure is based on an 18-item scale of questions about experiences and behaviors, such as worrying that food would run out, skipping meals or not eating for a whole day because there was not enough money for food. Households with children answer all 18 items; households without children answer a subset."
+          - "Households are classified by how many conditions they report. The results are published as national rates and, by combining several years, as state rates. State figures carry wider margins of error because the samples are smaller."
+          - "The Food Security module shows the national trend and state rates from the ERS workbooks with the survey years they cover. Use those figures rather than numbers remembered from news stories, and note whether a state value is a multi-year average."
+        key_terms:
+          - {term: Current Population Survey, definition: "A monthly national household survey; its December Food Security Supplement is the basis of USDA's food security statistics."}
+          - {term: 18-item scale, definition: "The set of survey questions USDA uses to classify household food security."}
+          - {term: Margin of error, definition: "A range that reflects uncertainty in a survey estimate because only a sample was surveyed."}
+        see_also: [/food-security, /statistics, /data]
+      - slug: nutrition-assistance
+        title: Nutrition assistance and the charitable food system
+        body:
+          - "USDA's Food and Nutrition Service runs the federal nutrition assistance programs. The largest is the Supplemental Nutrition Assistance Program, or SNAP, which provides monthly benefits on an electronic card that households use to buy food at authorized stores."
+          - "Other programs include WIC for women, infants and young children, the National School Lunch and School Breakfast Programs, and programs that distribute USDA foods to food banks and other organizations."
+          - "Food banks and food pantries form a charitable food system that collects, stores and distributes donated and purchased food. They depend on donations, volunteers, warehouses, trucks and refrigeration, much like the commercial distribution system."
+          - "SNAP participation and benefits rise and fall with economic conditions and policy changes. The Food Security module shows SNAP participation and benefit figures from the FNS national data tables, with the date the data were current."
+        key_terms:
+          - {term: SNAP, definition: "The Supplemental Nutrition Assistance Program, USDA's largest nutrition assistance program, providing benefits for food purchases."}
+          - {term: EBT, definition: "Electronic Benefit Transfer, the card system used to deliver SNAP benefits."}
+          - {term: WIC, definition: "The Special Supplemental Nutrition Program for Women, Infants, and Children."}
+          - {term: Food bank, definition: "A nonprofit that collects, stores and distributes food to pantries and other local agencies."}
+        see_also: [/food-security, /segments/food-assistance, /facilities/food-bank, /emergency/emergency-food-distribution]
+    quiz:
+      - q: What survey does ERS use to measure U.S. household food security?
+        options: [The Census of Agriculture, The Current Population Survey Food Security Supplement, County Business Patterns, The Producer Price Index survey]
+        answer: 1
+        explain: ERS uses the Food Security Supplement to the Current Population Survey.
+      - q: How many items are in USDA's household food security scale?
+        options: ["6", "10", "18", "25"]
+        answer: 2
+        explain: The full scale has 18 items; households without children answer a subset.
+      - q: What distinguishes very low food security from low food security?
+        options: [Very low food security involves reduced food intake and disrupted eating patterns, Low food security means no food at all, There is no difference, Very low food security only applies to farms]
+        answer: 0
+        explain: Very low food security means eating was disrupted and intake reduced at times.
+      - q: Which agency runs SNAP?
+        options: [USDA Food and Nutrition Service, FDA, Census Bureau, CDC]
+        answer: 0
+        explain: SNAP is administered by USDA's Food and Nutrition Service with state agencies.
+      - q: Why do state food insecurity rates have wider margins of error than the national rate?
+        options: [States use different definitions, State samples are smaller, States do not report data, National data are guesses]
+        answer: 1
+        explain: Smaller samples mean more uncertainty, which is why ERS combines years for state estimates.
+
+  # ------------------------------------------------------------------ DATA LITERACY
+  - slug: reading-agricultural-statistics
+    name: Reading Agricultural Statistics
+    category: Data literacy
+    level: intermediate
+    summary: How to find, read and compare agricultural and food statistics from USDA, Census, BLS and FAOSTAT, and how the Atlas tracks sources, units, years and data quality.
+    details:
+      objectives:
+        - Identify the main official sources of agricultural and food statistics and what each covers
+        - Interpret units, reference periods, revisions and suppression flags
+        - Compare U.S. and international statistics responsibly
+        - Use the Atlas Data page to trace any figure to its source
+      further_reading:
+        - "USDA NASS, Census of Agriculture"
+        - "USDA NASS, Quick Stats database"
+        - "U.S. Census Bureau, County Business Patterns"
+        - "FAOSTAT, Crops and livestock products"
+        - "BLS, Producer Price Index"
+    sources: [nass-census-ag, nass-quickstats, census-cbp, faostat, bls-ppi, ers-farm-income]
+    related:
+      - RELATED_TO org:usda-nass
+      - RELATED_TO org:usda-ers
+      - RELATED_TO org:fao
+      - RELATED_TO industry:311
+      - RELATED_TO commodity:wheat
+    last_verified: 2026-12-20
+    modules:
+      - slug: who-publishes-what
+        title: Who publishes what
+        body:
+          - "USDA's National Agricultural Statistics Service conducts the Census of Agriculture every five years and many surveys in between, covering farms, land, crops, livestock and prices. Its Quick Stats database is the main access point."
+          - "USDA's Economic Research Service analyzes and publishes economic data, including farm income, the Food Dollar Series, food expenditures, food prices and food security. The Census Bureau publishes County Business Patterns and the Economic Census for non-farm businesses, including food manufacturing. The Bureau of Labor Statistics publishes price indexes and employment statistics."
+          - "FAOSTAT, from the Food and Agriculture Organization of the United Nations, compiles statistics for countries around the world. It harmonises national statistics to international definitions, which makes cross-country comparison possible but means its U.S. figures may differ from USDA's."
+          - "Each source answers a different question. Before using a number, ask what was measured, for which units, where, when and by whom."
+        key_terms:
+          - {term: Census of Agriculture, definition: "A complete count of U.S. farms and ranches conducted by USDA NASS every five years."}
+          - {term: Quick Stats, definition: "NASS's online database of agricultural survey and census data."}
+          - {term: FAOSTAT, definition: "FAO's statistical database, which harmonises national statistics to international definitions."}
+        see_also: [/data, /statistics, /organizations/usda-nass]
+      - slug: reading-a-number
+        title: Reading a number carefully
+        body:
+          - "Every statistic has a unit, a reference period and a geography. Check whether a value is in acres or hectares, bushels or tonnes, dollars or index points, and whether dollars are nominal or adjusted for inflation."
+          - "Reference periods vary. Some series are calendar years, others are marketing years that begin at harvest. Employment counts may refer to a single pay period. Census of Agriculture figures refer to the census year."
+          - "Statistics are revised. Preliminary estimates are replaced as more data arrive, and benchmark revisions can change long series. The Atlas stores the release it ingested and shows its date, so you can tell which version you are looking at."
+          - "Some values are suppressed to protect confidentiality or flagged as unreliable. A suppressed value is not a zero. The Atlas shows these flags rather than filling gaps with guesses."
+        key_terms:
+          - {term: Reference period, definition: "The time period a statistic describes, such as a calendar year, marketing year or pay period."}
+          - {term: Marketing year, definition: "A 12-month period used for a crop, usually starting at harvest."}
+          - {term: Preliminary estimate, definition: "An early figure that is expected to be revised."}
+          - {term: Inflation adjustment, definition: "Converting nominal dollars to constant dollars so that values from different years can be compared."}
+        see_also: [/statistics, /economy, /data]
+      - slug: comparing-and-mapping
+        title: Comparing and mapping data
+        body:
+          - "When comparing places of different size, totals can mislead. A large state may produce more simply because it has more land. Ratios such as yield, share of national production, or per-person measures often tell a clearer story."
+          - "Maps make patterns visible but can exaggerate large, sparsely populated areas. The Atlas map lets you switch measures and shows the source and year in the legend so you can judge what you are seeing."
+          - "When combining sources, make sure they cover the same activity. County Business Patterns excludes crop and animal production, so you cannot add CBP employment and farm counts from the Census of Agriculture as if they measured the same thing."
+          - "Finally, be honest about uncertainty. Survey estimates have margins of error, and simulations in the Atlas are illustrative. The Data page lists every source, its access method and when it was last verified."
+        key_terms:
+          - {term: Normalization, definition: "Dividing a value by a base such as area or population so places of different size can be compared."}
+          - {term: Choropleth map, definition: "A map that shades areas according to a statistical value."}
+          - {term: Coverage, definition: "The set of activities, places and periods a data source includes."}
+        see_also: [/atlas, /statistics, /data, /crops/wheat]
+    quiz:
+      - q: How often is the USDA Census of Agriculture conducted?
+        options: [Every year, Every five years, Every ten years, Only once]
+        answer: 1
+        explain: NASS conducts the Census of Agriculture every five years.
+      - q: Why might FAOSTAT figures for the United States differ from USDA figures?
+        options: [FAOSTAT harmonises national statistics to international definitions, FAOSTAT does not cover the United States, USDA uses no units, They are always identical]
+        answer: 0
+        explain: FAOSTAT applies international definitions, which can differ from national ones.
+      - q: What does a suppressed value mean?
+        options: ["The value is zero", "The value is withheld, for example to protect confidentiality", "The value is a forecast", "The value is inflation-adjusted"]
+        answer: 1
+        explain: Suppressed values are withheld and should never be read as zero.
+      - q: Why can't CBP employment be added to farm counts from the Census of Agriculture as one total?
+        options: ["CBP excludes crop and animal production, so the sources cover different activities", "CBP only covers farms", "They use the same coverage", "CBP is international"]
+        answer: 0
+        explain: The sources measure different activities and units, so they cannot simply be added.
+      - q: What is a marketing year?
+        options: [A calendar year, A 12-month period for a crop usually starting at harvest, A period of advertising, A five-year census cycle]
+        answer: 1
+        explain: Many crop statistics use marketing years that start at harvest.
+
+  # ------------------------------------------------------------------ FOOD SAFETY
+  - slug: food-safety-fundamentals
+    name: Food Safety Fundamentals
+    category: Food safety
+    level: beginner
+    summary: The basics of keeping food safe, including hazards, HACCP and preventive controls, the roles of FDA, USDA and CDC, recalls and traceability, and how food safety connects to food defense.
+    details:
+      objectives:
+        - Identify biological, chemical and physical food safety hazards
+        - Explain HACCP and FSMA preventive controls in plain language
+        - Describe how agencies detect outbreaks and manage recalls
+        - Distinguish food safety from food defense
+      further_reading:
+        - "FDA, Food Safety Modernization Act overview"
+        - "USDA FSIS, HACCP and pathogen reduction resources"
+        - "CDC, Food Safety"
+        - "Codex Alimentarius, General Principles of Food Hygiene"
+        - "FDA, Recalls, Market Withdrawals and Safety Alerts"
+    sources: [fda-fsma, usda-fsis, cdc-foodsafety, codex, fda-recalls]
+    related:
+      - RELATED_TO safety:haccp
+      - RELATED_TO safety:preventive-controls-human-food
+      - RELATED_TO safety:food-traceability
+      - RELATED_TO safety:recall-readiness
+      - RELATED_TO regulation:fsma
+      - RELATED_TO org:cdc
+    last_verified: 2026-12-20
+    modules:
+      - slug: hazards-and-prevention
+        title: Hazards and prevention
+        body:
+          - "A food safety hazard is anything in food that could cause illness or injury. Biological hazards include bacteria such as Salmonella, Listeria and pathogenic E. coli, as well as viruses and parasites. Chemical hazards include undeclared allergens, pesticide residues above limits and contaminants. Physical hazards include pieces of metal, glass or hard plastic."
+          - "Modern food safety focuses on prevention rather than catching problems after they happen. Hazard Analysis and Critical Control Points, or HACCP, is a systematic approach: identify hazards, find the points where they can be controlled, set limits, monitor, correct problems, verify and keep records."
+          - "FDA's FSMA preventive controls rules build on the same idea for most food facilities, requiring a written food safety plan with controls for process, allergens, sanitation and suppliers where appropriate. USDA FSIS requires HACCP for meat and poultry plants."
+          - "Basic practices underpin all of this: cleaning and sanitation, worker hygiene, temperature control, separating raw and ready-to-eat foods, and environmental monitoring for pathogens such as Listeria."
+        key_terms:
+          - {term: Hazard, definition: "A biological, chemical or physical agent in food that could cause illness or injury."}
+          - {term: HACCP, definition: "Hazard Analysis and Critical Control Points, a preventive system for identifying and controlling food safety hazards."}
+          - {term: Critical control point, definition: "A step where control can be applied to prevent, eliminate or reduce a hazard to an acceptable level."}
+          - {term: Preventive controls, definition: "Measures required under FSMA to minimize or prevent hazards identified in a facility's food safety plan."}
+        see_also: [/food-safety, /food-safety/haccp, /food-safety/preventive-controls-human-food, /food-safety/allergen-control]
+      - slug: outbreaks-recalls-traceability
+        title: Outbreaks, recalls and traceability
+        body:
+          - "When people get sick from food, public health agencies work to find the cause. CDC coordinates multistate outbreak investigations with state health departments, FDA and USDA FSIS, using laboratory data such as whole genome sequencing to link illnesses."
+          - "A recall removes potentially unsafe or mislabeled food from the market. Most recalls are started by companies, often working with FDA or FSIS. Recalls depend on knowing where products went, which is why traceability records matter."
+          - "FDA's Food Traceability Rule requires additional records for foods on its Food Traceability List, so products can be traced quickly through the supply chain. Good traceability shortens investigations and narrows recalls to the affected products."
+          - "The Incidents module describes past outbreaks and recalls, such as contaminated romaine lettuce and peanut products, and what they taught the industry. Each incident page links to its official sources."
+        key_terms:
+          - {term: Outbreak, definition: "Two or more cases of a similar illness resulting from eating a common food."}
+          - {term: Recall, definition: "An action to remove a food product from the market because it may be unsafe or mislabeled."}
+          - {term: Whole genome sequencing, definition: "A laboratory method that compares the genetic makeup of pathogens to link illnesses and sources."}
+        see_also: [/food-safety/food-traceability, /food-safety/recall-readiness, /incidents/romaine-ecoli-2018, /incidents]
+      - slug: safety-and-defense
+        title: Food safety and food defense
+        body:
+          - "Food safety deals mainly with unintentional contamination. Food defense deals with intentional contamination intended to cause harm. Economically motivated adulteration, such as diluting or substituting ingredients for profit, sits between the two."
+          - "FDA's intentional adulteration rule under FSMA requires many large food facilities to prepare a food defense plan that identifies vulnerable points and mitigation strategies. The Food Defense course and the Physical Security module explain these concepts at a high level."
+          - "Food safety and cybersecurity are also linked. Temperature logs, cooking controls, laboratory systems and traceability records are increasingly digital. If those systems fail or their data are altered, a plant may not be able to show its food is safe."
+          - "A strong food safety culture, where everyone from managers to line workers takes responsibility for safe food, supports all of these goals."
+        key_terms:
+          - {term: Food defense, definition: "Efforts to protect food from intentional contamination intended to cause harm."}
+          - {term: Economically motivated adulteration, definition: "Intentionally adding, substituting or diluting food ingredients for economic gain."}
+          - {term: Food safety culture, definition: "Shared values and behaviors in an organization that support safe food production."}
+        see_also: [/food-safety/food-defense-plans, /regulations/fsma-intentional-adulteration, /food-safety/food-safety-culture, /cyber-defense]
+    quiz:
+      - q: Which of these is a biological food safety hazard?
+        options: [A piece of glass, Salmonella bacteria, An undeclared allergen, A pesticide residue]
+        answer: 1
+        explain: Bacteria such as Salmonella are biological hazards. Glass is physical; allergens and residues are chemical.
+      - q: What does HACCP stand for?
+        options: [Health and Agriculture Crop Control Program, Hazard Analysis and Critical Control Points, Hygiene And Clean Cooking Practices, Hazardous Agricultural Chemical Control Plan]
+        answer: 1
+        explain: HACCP is Hazard Analysis and Critical Control Points, a preventive system.
+      - q: Which agency coordinates multistate foodborne outbreak investigations?
+        options: [CDC, EPA, CISA, BLS]
+        answer: 0
+        explain: CDC coordinates multistate investigations with states, FDA and USDA FSIS.
+      - q: Why does traceability matter during a recall?
+        options: [It sets prices, It shows where products went so affected items can be removed quickly, It replaces inspection, It is only needed for exports]
+        answer: 1
+        explain: Good records shorten investigations and narrow recalls to affected products.
+      - q: How does food defense differ from food safety?
+        options: [Food defense focuses on intentional contamination; food safety mainly on unintentional, They are identical, Food defense only covers cooking temperatures, Food safety only applies to restaurants]
+        answer: 0
+        explain: Food defense addresses intentional harm, while food safety addresses mainly unintentional hazards.

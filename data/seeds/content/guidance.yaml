@@ -1,0 +1,612 @@
+table: guidance_topics
+# Protective principles and organizational checklists for physical security, emergency preparedness
+# and resilience across farms, food plants, warehouses, retail and food assistance. Educational only.
+# Checklists support discussion and planning; completing one does not demonstrate legal compliance.
+# Nothing here describes how to defeat security measures, contaminate food or target facilities.
+sources:
+  - {slug: cisa-chemlock, name: ChemLock voluntary chemical security program, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/resources-tools/programs/chemlock", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fema-nims, name: National Incident Management System, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/nims", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ready-gov-business, name: Ready Business, publisher: Federal Emergency Management Agency (Ready.gov), url: "https://www.ready.gov/business", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: perimeter-access-control
+    name: Perimeter and access control
+    module: physical-security
+    category: Access
+    summary: Defining who and what may enter a farm, plant or warehouse, and managing entry so that people, animals and food are protected.
+    details:
+      principles:
+        - Define a clear perimeter and layered zones, with stronger protection around ingredient storage, processing and animal housing
+        - Grant access by role and need, and remove it promptly when no longer needed
+        - Limit and identify entry points for people, vehicles and deliveries
+        - Align access control with biosecurity lines of separation on farms
+      checklist:
+        - Are entry points few, signed and managed?
+        - Are sensitive areas such as ingredient rooms, bulk tanks and feed storage restricted?
+        - Are credentials issued, reviewed and revoked through a defined process?
+        - Are deliveries checked against expected arrivals and paperwork?
+        - Are access records retained and periodically reviewed?
+      training_points:
+        - Wearing and protecting identification badges
+        - Not holding controlled doors open for others
+        - Reporting lost credentials and unfamiliar people promptly
+    sources: [fda-food-defense, cisa-food-ag-sector]
+    related: ["control:physical-access-control", "guidance:visitor-and-contractor-management", "safety:food-defense-plans", "safety:on-farm-biosecurity"]
+    last_verified: 2026-12-20
+
+  - slug: visitor-and-contractor-management
+    name: Visitor and contractor management
+    module: physical-security
+    category: Access
+    summary: Making sure visitors, drivers, service technicians and contractors are known, briefed and supervised appropriately while on site.
+    details:
+      principles:
+        - Every visitor has a host who is responsible for them
+        - Contractors receive site safety, food safety, biosecurity and security briefings before work
+        - Access is limited to the areas and times needed for the task
+        - Remote and on-site vendor access to control systems is managed in the same spirit
+      checklist:
+        - Is there a sign-in process with identification and host notification?
+        - Are visitors escorted or otherwise supervised in production and animal areas?
+        - Do contractors confirm compliance with hygiene and biosecurity rules, such as downtime since visiting other farms?
+        - Are contractor tools and materials controlled in food areas?
+        - Is visitor access ended and badges recovered at departure?
+      training_points:
+        - How to host a visitor responsibly
+        - Politely questioning people without visible authorization
+        - Who to call if a visitor behaves unusually
+    sources: [fda-food-defense, usda-aphis]
+    related: ["guidance:perimeter-access-control", "control:vendor-access-control", "safety:on-farm-biosecurity", "threat:animal-disease-introduction"]
+    last_verified: 2026-12-20
+
+  - slug: agrochemical-and-fertilizer-storage-security
+    name: Agrochemical and fertilizer storage security
+    module: physical-security
+    category: Hazardous materials
+    summary: Securing and safely storing fertilizers, pesticides and other agricultural chemicals to prevent theft, misuse, fire and environmental harm.
+    details:
+      principles:
+        - Store products according to label, safety data sheet and fire code requirements
+        - Secure storage against unauthorized access and keep accurate inventory
+        - Separate incompatible materials and keep them away from food, feed and water sources
+        - Coordinate with local fire departments so responders know what is stored and where
+      checklist:
+        - Are storage buildings and tanks locked or otherwise secured when unattended?
+        - Is inventory reconciled regularly and are discrepancies investigated?
+        - Are sales of security-sensitive products handled according to applicable rules and company policy?
+        - Has the local fire department been offered a site walk-through and an inventory list?
+        - Are spill kits, containment and emergency contacts in place?
+      training_points:
+        - Recognizing and reporting suspicious purchases or inquiries
+        - Safe storage and incompatibility basics
+        - Emergency actions for spills and fires
+    sources: [cisa-chemlock, epa-pesticides, osha-ag]
+    related: ["material:nitrogen-fertilizer", "material:crop-protection-products", "facility:ag-retail-input-dealer", "incident:west-fertilizer-2013", "safety:pesticide-residue-management", "regulation:fifra"]
+    last_verified: 2026-12-20
+
+  - slug: cargo-and-transport-security
+    name: Cargo and transport security
+    module: physical-security
+    category: Logistics
+    summary: Protecting food, livestock and agricultural inputs while in transit and in yards, against theft, tampering and fraud.
+    details:
+      principles:
+        - Know your carriers and verify identities before releasing loads
+        - Use seals and tamper-evident measures and record seal numbers
+        - Keep trailers in secured, monitored areas when parked
+        - Coordinate food safety, food defense and security requirements in carrier agreements
+      checklist:
+        - Are carriers vetted and pickup requests verified through a trusted channel?
+        - Are seals applied, recorded and checked at receipt?
+        - Are loaded trailers stored in secured, lit areas?
+        - Is there a procedure for receiving a load with a broken or mismatched seal?
+        - Are fraudulent pickup or payment-change requests reported and shared with partners?
+      training_points:
+        - Verifying driver and carrier identity
+        - Handling seal discrepancies
+        - Recognizing fictitious pickup and payment fraud schemes
+    sources: [fda-fsma, cisa-food-ag-sector]
+    related: ["threat:cargo-theft", "threat:business-email-compromise", "safety:sanitary-transportation", "control:payment-verification", "segment:cold-chain-logistics", "sector:transportation-systems"]
+    last_verified: 2026-12-20
+
+  - slug: surveillance-and-lighting-principles
+    name: Surveillance and lighting principles
+    module: physical-security
+    category: Monitoring
+    summary: Using lighting, cameras and alarms to deter, detect and help investigate unauthorized activity, while respecting privacy and keeping systems secure.
+    details:
+      principles:
+        - Lighting and cameras support people and procedures; they do not replace them
+        - Cover entrances, storage areas and loading docks according to risk
+        - Treat networked cameras and alarms as IT assets that need secure configuration
+        - Define who reviews alerts and how quickly
+      checklist:
+        - Are critical areas covered by lighting, cameras or alarms based on a risk assessment?
+        - Are recordings retained long enough to support investigations?
+        - Are camera systems patched, segmented from production networks and protected by strong credentials?
+        - Is there a documented response to alarms after hours?
+        - Are employees informed about monitoring in line with policy and law?
+      training_points:
+        - Reporting faulty lights and cameras
+        - Responding to an alarm safely and calling for help
+        - Protecting privacy when handling recordings
+    sources: [cisa-food-ag-sector, cisa-cpg]
+    related: ["control:physical-access-control", "control:secure-configuration", "control:network-segmentation", "guidance:security-of-remote-farm-assets"]
+    last_verified: 2026-12-20
+
+  - slug: insider-risk-awareness
+    name: Insider risk awareness
+    module: physical-security
+    category: People
+    summary: Reducing the chance that an employee, contractor or other trusted person harms the organization, whether intentionally or by mistake, through supportive and fair practices.
+    details:
+      principles:
+        - Most insider incidents are preceded by observable concerns that people can report
+        - Fair treatment, support and clear reporting channels reduce risk
+        - Access follows least privilege, with separation of duties for critical tasks
+        - Physical security, cybersecurity, HR and food defense coordinate
+      checklist:
+        - Are background checks used where appropriate and lawful?
+        - Is access reviewed when roles change or employment ends?
+        - Is there a confidential way to raise concerns?
+        - Are high-impact tasks, such as ingredient additions or recipe changes, subject to checks?
+        - Does food defense training cover insider risk?
+      training_points:
+        - Recognizing and reporting concerning behaviour
+        - Why access is limited to what each job needs
+        - Support resources for colleagues under stress
+    sources: [fda-food-defense, cisa-food-ag-sector]
+    related: ["threat:insider-threat", "threat:intentional-adulteration", "control:least-privilege", "control:account-lifecycle", "safety:food-defense-plans"]
+    last_verified: 2026-12-20
+
+  - slug: food-defense-vulnerability-thinking
+    name: Food defense vulnerability thinking
+    module: physical-security
+    category: Food defense
+    summary: A structured way of asking where a food operation is most important to protect, so that protective measures and attention go to those points first.
+    details:
+      principles:
+        - Food defense protects against intentional harm; food safety protects against unintentional contamination
+        - Focus protection on process steps with greatest potential public health impact and access exposure
+        - Combine physical, procedural and personnel measures
+        - Monitor and verify that mitigation strategies keep working
+      checklist:
+        - Has a qualified individual led a vulnerability assessment of each process step?
+        - Are actionable process steps identified and documented?
+        - Are mitigation strategies in place, monitored and verified?
+        - Are FDA tools such as the Food Defense Plan Builder used to support the work?
+        - Is the assessment revisited when processes or facilities change?
+      training_points:
+        - Food defense awareness for all employees
+        - Recognizing and reporting signs of tampering
+        - Why consistent monitoring matters
+    sources: [fda-food-defense, fda-fsma]
+    related: ["safety:food-defense-plans", "regulation:fsma-intentional-adulteration", "control:food-defense-integration", "threat:intentional-adulteration", "course:food-defense"]
+    last_verified: 2026-12-20
+
+  - slug: security-of-remote-farm-assets
+    name: Security of remote farm assets
+    module: physical-security
+    category: Rural assets
+    summary: Protecting equipment, fuel, chemicals, irrigation systems and connected devices spread across fields and rural properties, often unattended.
+    details:
+      principles:
+        - Inventory remote assets, including connected sensors, controllers and telematics
+        - Secure and immobilize equipment when not in use
+        - Consider neighbours, local law enforcement and cooperative networks as part of protection
+        - Protect remote connectivity with strong credentials and updates
+      checklist:
+        - Is there an inventory of equipment, serial numbers and connected devices?
+        - Are fuel and chemical tanks locked and checked regularly?
+        - Are default passwords changed on irrigation controllers, cameras and telematics?
+        - Is equipment stored in secured locations overnight where possible?
+        - Are thefts and tampering reported to local law enforcement?
+      training_points:
+        - Securing equipment at the end of the day
+        - Basic cyber hygiene for connected farm devices
+        - Reporting suspicious activity near fields and buildings
+    sources: [cisa-food-ag-sector, cisa-cpg]
+    related: ["technology:smart-irrigation-controllers", "technology:farm-telematics", "technology:iot-field-sensors", "control:asset-inventory", "guidance:surveillance-and-lighting-principles", "material:farm-machinery"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: foreign-animal-disease-response
+    name: Foreign animal disease response
+    module: emergency-preparedness
+    category: Animal health emergencies
+    summary: Preparing farms, processors and communities to detect, report and respond to foreign animal diseases such as highly pathogenic avian influenza, while keeping business going where it is safe.
+    details:
+      principles:
+        - Early detection and immediate reporting limit spread
+        - Response is led by state animal health officials and USDA APHIS within an incident command structure
+        - Secure Food Supply plans help unaffected premises continue moving product under permits
+        - Worker health and mental health matter during depopulation and cleanup
+      checklist:
+        - Does every premises know how to report sick animals to a veterinarian or state officials?
+        - Is there a written enhanced biosecurity plan and a premises identification number?
+        - Has the operation reviewed the relevant Secure Food Supply plan?
+        - Are disposal, cleaning and disinfection options considered in advance?
+        - Are contacts for state animal health officials and USDA APHIS current?
+      training_points:
+        - Recognizing signs of illness and reporting promptly
+        - Biosecurity during heightened risk periods
+        - Personal protective equipment and worker health during response
+    sources: [usda-aphis, usda-aphis-hpai, fema-nims]
+    related: ["safety:on-farm-biosecurity", "incident:hpai-2022-present", "incident:hpai-2014-2015", "threat:animal-disease-introduction", "regulation:animal-health-protection-act", "org:usda-aphis", "safety:one-health"]
+    last_verified: 2026-12-20
+
+  - slug: continuity-of-operations
+    name: Continuity of operations
+    module: emergency-preparedness
+    category: Planning
+    summary: Planning how a food or agricultural business keeps its essential functions going, or restores them quickly, during disruptions of any kind.
+    details:
+      principles:
+        - Identify essential functions, products and customers first
+        - Plan for loss of people, facilities, suppliers, utilities and IT
+        - Assign decision authority and alternates in advance
+        - Exercise plans and improve them after every test or real event
+      checklist:
+        - Is there a business impact analysis identifying essential functions and recovery targets?
+        - Are alternate suppliers, sites and transport options identified?
+        - Are critical records and recipes protected and recoverable?
+        - Are roles, contact lists and delegations of authority current?
+        - Has the plan been exercised in the last year?
+      training_points:
+        - Each employee's role during a disruption
+        - Where to find the plan and contact lists
+        - How decisions will be communicated
+    sources: [fema-preparedness, iso-22301, ready-gov-business]
+    related: ["control:business-continuity", "control:recovery-plan", "guidance:power-outage-planning", "guidance:cyber-resilience-recovery", "incident:covid-19-meatpacking-2020"]
+    last_verified: 2026-12-20
+
+  - slug: power-outage-planning
+    name: Power outage planning
+    module: emergency-preparedness
+    category: Utilities
+    summary: Preparing for loss of electricity, which can stop refrigeration, ventilation in animal housing, milking, irrigation and processing within hours.
+    details:
+      principles:
+        - Identify loads that protect life, animals and food safety first
+        - Size and maintain backup generation for priority loads
+        - Plan fuel supply for extended outages
+        - Decide in advance how temperature-abused food will be evaluated and handled
+      checklist:
+        - Is there a list of critical electrical loads and their tolerance to outage?
+        - Is backup power tested under load on a schedule?
+        - Is there a fuel supply agreement or on-site reserve?
+        - Are temperature monitoring and alarm systems on backup power?
+        - Are criteria documented for discarding or holding product after an outage?
+      training_points:
+        - Safe generator operation and carbon monoxide hazards
+        - Animal welfare actions during ventilation failure
+        - Food safety decisions after temperature abuse
+    sources: [fema-preparedness, fda]
+    related: ["material:electricity", "sector:energy", "safety:cold-chain-temperature-control", "technology:animal-housing-environmental-controls", "guidance:cold-chain-redundancy"]
+    last_verified: 2026-12-20
+
+  - slug: drought-and-severe-weather
+    name: Drought and severe weather
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Preparing farms and food businesses for drought, floods, heat, storms and wildfire, which affect crops, animals, workers and transport.
+    details:
+      principles:
+        - Monitor forecasts and drought conditions and act on early warnings
+        - Protect people first, then animals, then property
+        - Know which USDA programs and insurance products apply before disaster strikes
+        - Document losses carefully to support assistance and insurance claims
+      checklist:
+        - Is there a severe weather plan for people, animals and stored products?
+        - Are water, feed and forage contingencies identified for drought?
+        - Are evacuation or shelter options for livestock identified?
+        - Are records of production, inventory and losses kept in a safe, accessible place?
+        - Are contacts for the local FSA office, crop insurance agent and extension office current?
+      training_points:
+        - Heat illness prevention for outdoor workers
+        - Safe actions during storms and floods
+        - Documenting damage for claims
+    sources: [usda-fsa, usda-rma, fema-preparedness]
+    related: ["guidance:water-resilience", "guidance:crop-insurance-and-risk-tools", "guidance:workforce-safety-in-emergencies", "org:usda-fsa", "segment:crop-production"]
+    last_verified: 2026-12-20
+
+  - slug: emergency-food-distribution
+    name: Emergency food distribution
+    module: emergency-preparedness
+    category: Food assistance
+    summary: Getting safe food to people during disasters through coordination among government agencies, food banks, retailers and community organizations.
+    details:
+      principles:
+        - Coordinate through established emergency management structures
+        - Food safety rules still apply in emergencies, including temperature control
+        - Plan for people with special dietary needs, infants and those without cooking facilities
+        - Retailers and distributors restoring operations is often the fastest path to food access
+      checklist:
+        - Does the organization know its role in local and state emergency plans?
+        - Are warehouse space, vehicles and volunteers identified in advance?
+        - Are food safety procedures in place for donated and distributed food?
+        - Are communication channels with emergency management and USDA nutrition programs established?
+        - Are distribution sites accessible and safe?
+      training_points:
+        - Safe food handling for volunteers
+        - Working within an incident command structure
+        - Communicating with affected communities
+    sources: [usda-fns, fema-nims, fema-preparedness]
+    related: ["segment:food-assistance", "facility:food-bank", "org:feeding-america", "org:usda-fns", "sector:emergency-services", "guidance:public-private-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: recall-crisis-communication
+    name: Recall and crisis communication
+    module: emergency-preparedness
+    category: Communication
+    summary: Communicating clearly, quickly and honestly with regulators, customers, employees and the public during recalls, outbreaks and other crises.
+    details:
+      principles:
+        - Public health comes first in every message
+        - Coordinate messages with FDA, USDA FSIS and public health officials
+        - Be accurate and specific about products, lots and actions consumers should take
+        - Update as facts change and acknowledge uncertainty
+      checklist:
+        - Is there a crisis communication plan with designated spokespeople?
+        - Are templates for recall notices and press releases prepared?
+        - Are regulator, customer and media contact lists current?
+        - Is there a process for monitoring and responding to consumer inquiries and social media?
+        - Are internal communications to employees included?
+      training_points:
+        - Who may speak for the organization
+        - Routing inquiries to the right team
+        - Avoiding speculation during an investigation
+    sources: [fda-recalls, usda-fsis]
+    related: ["safety:recall-readiness", "control:communications-plan", "safety:food-traceability", "incident:romaine-ecoli-2018", "incident:infant-formula-shortage-2022"]
+    last_verified: 2026-12-20
+
+  - slug: public-private-coordination
+    name: Public-private coordination
+    module: emergency-preparedness
+    category: Partnerships
+    summary: Building relationships among food and agriculture businesses, government agencies and information-sharing organizations before a crisis, so that response is faster and better informed.
+    details:
+      principles:
+        - Relationships built before an emergency pay off during one
+        - Sector coordinating councils, government coordinating councils and ISACs connect partners
+        - Share threat and incident information in trusted channels
+        - Include small and rural operations, not only large companies
+      checklist:
+        - Does the organization participate in sector, state or local preparedness groups?
+        - Is there a relationship with the Food and Ag-ISAC or similar information sharing body?
+        - Are contacts at state agriculture, public health and emergency management agencies known?
+        - Has the organization taken part in a joint exercise?
+        - Is there a process to report cyber incidents to CISA or the FBI?
+      training_points:
+        - The roles of USDA, FDA, DHS/CISA and state agencies in the sector
+        - How to share information appropriately
+        - When and how to report incidents
+    sources: [cisa-food-ag-sector, food-ag-isac, food-ag-ssp-2015]
+    related: ["org:food-ag-isac", "org:cisa", "control:threat-intelligence-sharing", "regulation:nsm-22", "regulation:food-ag-ssp-2015", "regulation:hspd-9"]
+    last_verified: 2026-12-20
+
+  - slug: workforce-safety-in-emergencies
+    name: Workforce safety in emergencies
+    module: emergency-preparedness
+    category: People
+    summary: Protecting farm and food workers during disasters, disease outbreaks and response operations, when normal hazards are joined by new ones.
+    details:
+      principles:
+        - Worker safety is not suspended during emergencies
+        - Provide information in the languages workers use
+        - Plan for heat, smoke, floodwater, infectious disease and fatigue hazards
+        - Account for all workers after an event
+      checklist:
+        - Is there a way to account for all workers during and after an emergency?
+        - Are personal protective equipment and training available for response tasks?
+        - Are infectious disease protocols ready for crowded workplaces?
+        - Are heat and air quality plans in place for outdoor work?
+        - Are employee assistance and mental health resources available?
+      training_points:
+        - Emergency alarms, exits and assembly points
+        - Hazards of cleanup work
+        - Speaking up about unsafe conditions
+    sources: [osha-ag, fema-preparedness]
+    related: ["incident:covid-19-meatpacking-2020", "material:farm-labor", "guidance:workforce-resilience", "org:osha", "guidance:foreign-animal-disease-response"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- resilience
+  - slug: supplier-diversification
+    name: Supplier diversification
+    module: resilience
+    category: Supply chain
+    summary: Reducing dependence on single suppliers, regions or transport routes for critical ingredients, inputs and packaging.
+    details:
+      principles:
+        - Map critical inputs down to at least the tier where single points of failure appear
+        - Qualify alternate suppliers before they are needed, including food safety approval
+        - Balance cost efficiency with resilience
+        - Watch for concentration in a few producing regions or companies
+      checklist:
+        - Are single-source and sole-source inputs identified?
+        - Are alternate suppliers qualified, including food safety and FSVP requirements where applicable?
+        - Are specifications flexible enough to allow substitution?
+        - Is supplier risk reviewed regularly?
+        - Are logistics alternatives identified for key routes?
+      training_points:
+        - Why supplier approval matters for food safety
+        - Escalating supplier issues early
+        - Understanding concentration risk
+    sources: [usda-ams, cisa-food-ag-sector]
+    related: ["control:supply-chain-risk-management", "control:third-party-risk", "safety:foreign-supplier-verification", "material:packaging", "material:food-grade-co2", "incident:infant-formula-shortage-2022"]
+    last_verified: 2026-12-20
+
+  - slug: inventory-buffers
+    name: Inventory buffers
+    module: resilience
+    category: Supply chain
+    summary: Holding appropriate safety stock of critical inputs and products to absorb short disruptions, balanced against cost and shelf life.
+    details:
+      principles:
+        - Buffer what is critical, hard to substitute and has long lead times
+        - Respect shelf life and food safety with first-expired, first-out rotation
+        - Revisit buffer levels as risks change
+        - Coordinate with customers and suppliers to avoid amplifying shortages
+      checklist:
+        - Are critical inputs ranked by impact and lead time?
+        - Are buffer targets documented and reviewed?
+        - Is inventory rotated and monitored for quality?
+        - Is storage capacity, including cold storage, sufficient?
+        - Is there a plan for allocation during shortages?
+      training_points:
+        - Stock rotation and product dating
+        - Recognizing early signs of supply disruption
+        - Avoiding panic ordering
+    sources: [usda-ams, iso-22301]
+    related: ["guidance:supplier-diversification", "facility:cold-storage-warehouse", "technology:warehouse-management-systems", "material:animal-feed"]
+    last_verified: 2026-12-20
+
+  - slug: cold-chain-redundancy
+    name: Cold chain redundancy
+    module: resilience
+    category: Infrastructure
+    summary: Designing refrigeration, monitoring and transport so that one failure does not lead to loss of perishable food.
+    details:
+      principles:
+        - Avoid single points of failure in refrigeration and power
+        - Monitor temperatures continuously with alerts that reach a responder
+        - Have agreements for backup storage and refrigerated transport
+        - Protect monitoring systems from cyber disruption and have manual fallbacks
+      checklist:
+        - Are critical refrigeration units backed up or able to share load?
+        - Do alarms reach on-call staff at all hours?
+        - Are backup cold storage and reefer capacity arranged in advance?
+        - Can temperatures be checked and recorded manually if systems fail?
+        - Is refrigeration equipment maintained on a preventive schedule?
+      training_points:
+        - Responding to temperature alarms
+        - Manual temperature checks and recording
+        - Product evaluation after excursions
+    sources: [fda-fsma, fema-preparedness]
+    related: ["safety:cold-chain-temperature-control", "technology:cold-chain-monitoring", "material:refrigeration", "control:manual-operations-fallback", "guidance:power-outage-planning", "segment:cold-chain-logistics"]
+    last_verified: 2026-12-20
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: People
+    summary: Making sure a farm or food business can keep running when key people are unavailable, through cross-training, documentation and support for workers.
+    details:
+      principles:
+        - Cross-train for critical roles, including food safety and control system operation
+        - Document key knowledge so it is not held by one person
+        - Support worker health, safety and wellbeing
+        - Plan for seasonal and labour market changes
+      checklist:
+        - Are critical roles and single points of knowledge identified?
+        - Is cross-training scheduled and tracked?
+        - Are procedures written and accessible?
+        - Are succession plans in place for key positions?
+        - Are staffing contingencies in place for illness surges?
+      training_points:
+        - Learning a backup role
+        - Writing down how critical tasks are done
+        - Using available health and support resources
+    sources: [osha-ag, iso-22301]
+    related: ["material:farm-labor", "guidance:workforce-safety-in-emergencies", "incident:covid-19-meatpacking-2020", "control:governance-roles"]
+    last_verified: 2026-12-20
+
+  - slug: input-price-risk-management
+    name: Input price risk management
+    module: resilience
+    category: Economics
+    summary: Managing exposure to swings in the prices of fertilizer, fuel, feed and other inputs that can squeeze farm and food business margins.
+    details:
+      principles:
+        - Understand which inputs drive cost and how volatile they are
+        - Use a mix of tools such as forward purchasing, contracts and hedging where appropriate
+        - Watch indicators such as USDA reports and energy markets
+        - Get qualified advice before using futures or options
+      checklist:
+        - Are the largest input cost exposures identified?
+        - Is there a purchasing strategy for fertilizer, fuel and feed?
+        - Are USDA ERS and other market outlooks reviewed?
+        - Are financing and credit needs planned for high-price scenarios?
+        - Is the strategy reviewed with an advisor or lender?
+      training_points:
+        - Reading basic market reports
+        - How input prices link to energy markets
+        - Basics of forward contracts
+    sources: [ers-fertilizer, usda-oce-wasde, applied-insight-editorial]
+    related: ["material:nitrogen-fertilizer", "material:diesel-fuel", "material:natural-gas", "material:agricultural-credit", "guidance:crop-insurance-and-risk-tools", "course:agricultural-economics"]
+    last_verified: 2026-12-20
+
+  - slug: crop-insurance-and-risk-tools
+    name: Crop insurance and risk tools
+    module: resilience
+    category: Economics
+    summary: Federal crop insurance and USDA programs that help farmers manage production and revenue risks from weather, pests and markets.
+    details:
+      principles:
+        - Federal crop insurance is administered by USDA's Risk Management Agency and sold through private agents
+        - USDA Farm Service Agency offers disaster assistance, loans and other programs
+        - Risk tools work best as part of an overall farm business plan
+        - Accurate records support coverage and claims
+      checklist:
+        - Have coverage options been reviewed with a crop insurance agent before sales closing dates?
+        - Are production and acreage records accurate and timely?
+        - Are FSA programs relevant to the operation understood?
+        - Are livestock and specialty crops covered by appropriate products where available?
+        - Is there a plan for documenting and reporting losses promptly?
+      training_points:
+        - Key insurance deadlines for the operation
+        - Record keeping for insurance and programs
+        - Where to get help from local USDA service centers
+    sources: [usda-rma, usda-fsa]
+    related: ["org:usda-rma", "org:usda-fsa", "regulation:farm-bill", "guidance:drought-and-severe-weather", "course:agricultural-economics"]
+    last_verified: 2026-12-20
+
+  - slug: water-resilience
+    name: Water resilience
+    module: resilience
+    category: Natural resources
+    summary: Securing reliable, safe water for irrigation, livestock, processing and cleaning, in the face of drought, contamination and infrastructure failure.
+    details:
+      principles:
+        - Know the sources, rights and quality of water used
+        - Use water efficiently through irrigation scheduling and reuse where safe
+        - Protect water quality, especially for produce and processing
+        - Plan for drought and supply interruptions with local water providers
+      checklist:
+        - Are water sources and their vulnerabilities documented?
+        - Is agricultural and processing water tested as required?
+        - Are conservation practices in place, with NRCS assistance where useful?
+        - Are backup water sources or storage identified?
+        - Are connected irrigation and water treatment controls protected from cyber threats?
+      training_points:
+        - Water quality and produce safety
+        - Efficient irrigation practices
+        - Reporting leaks and contamination concerns
+    sources: [usda-nrcs, fda-fsma, epa-ag]
+    related: ["material:irrigation-water", "sector:water-and-wastewater", "safety:produce-safety", "technology:smart-irrigation-controllers", "guidance:drought-and-severe-weather"]
+    last_verified: 2026-12-20
+
+  - slug: cyber-resilience-recovery
+    name: Cyber resilience and recovery
+    module: resilience
+    category: Cyber
+    summary: Preparing farms, food processors and distributors to keep producing safely and recover quickly from ransomware and other cyber incidents.
+    details:
+      principles:
+        - Keep offline, tested backups of critical systems and data
+        - Separate IT and operational technology networks and know how to run manually
+        - Practise incident response with operations, food safety and leadership together
+        - Report incidents and share information with trusted partners
+      checklist:
+        - Are backups offline or immutable, and restoration tested?
+        - Can critical processes run safely in manual mode if control systems are unavailable?
+        - Is there an incident response plan with contacts for CISA, the FBI and insurers?
+        - Is multi-factor authentication used for remote and email access?
+        - Have food safety records and traceability data been considered in recovery plans?
+      training_points:
+        - Recognizing phishing and reporting it quickly
+        - What to do and not do in a suspected incident
+        - Manual operating procedures for critical processes
+    sources: [cisa-stopransomware, nist-csf-2, cisa-cpg]
+    related: ["threat:ransomware", "control:offline-backups", "control:backup-testing", "control:incident-response-plan", "control:manual-operations-fallback", "incident:jbs-ransomware-2021", "incident:new-cooperative-ransomware-2021", "course:ransomware-preparedness"]
+    last_verified: 2026-12-20

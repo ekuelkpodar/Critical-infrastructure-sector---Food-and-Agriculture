@@ -1,0 +1,267 @@
+# Agricultural inputs (Inputs module). Category-level, educational descriptions. No statistics are
+# stated here: input prices, fertilizer use and farm expenses come from statistical_observations
+# (ERS Farm Income expense series, FAOSTAT fertilizers, BLS producer price indexes).
+table: materials
+items:
+  - slug: nitrogen-fertilizer
+    name: Nitrogen fertilizer
+    category: Fertilizers
+    summary: Nitrogen is the nutrient crops such as corn and wheat need in the largest amounts. Most nitrogen fertilizer starts as ammonia made from natural gas and air.
+    details:
+      what_it_is: Products that supply plant-available nitrogen, such as anhydrous ammonia, urea, urea-ammonium nitrate solutions and ammonium sulfate.
+      role_in_agriculture: Applied before planting or during the season to replace nitrogen removed by harvests. Legumes such as soybeans need little or none because they fix their own.
+      typical_sources: [Domestic ammonia plants, "Imports of ammonia, urea and UAN", Manure and other organic sources]
+      used_by: [Corn, Wheat and other small grains, Cotton, "Vegetables, fruit and pasture"]
+      resilience_considerations: Price follows natural gas and global fertilizer markets. Spring application windows are short, so logistics disruptions at planting time matter most. Anhydrous ammonia storage at retail sites needs safety and security attention.
+      data_links: The ERS farm expense series "fertilizer" and the FAOSTAT nitrogen (N) series show cost and use over time.
+    sources: [ers-fertilizer, ers-farm-income, faostat, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY material:natural-gas", "sector:chemical", "commodity:corn", "commodity:wheat", "facility:ag-retail-input-dealer", "guidance:agrochemical-and-fertilizer-storage-security", "guidance:input-price-risk-management", "segment:agricultural-inputs", "incident:west-fertilizer-2013"]
+    last_verified: 2026-12-20
+
+  - slug: phosphate-fertilizer
+    name: Phosphate fertilizer
+    category: Fertilizers
+    summary: Phosphorus supports root growth and energy transfer in plants. Phosphate fertilizers are made from mined phosphate rock and sulfuric acid.
+    details:
+      what_it_is: Products such as diammonium phosphate (DAP), monoammonium phosphate (MAP) and liquid phosphates.
+      role_in_agriculture: Applied according to soil tests to maintain crop yields; excess phosphorus that runs off fields can harm water quality.
+      typical_sources: [Domestic phosphate mines and plants, Imports, Manure and biosolids]
+      used_by: [Corn and soybeans, Wheat, "Fruit, vegetables and specialty crops"]
+      resilience_considerations: Few countries hold most of the world's phosphate rock, and trade measures can move prices sharply. Good nutrient management keeps phosphorus in the field and out of waterways.
+      data_links: FAOSTAT phosphate (P2O5) series.
+    sources: [ers-fertilizer, faostat, applied-insight-editorial]
+    related: ["sector:chemical", "segment:agricultural-inputs", "facility:ag-retail-input-dealer", "guidance:input-price-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: potash
+    name: Potash (potassium fertilizer)
+    category: Fertilizers
+    summary: Potassium helps plants regulate water and resist stress. U.S. farms rely heavily on imported potash, mainly from Canada.
+    details:
+      what_it_is: Potassium chloride (muriate of potash) and potassium sulfate, mined from ancient evaporite deposits.
+      role_in_agriculture: Applied according to soil tests, especially for corn, soybeans, potatoes and fruit.
+      typical_sources: ["Imports, largely from Canada", Limited domestic mining]
+      used_by: [Corn and soybeans, Potatoes and vegetables, Fruit and nut crops]
+      resilience_considerations: High import reliance makes cross-border rail and trade relations important to supply.
+      data_links: FAOSTAT potash (K2O) series.
+    sources: [ers-fertilizer, faostat, applied-insight-editorial]
+    related: ["segment:agricultural-inputs", "sector:transportation-systems", "guidance:supplier-diversification"]
+    last_verified: 2026-12-20
+
+  - slug: natural-gas
+    name: Natural gas
+    category: Energy
+    summary: Natural gas is the main raw material for nitrogen fertilizer, a fuel for grain drying and greenhouse heating, and the energy behind food plant boilers.
+    details:
+      what_it_is: A fossil fuel, mostly methane, delivered by pipeline; propane serves many rural sites that lack pipeline service.
+      role_in_agriculture: Feedstock for ammonia; fuel for grain dryers, greenhouses, livestock building heat and food processing steam.
+      typical_sources: [Interstate and local pipelines, Propane distributors for rural operations]
+      used_by: [Fertilizer manufacturers, Grain dryers at harvest, Greenhouses, "Food processing plants (cooking, pasteurising, cleaning)"]
+      resilience_considerations: Cold snaps raise prices and can curtail supply, and harvest-time drying demand can collide with heating demand.
+    sources: [eia, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "material:nitrogen-fertilizer", "segment:food-manufacturing", "guidance:power-outage-planning"]
+    last_verified: 2026-12-20
+
+  - slug: seed
+    name: Seed
+    category: Genetics
+    summary: Seed carries the genetics that determine a crop's yield potential, pest resistance and quality. Most row-crop seed is purchased each year rather than saved.
+    details:
+      what_it_is: Planting seed for field crops, vegetables and forages, including hybrids, conventionally bred and biotech varieties.
+      role_in_agriculture: Choosing varieties matches crops to local soil, climate and market requirements.
+      typical_sources: [Seed companies and dealers, Public breeding programmes at land-grant universities, Seed saving for some crops]
+      used_by: [All crop farmers]
+      resilience_considerations: Seed production is concentrated among a few companies and production regions. Seed health certification keeps pests and diseases from spreading.
+      data_links: ERS farm expense series "seed".
+    sources: [ers-farm-income, usda-ars, applied-insight-editorial]
+    related: ["segment:agricultural-inputs", "technology:gene-editing-crops", "threat:plant-pest-introduction", "commodity:corn", "commodity:soybeans"]
+    last_verified: 2026-12-20
+
+  - slug: crop-protection-products
+    name: Crop protection products
+    category: Agrochemicals
+    summary: Herbicides, insecticides and fungicides protect yields from weeds, insects and diseases. EPA registers each product and its label sets the legal conditions of use.
+    details:
+      what_it_is: Pesticides registered under FIFRA, plus biological products and seed treatments.
+      role_in_agriculture: Used within integrated pest management, alongside rotation, resistant varieties and scouting.
+      typical_sources: [Agrochemical manufacturers, Agricultural retailers and custom applicators]
+      used_by: [Field crops, "Fruit, vegetables and nuts", Pasture and rangeland]
+      resilience_considerations: Many active ingredients are imported. Weeds and insects can develop resistance. Storage at retail and on farms needs safety and security controls.
+      data_links: ERS farm expense series "pesticides" and the BLS agricultural chemicals producer price index.
+    sources: [epa-pesticides, ers-farm-income, bls-ppi, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:fifra", "sector:chemical", "safety:pesticide-residue-management", "facility:ag-retail-input-dealer", "guidance:agrochemical-and-fertilizer-storage-security", "technology:biological-crop-inputs", "segment:agricultural-inputs"]
+    last_verified: 2026-12-20
+
+  - slug: animal-feed
+    name: Animal feed
+    category: Feed
+    summary: Feed is usually the largest cost in raising livestock and poultry. It ties animal agriculture directly to corn, soybean meal, hay and food processing by-products.
+    details:
+      what_it_is: Grains, oilseed meals, forages, by-products such as distillers grains, and vitamin and mineral premixes, blended into rations.
+      role_in_agriculture: Feed mills, often owned by integrators, formulate rations for each animal stage.
+      typical_sources: [Farm-grown grain and forage, Commercial feed mills, Oilseed crushers and ethanol plants, Food manufacturing by-products]
+      used_by: [Poultry, Swine, Dairy and beef cattle, Aquaculture]
+      resilience_considerations: Feed safety falls under FDA's animal food preventive controls rule. Feed price spikes squeeze livestock margins.
+      data_links: ERS farm expense series "feed purchased".
+    sources: [ers-farm-income, fda-fsma, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:fsma-pcaf", "safety:preventive-controls-animal-food", "commodity:corn", "commodity:soybeans", "commodity:hay", "commodity:broilers", "segment:agricultural-inputs"]
+    last_verified: 2026-12-20
+
+  - slug: animal-health-products
+    name: Animal health products
+    category: Animal health
+    summary: Vaccines, medicines and diagnostics keep herds and flocks healthy and support the detection of disease.
+    details:
+      what_it_is: Veterinary biologics (licensed by USDA APHIS Center for Veterinary Biologics), animal drugs (approved by FDA) and diagnostic tests.
+      role_in_agriculture: Used under veterinary guidance in herd health plans. Antimicrobial stewardship rules limit some uses.
+      typical_sources: [Animal health manufacturers, Veterinarians and distributors]
+      used_by: [Livestock and poultry producers, Aquaculture]
+      resilience_considerations: Vaccine banks and diagnostic laboratory networks are part of national preparedness for foreign animal diseases.
+    sources: [usda-aphis, fda, applied-insight-editorial]
+    related: ["sector:healthcare-and-public-health", "safety:on-farm-biosecurity", "guidance:foreign-animal-disease-response", "commodity:cattle", "commodity:hogs"]
+    last_verified: 2026-12-20
+
+  - slug: farm-machinery
+    name: Farm machinery
+    category: Equipment
+    summary: Tractors, combines, sprayers and planters, now heavily computerised and connected, do most field work on modern farms.
+    details:
+      what_it_is: Self-propelled and towed equipment, increasingly fitted with GNSS guidance, telematics and electronic control units.
+      role_in_agriculture: Machinery lets small crews manage large acreages within tight planting and harvest windows.
+      typical_sources: [Equipment manufacturers and dealers, Used equipment markets, Custom operators]
+      used_by: [Crop farms, Livestock operations for feed handling]
+      resilience_considerations: Breakdowns at harvest are costly. Dealers' repair and software access, parts supply and equipment cybersecurity all matter.
+      data_links: ERS farm expense series "repair and maintenance" and "machine hire".
+    sources: [ers-farm-income, applied-insight-editorial]
+    related: ["sector:critical-manufacturing", "technology:gnss-auto-guidance", "technology:farm-telematics", "technology:autonomous-farm-equipment", "control:vendor-access-control"]
+    last_verified: 2026-12-20
+
+  - slug: diesel-fuel
+    name: Diesel fuel
+    category: Energy
+    summary: Diesel powers tractors, combines, irrigation engines and the trucks that move food, so fuel prices pass through to farm costs and food prices.
+    details:
+      what_it_is: Distillate fuel, including off-road (dyed) diesel for farm use, plus gasoline and propane.
+      role_in_agriculture: Field operations, grain hauling, irrigation pumping and livestock feeding.
+      typical_sources: [Fuel distributors and farm cooperatives, On-farm storage tanks]
+      used_by: [Crop and livestock farms, Trucking and food distribution]
+      resilience_considerations: On-farm fuel storage provides a buffer during supply interruptions, especially in planting and harvest seasons.
+      data_links: ERS farm expense series "fuels and oils".
+    sources: [ers-farm-income, eia, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "sector:transportation-systems", "segment:food-wholesale-distribution"]
+    last_verified: 2026-12-20
+
+  - slug: irrigation-water
+    name: Irrigation water
+    category: Water
+    summary: Irrigation makes high-value fruit, vegetable and nut production possible in the arid West, and stabilises yields elsewhere.
+    details:
+      what_it_is: Surface water from reservoirs and canals, and groundwater pumped from aquifers.
+      role_in_agriculture: Applied by flood, furrow, sprinkler, center-pivot or drip systems.
+      typical_sources: [Irrigation districts and federal water projects, On-farm wells, Recycled water]
+      used_by: [Western specialty crops, Rice, "Irrigated corn, alfalfa and cotton"]
+      resilience_considerations: Drought allocations, aquifer depletion and water rights shape what can be grown. Water quality also matters for produce safety.
+    sources: [usda-ers, usda-nrcs, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:water-and-wastewater", "guidance:water-resilience", "technology:smart-irrigation-controllers", "commodity:rice", "commodity:almonds", "safety:produce-safety"]
+    last_verified: 2026-12-20
+
+  - slug: farm-labor
+    name: Farm and food labor
+    category: Workforce
+    summary: Hired workers are essential for hand-harvested fruit and vegetables, dairies and meat processing. Labor availability is a persistent constraint.
+    details:
+      what_it_is: Family labor, hired farmworkers (including H-2A seasonal workers) and contract labor, plus the processing workforce.
+      role_in_agriculture: Harvesting, packing, milking, animal care and equipment operation.
+      typical_sources: [Local hired workers, H-2A temporary agricultural workers, Farm labor contractors]
+      used_by: [Specialty crop growers, Dairies, Meat and poultry plants]
+      resilience_considerations: Worker health and safety, housing and immigration policy all affect labor supply. The COVID-19 pandemic showed how processing workforces can become a bottleneck.
+      data_links: ERS farm expense series "hired labor" and "contract labor".
+    sources: [ers-farm-income, osha-ag, applied-insight-editorial]
+    related: ["guidance:workforce-resilience", "guidance:workforce-safety-in-emergencies", "incident:covid-19-meatpacking-2020", "commodity:strawberries", "commodity:lettuce"]
+    last_verified: 2026-12-20
+
+  - slug: electricity
+    name: Electricity
+    category: Energy
+    summary: Electric power runs milking, ventilation, irrigation pumps, refrigeration and food plants. Losing it quickly threatens animal welfare and perishable food.
+    details:
+      what_it_is: Grid electricity from utilities and rural electric cooperatives, sometimes supplemented by on-site solar or backup generators.
+      role_in_agriculture: Poultry and swine house ventilation, milk cooling, irrigation, grain handling, cold storage and processing.
+      typical_sources: [Rural electric cooperatives and utilities, Backup generators, On-farm renewable generation]
+      used_by: [Livestock and dairy farms, Cold storage and processing plants, Grocery refrigeration]
+      resilience_considerations: Backup generation with tested fuel supply and transfer switches is a core resilience measure for confined animal housing and cold storage.
+      data_links: ERS farm expense series "electricity".
+    sources: [ers-farm-income, eia, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "guidance:power-outage-planning", "material:refrigeration", "commodity:dairy-milk", "technology:agrivoltaics"]
+    last_verified: 2026-12-20
+
+  - slug: agricultural-credit
+    name: Agricultural credit and finance
+    category: Finance
+    summary: Farms borrow to buy land, equipment and each season's inputs. Credit, crop insurance and payment systems connect agriculture to the Financial Services Sector.
+    details:
+      what_it_is: Operating loans, real estate loans and equipment finance from commercial banks, the Farm Credit System, USDA Farm Service Agency and input suppliers.
+      role_in_agriculture: Bridges the gap between paying for inputs and receiving crop or livestock revenue months later.
+      typical_sources: [Commercial banks, Farm Credit System institutions, USDA Farm Service Agency, Dealer and input supplier credit]
+      used_by: [Farms and ranches of all sizes, Agribusinesses]
+      resilience_considerations: Interest rates and land values shape farm finances. Payment fraud such as business email compromise targets agricultural transactions.
+      data_links: ERS farm expense series "interest" and farm sector balance sheet statistics.
+    sources: [ers-farm-income, usda-fsa, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:financial-services", "guidance:crop-insurance-and-risk-tools", "threat:business-email-compromise", "control:payment-verification"]
+    last_verified: 2026-12-20
+
+  - slug: packaging
+    name: Food packaging
+    category: Packaging
+    summary: Cans, cartons, bottles, films and corrugated boxes protect food, extend shelf life and carry required labelling.
+    details:
+      what_it_is: Food-contact packaging made from metals, glass, paper and plastics, plus shipping containers and labels.
+      role_in_agriculture: Food manufacturers, packers and retailers depend on a steady packaging supply; packaging is a significant component of the food dollar.
+      typical_sources: ["Packaging manufacturers (metal, glass, paper and plastics)", Converters and label printers]
+      used_by: [Food and beverage manufacturers, Produce packers, Retail and food service]
+      resilience_considerations: Shortages of specific items, such as cans, bottles or labels, can halt production lines. Food-contact materials are regulated by FDA.
+    sources: [ers-food-dollar, fda, applied-insight-editorial]
+    related: ["sector:critical-manufacturing", "sector:chemical", "segment:food-manufacturing", "segment:beverage-manufacturing", "guidance:supplier-diversification"]
+    last_verified: 2026-12-20
+
+  - slug: food-grade-co2
+    name: Food-grade carbon dioxide
+    category: Processing gases
+    summary: Carbon dioxide carbonates beverages, chills and freezes meat and poultry, and is used for humane stunning and modified-atmosphere packaging.
+    details:
+      what_it_is: Purified carbon dioxide meeting food-grade specifications, delivered as liquid or dry ice.
+      role_in_agriculture: Beverage carbonation, chilling and freezing in processing, dry ice for cold shipping and modified-atmosphere packaging.
+      typical_sources: [By-product recovery from ammonia and ethanol plants, Natural CO2 sources, Industrial gas distributors]
+      used_by: [Beverage makers, Meat and poultry processors, Cold chain shipping]
+      resilience_considerations: Supply has tightened at times when the ammonia or ethanol plants that supply it shut down for maintenance or economic reasons, showing a hidden cross-sector dependency.
+    sources: [applied-insight-editorial]
+    related: ["sector:chemical", "segment:beverage-manufacturing", "segment:food-manufacturing", "material:nitrogen-fertilizer", "guidance:supplier-diversification"]
+    last_verified: 2026-12-20
+
+  - slug: refrigeration
+    name: Refrigeration
+    category: Cold chain
+    summary: Refrigeration keeps perishable food safe from farm cooling to grocery case. Large plants and warehouses often use ammonia systems, which need careful safety management.
+    details:
+      what_it_is: Mechanical refrigeration systems, refrigerants, insulated buildings and refrigerated transport.
+      role_in_agriculture: Field cooling of produce, milk cooling, meat chilling, frozen food manufacturing, cold storage and refrigerated distribution.
+      typical_sources: [Refrigeration contractors and equipment makers, Refrigerant suppliers]
+      used_by: [Produce packers and dairies, Processing plants, Cold storage warehouses, Retail and food service]
+      resilience_considerations: Power outages and equipment failures threaten product; temperature monitoring and backup plans reduce losses. Anhydrous ammonia refrigeration falls under OSHA process safety and EPA risk management requirements above threshold quantities.
+    sources: [osha-ag, epa-ag, applied-insight-editorial]
+    related: ["segment:cold-chain-logistics", "facility:cold-storage-warehouse", "safety:cold-chain-temperature-control", "technology:cold-chain-monitoring", "guidance:cold-chain-redundancy", "material:electricity"]
+    last_verified: 2026-12-20
+
+  - slug: pollination-services
+    name: Pollination services
+    category: Biological services
+    summary: Many fruit, nut, vegetable and seed crops need insect pollination. Commercial beekeepers rent colonies to growers.
+    details:
+      what_it_is: Managed honey bees and other pollinators, plus wild pollinators supported by habitat.
+      role_in_agriculture: Almonds depend on honey bees almost entirely; apples, berries, melons and many seed crops benefit greatly.
+      typical_sources: [Migratory commercial beekeepers, Local beekeepers, Wild pollinator habitat]
+      used_by: ["Almond, fruit, vegetable and seed growers"]
+      resilience_considerations: Colony losses from parasites, disease, poor forage and pesticide exposure raise pollination costs and risk.
+    sources: [usda-ars, applied-insight-editorial]
+    related: ["commodity:honey", "commodity:almonds", "commodity:apples", "commodity:strawberries"]
+    last_verified: 2026-12-20

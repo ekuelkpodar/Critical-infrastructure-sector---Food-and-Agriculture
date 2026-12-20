@@ -1,0 +1,188 @@
+# NAICS 2022 hierarchy for the Food and Agriculture Sector's core statistical classifications.
+# Crop production (111), animal production and aquaculture (112), agricultural support activities
+# (115), food manufacturing (311) and beverage manufacturing (312/3121). Titles follow the 2022 NAICS
+# manual at https://www.census.gov/naics/ . Descriptions and examples are editorial summaries, not
+# official NAICS definitions. The critical infrastructure sector is broader than these codes: it also
+# covers food distribution, retail, food service and other activities classified elsewhere (see the
+# Ecosystem module), whose statistics are never added to these totals.
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-20
+industries:
+  # ---- 111 -------------------------------------------------------------------------------
+  - code: "111"
+    title: Crop Production
+    level: 3
+    parent: null
+    description: Farms that grow crops mainly for food and fiber. County Business Patterns does not cover farms; their economic statistics come from USDA (ERS, NASS) and the Census of Agriculture.
+    examples: [Grains and oilseeds, Vegetables and melons, Fruit and tree nuts, Greenhouse and nursery crops, "Cotton, sugar crops, hay and other crops"]
+  - code: "1111"
+    title: Oilseed and Grain Farming
+    level: 4
+    parent: "111"
+    description: Farms growing soybeans, other oilseeds, dry peas and beans, wheat, corn, rice and other grains.
+    examples: [Corn, Soybeans, Wheat, Rice, Sorghum, Dry beans]
+  - code: "1112"
+    title: Vegetable and Melon Farming
+    level: 4
+    parent: "111"
+    description: Farms growing vegetables and melons in the open field, including potatoes.
+    examples: [Potatoes, Tomatoes, Lettuce, Sweet corn, Melons]
+  - code: "1113"
+    title: Fruit and Tree Nut Farming
+    level: 4
+    parent: "111"
+    description: Orchards, groves and vineyards growing fruit and tree nuts, and berry farms.
+    examples: [Oranges and other citrus, Apples, Grapes, Strawberries, Almonds and other tree nuts]
+  - code: "1114"
+    title: Greenhouse, Nursery, and Floriculture Production
+    level: 4
+    parent: "111"
+    description: Crops grown under cover, including greenhouse vegetables, and nursery and floriculture products.
+    examples: [Greenhouse tomatoes and leafy greens, Mushrooms, Nursery stock, Cut flowers]
+  - code: "1119"
+    title: Other Crop Farming
+    level: 4
+    parent: "111"
+    description: Tobacco, cotton, sugarcane, hay, peanuts, sugar beets and other crops not classified elsewhere.
+    examples: [Cotton, Hay, Sugarcane, Sugar beets, Peanuts]
+
+  # ---- 112 -------------------------------------------------------------------------------
+  - code: "112"
+    title: Animal Production and Aquaculture
+    level: 3
+    parent: null
+    description: Ranches, farms and feedlots raising animals for sale or for their products, and aquaculture. County Business Patterns does not cover these establishments.
+    examples: [Cattle and dairy, Hogs, Poultry and eggs, Sheep and goats, Aquaculture, Apiculture]
+  - code: "1121"
+    title: Cattle Ranching and Farming
+    level: 4
+    parent: "112"
+    description: Beef cattle ranching and farming, cattle feedlots and dairy cattle and milk production.
+    examples: [Cow-calf ranches, Feedlots, Dairy farms]
+  - code: "1122"
+    title: Hog and Pig Farming
+    level: 4
+    parent: "112"
+    description: Raising hogs and pigs, including farrowing, nursery and finishing operations.
+    examples: [Farrow-to-finish operations, Finishing barns]
+  - code: "1123"
+    title: Poultry and Egg Production
+    level: 4
+    parent: "112"
+    description: Chicken egg production, broiler production, turkey production, hatcheries and other poultry.
+    examples: [Laying hens, Broilers, Turkeys, Hatcheries]
+  - code: "1124"
+    title: Sheep and Goat Farming
+    level: 4
+    parent: "112"
+    description: Raising sheep, lambs and goats for meat, milk and fiber.
+    examples: [Range sheep flocks, Dairy goats]
+  - code: "1125"
+    title: Aquaculture
+    level: 4
+    parent: "112"
+    description: Farming finfish, shellfish and other aquatic animals and plants.
+    examples: [Catfish, Trout, Oysters and clams]
+  - code: "1129"
+    title: Other Animal Production
+    level: 4
+    parent: "112"
+    description: Apiculture, horses and other equines, fur-bearing animals and other animal production.
+    examples: [Honey bees, Horses]
+
+  # ---- 115 -------------------------------------------------------------------------------
+  - code: "115"
+    title: Support Activities for Agriculture and Forestry
+    level: 3
+    parent: null
+    description: Businesses that provide services to farms, ranches and forests. Only the crop and animal support industries (1151 and 1152) are included here; forestry support (1153) is outside this sector's scope.
+    examples: [Custom harvesting, Cotton ginning, Farm labor contracting, Animal production support services]
+  - code: "1151"
+    title: Support Activities for Crop Production
+    level: 4
+    parent: "115"
+    description: Soil preparation, planting, cultivating, harvesting, cotton ginning, postharvest activities, farm labor contracting and farm management services.
+    examples: [Custom combining, Aerial application, Cotton gins, Farm labor contractors]
+  - code: "1152"
+    title: Support Activities for Animal Production
+    level: 4
+    parent: "115"
+    description: Services for animal production such as breeding, herd testing, livestock spraying and boarding (veterinary services are classified elsewhere).
+    examples: [Artificial insemination services, Livestock dairy herd improvement, Sheep shearing]
+
+  # ---- 311 -------------------------------------------------------------------------------
+  - code: "311"
+    title: Food Manufacturing
+    level: 3
+    parent: null
+    description: Establishments that transform livestock and agricultural products into food for people and animals, and that package it for intermediate or final consumption.
+    examples: [Animal food, Milling, Sugar and confectionery, Preserved fruit and vegetables, Dairy, Meat and poultry, Seafood, Bakeries, Snacks and prepared foods]
+  - code: "3111"
+    title: Animal Food Manufacturing
+    level: 4
+    parent: "311"
+    description: Manufacturing feed and food for animals, including pet food.
+    examples: [Livestock and poultry feed, Pet food]
+  - code: "3112"
+    title: Grain and Oilseed Milling
+    level: 4
+    parent: "311"
+    description: Flour milling, rice milling, malt, wet corn milling and starch, soybean and other oilseed processing, fats and oils refining and breakfast cereals.
+    examples: [Flour mills, Soybean crushing, Corn wet milling, Breakfast cereals]
+  - code: "3113"
+    title: Sugar and Confectionery Product Manufacturing
+    level: 4
+    parent: "311"
+    description: Sugar refining from cane and beets, chocolate and confectionery.
+    examples: [Beet and cane sugar, Chocolate, Candy]
+  - code: "3114"
+    title: Fruit and Vegetable Preserving and Specialty Food Manufacturing
+    level: 4
+    parent: "311"
+    description: Frozen, canned, dried and dehydrated fruit, vegetables and specialty foods.
+    examples: [Frozen vegetables and fries, Canned tomatoes, Juice, Soup]
+  - code: "3115"
+    title: Dairy Product Manufacturing
+    level: 4
+    parent: "311"
+    description: Fluid milk, butter, cheese, dry and condensed dairy products and ice cream.
+    examples: [Fluid milk, Cheese, Butter, Ice cream, Whey]
+  - code: "3116"
+    title: Animal Slaughtering and Processing
+    level: 4
+    parent: "311"
+    description: Slaughtering animals, processing meat and poultry, and rendering.
+    examples: [Beef and pork packing, Poultry processing, Sausage and processed meats, Rendering]
+  - code: "3117"
+    title: Seafood Product Preparation and Packaging
+    level: 4
+    parent: "311"
+    description: Canning, smoking, freezing and otherwise preparing seafood.
+    examples: [Fresh and frozen fish fillets, Canned seafood]
+  - code: "3118"
+    title: Bakeries and Tortilla Manufacturing
+    level: 4
+    parent: "311"
+    description: Bread and bakery products, cookies, crackers, pasta and tortillas.
+    examples: [Commercial bakeries, Retail bakeries, Tortillas, Dry pasta]
+  - code: "3119"
+    title: Other Food Manufacturing
+    level: 4
+    parent: "311"
+    description: Snack foods, coffee and tea, flavorings, seasonings, dressings and other foods not classified elsewhere.
+    examples: [Chips and snacks, Roasted coffee, Sauces and dressings, Perishable prepared foods]
+
+  # ---- 312 -------------------------------------------------------------------------------
+  - code: "312"
+    title: Beverage and Tobacco Product Manufacturing
+    level: 3
+    parent: null
+    description: Beverage manufacturing and tobacco product manufacturing. Only beverage manufacturing (3121) is part of the food system; the Atlas uses 3121 when it means beverages.
+    examples: [Soft drinks and bottled water, Breweries, Wineries, Distilleries]
+  - code: "3121"
+    title: Beverage Manufacturing
+    level: 4
+    parent: "312"
+    description: Soft drinks, bottled water, ice, beer, wine and distilled spirits.
+    examples: [Soft drink bottlers, Breweries, Wineries, Distilleries]

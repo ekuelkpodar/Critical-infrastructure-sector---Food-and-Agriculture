@@ -1,0 +1,431 @@
+table: incidents
+# Food and agriculture case studies summarized from official and primary public sources for lessons learned.
+# Facts verified on 2026-12-20 against the cited pages (agency notices, investigation reports, court records,
+# company filings with regulators). Anything that could not be confirmed is listed under `unknowns` or left out.
+# No causes are stated beyond what investigators published. No attack techniques or procedures are described.
+# Individuals are not named; the focus is on systems, controls and lessons.
+sources:
+  - {slug: fbi-pin-food-ag-ransomware-2021, name: "FBI Private Industry Notification 20210901-001: Cyber Criminal Actors Targeting the Food and Agriculture Sector with Ransomware Attacks", publisher: Federal Bureau of Investigation, url: "https://www.ic3.gov/CSA/2021/210907.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa21-291a-blackmatter, name: "Joint Cybersecurity Advisory AA21-291A: BlackMatter Ransomware", publisher: "Cybersecurity and Infrastructure Security Agency, FBI and NSA", url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-291a", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: dole-q1-2023-results, name: "Dole plc Reports First Quarter 2023 Financial Results (Form 6-K exhibit 99.1)", publisher: U.S. Securities and Exchange Commission (EDGAR), url: "https://www.sec.gov/Archives/edgar/data/1857475/000162828023018827/doleplcreportsfirstquarter.htm", license: Public filing, access_method: manual}
+  - {slug: maine-ag-dole-breach-notice, name: "Data breach notification: Dole plc (2023)", publisher: Office of the Maine Attorney General, url: "https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/3b6a821e-4694-4714-9c17-b8a811dcd2e4.shtml", license: Public record, access_method: manual}
+  - {slug: aphis-hpai-2014-2015-final-report, name: "Final Report for the 2014-2015 Outbreak of Highly Pathogenic Avian Influenza (HPAI) in the United States", publisher: "USDA Animal and Plant Health Inspection Service", url: "https://www.aphis.usda.gov/sites/default/files/finalreport14-15_shortppt.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: aphis-hpai-dairy-2024, name: "Federal and State Veterinary, Public Health Agencies Share Update on HPAI Detection in Kansas, Texas Dairy Herds", publisher: "USDA Animal and Plant Health Inspection Service", url: "https://www.aphis.usda.gov/news/agency-announcements/federal-state-veterinary-public-health-agencies-share-update-hpai", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-romaine-ecoli-2018, name: "2018 E. coli Outbreak Linked to Romaine Lettuce A (final update)", publisher: Centers for Disease Control and Prevention, url: "https://archive.cdc.gov/www_cdc_gov/ecoli/2018/o157h7-04-18/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-peanut-butter-salmonella-2009, name: "2008-2009 Salmonella Outbreak Linked to Peanut Butter", publisher: Centers for Disease Control and Prevention, url: "https://archive.cdc.gov/www_cdc_gov/salmonella/2009/peanut-butter-2008-2009.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doj-pca-sentencing-2015, name: "Former Peanut Company Officials Sentenced to Prison for Their Roles in Salmonella-Tainted Peanut Outbreak", publisher: U.S. Department of Justice, url: "https://www.justice.gov/opa/pr/former-peanut-company-officials-sentenced-prison-their-roles-salmonella-tainted-peanut", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-cantaloupe-listeria-2011, name: "2011 Outbreak of Listeria Infections Linked to Whole Cantaloupes from Jensen Farms, Colorado", publisher: Centers for Disease Control and Prevention, url: "https://archive.cdc.gov/www_cdc_gov/listeria/outbreaks/cantaloupes-jensen-farms/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fda-cronobacter-infant-formula-2022, name: "FDA Investigation of Cronobacter Infections: Powdered Infant Formula (February 2022)", publisher: U.S. Food and Drug Administration, url: "https://www.fda.gov/food/outbreaks-foodborne-illness/fda-investigation-cronobacter-infections-powdered-infant-formula-february-2022", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-cronobacter-formula-2022, name: "Cronobacter Outbreak Linked to Powdered Infant Formula (2022)", publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/cronobacter/outbreaks/formula-2022/index.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doj-abbott-consent-decree-2022, name: "Justice Department files complaint and proposed consent decree regarding Abbott Nutrition's Sturgis, Michigan infant formula facility", publisher: "U.S. Attorney's Office, Western District of Michigan", url: "https://www.justice.gov/usao-wdmi/pr/2022_0516_Abbott", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-west-fertilizer, name: West Fertilizer Explosion and Fire - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/west-fertilizer-explosion-and-fire-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-imperial-sugar, name: Imperial Sugar Company Dust Explosion and Fire - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/imperial-sugar-company-dust-explosion-and-fire/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-mmwr-meatpacking-covid-2020, name: "Update: COVID-19 Among Workers in Meat and Poultry Processing Facilities - United States, April-May 2020 (MMWR 69(27))", publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/mmwr/volumes/69/wr/mm6927e2.htm", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: jbs-ransomware-2021
+    name: JBS ransomware attack (2021)
+    category: Cybersecurity incidents
+    summary: A ransomware attack on one of the world's largest meat processors forced the temporary shutdown of beef and pork plants in the United States, Canada and Australia, showing how an IT incident at a single company can ripple through livestock markets and the food supply.
+    date: "2021-05-30"
+    incident_category: Cyber incident (ransomware)
+    investigation_status: Investigated by the FBI with CISA technical assistance; FBI publicly attributed the attack to REvil/Sodinokibi on 2 June 2021
+    official_url: "https://www.ic3.gov/CSA/2021/210907.pdf"
+    details:
+      documented_facts:
+        - The company detected the attack on 30 May 2021; affected operations included meat processing facilities in the United States, Canada and Australia.
+        - On 2 June 2021 the FBI stated that it had attributed the attack to the REvil/Sodinokibi ransomware operation.
+        - The FBI's September 2021 Private Industry Notification described the incident as a Sodinokibi/REvil compromise of US and overseas networks of a global meat processing company that resulted in possible data exfiltration and the shutdown of some US plants for several days.
+        - JBS USA stated on 9 June 2021 that it had paid the equivalent of 11 million US dollars in ransom, and that most of its facilities were operational at the time of payment.
+      consequences: Several days of lost slaughter capacity for cattle and hogs. The FBI notice cites open-source reports that the shutdown reduced slaughter numbers and drove wholesale meat prices up by as much as 25 percent.
+      findings:
+        - The FBI used the incident as an example of how ransomware against a single large processor can affect the national meat supply chain.
+        - The case showed the operational dependency of plants on enterprise IT systems even where production equipment itself was not the primary target.
+      unknowns:
+        - The initial access method has not been publicly confirmed by the FBI or the company.
+        - The full financial cost beyond the ransom payment has not been published.
+      remediation: The company restored operations from its backups and resumed production within days. Federal agencies used the incident and others like it to issue sector-specific ransomware guidance.
+    lessons:
+      - {lesson: "Offline, tested backups of business-critical systems shorten recovery and reduce pressure to pay a ransom.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Processing plants should understand which production, scheduling, shipping and food safety records depend on enterprise IT, and plan manual or degraded-mode operation for those dependencies.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Concentrated processing capacity means a cyber incident at one firm can affect producers and prices sector-wide; business continuity planning should consider these downstream effects.", kind: safety_lesson, evidence_status: verified}
+    sources: [fbi-pin-food-ag-ransomware-2021, cisa-stopransomware]
+    related: ["RELATED_TO threat:ransomware", "MITIGATED_BY control:offline-backups", "MITIGATED_BY control:backup-testing", "MITIGATED_BY control:incident-response-plan", "MITIGATED_BY control:business-continuity", "MITIGATED_BY control:it-ot-separation", "RELATED_TO facility:meat-poultry-processing-plant", "RELATED_TO commodity:cattle", "RELATED_TO commodity:hogs", "RELATED_TO industry:3116", "REPORTED_BY org:fbi", "RELATED_TO org:cisa", "RELATED_TO guidance:cyber-resilience-recovery"]
+    last_verified: 2026-12-20
+
+  - slug: new-cooperative-ransomware-2021
+    name: NEW Cooperative ransomware attack (2021)
+    category: Cybersecurity incidents
+    summary: An Iowa farm-service and grain cooperative took its systems offline after a ransomware attack during the 2021 harvest. It was one of six grain cooperatives the FBI reported were hit by ransomware between mid-September and early October 2021.
+    date: "2021-09"
+    incident_category: Cyber incident (ransomware)
+    investigation_status: Reported to law enforcement; federal agencies have described the wave of cooperative attacks in public advisories without naming victims
+    official_url: "https://www.ic3.gov/CSA/2022/220420-2.pdf"
+    details:
+      documented_facts:
+        - The Fort Dodge, Iowa cooperative publicly confirmed in September 2021 that it had been hit by ransomware and had taken its systems offline to contain the threat.
+        - The FBI reported that between 15 September and 6 October 2021 six grain cooperatives experienced ransomware attacks using several variants, including Conti, BlackMatter, Suncrypt, Sodinokibi and BlackByte; some had to halt production while others lost administrative functions.
+        - A joint CISA, FBI and NSA advisory in October 2021 stated that BlackMatter actors had targeted multiple US critical infrastructure entities, including two US Food and Agriculture Sector organizations.
+      consequences: Business systems were taken offline during harvest, when cooperatives receive grain, supply feed and coordinate logistics for member farms.
+      findings:
+        - The FBI assessed that ransomware actors may see agricultural cooperatives as lucrative targets because of their time-sensitive role during planting and harvest.
+        - The FBI noted that impacts at affected cooperatives included slower processing due to manual operations.
+      unknowns:
+        - Federal advisories do not name the victims, so the specific variant, ransom demand and any payment for this cooperative are not confirmed by an official source. Media reports attributed the attack to BlackMatter based on the group's own claims.
+        - What data, if any, was taken has not been confirmed by an official source.
+      remediation: The cooperative contained the incident with outside specialists and law enforcement and arranged workarounds for receiving grain and distributing feed. The FBI's April 2022 notice recommended offline backups, patching, network segmentation and incident response planning for cooperatives.
+    lessons:
+      - {lesson: "Agricultural businesses should time cyber preparedness, patching and backup verification ahead of planting and harvest peaks, when disruption is most costly.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Grain receiving, scale ticketing and feed dispatch need documented manual fallback procedures that staff have practised.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Sharing incident indicators through sector channels helps other cooperatives defend against the same campaign.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [fbi-ic3-ag-pin, cisa-aa21-291a-blackmatter, cisa-stopransomware]
+    related: ["RELATED_TO threat:ransomware", "MITIGATED_BY control:offline-backups", "MITIGATED_BY control:patch-management", "MITIGATED_BY control:network-segmentation", "MITIGATED_BY control:manual-operations-fallback", "MITIGATED_BY control:threat-intelligence-sharing", "RELATED_TO facility:grain-elevator", "RELATED_TO commodity:corn", "RELATED_TO commodity:soybeans", "RELATED_TO segment:agricultural-services", "REPORTED_BY org:fbi", "RELATED_TO org:food-ag-isac"]
+    last_verified: 2026-12-20
+
+  - slug: crystal-valley-ransomware-2021
+    name: Crystal Valley Cooperative ransomware attack (2021)
+    category: Cybersecurity incidents
+    summary: A Minnesota farm-supply and grain cooperative reported that ransomware had severely interrupted its operations during the 2021 harvest, forcing it to take grain using manual hand tickets and to suspend some card payments.
+    date: "2021-09-19"
+    incident_category: Cyber incident (ransomware)
+    investigation_status: Reported to law enforcement; part of the cluster of fall 2021 cooperative attacks described by the FBI
+    official_url: "https://www.ic3.gov/CSA/2022/220420-2.pdf"
+    details:
+      documented_facts:
+        - The Mankato, Minnesota cooperative posted a public notice stating that on 19 September 2021 it was alerted that it had been targeted in a ransomware attack that infected its computer systems and severely interrupted daily operations.
+        - Subsequent company notices told customers that grain was being received at elevator locations using manual hand tickets and that some credit card brands could not be accepted.
+        - The incident occurred within the 15 September to 6 October 2021 window in which the FBI reported ransomware attacks on six grain cooperatives.
+      consequences: Disruption of ordering, payment, grain receiving and agronomy services for member farms during harvest, and customer data-breach notifications.
+      findings:
+        - The FBI's April 2022 notice described how affected cooperatives lost administrative functions or had to slow processing through manual operations.
+      unknowns:
+        - The ransomware variant and the group responsible have not been confirmed by an official source.
+        - Whether data was exfiltrated was not determined in public reporting.
+      remediation: The cooperative restored systems with outside assistance, issued breach notifications to customers and business partners, and added security measures.
+    lessons:
+      - {lesson: "Rural cooperatives should keep paper or offline procedures for grain receiving and payments ready to use at short notice.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "A prepared communications plan helps keep members, customers and partners informed when business systems are unavailable.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Multi-factor authentication, patching and offline backups are baseline protections even for smaller agricultural businesses.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [fbi-ic3-ag-pin, cisa-stopransomware]
+    related: ["RELATED_TO threat:ransomware", "MITIGATED_BY control:manual-operations-fallback", "MITIGATED_BY control:communications-plan", "MITIGATED_BY control:mfa", "MITIGATED_BY control:offline-backups", "MITIGATED_BY control:incident-reporting", "RELATED_TO facility:grain-elevator", "RELATED_TO facility:ag-retail-input-dealer", "RELATED_TO segment:agricultural-inputs", "REPORTED_BY org:fbi"]
+    last_verified: 2026-12-20
+
+  - slug: dole-ransomware-2023
+    name: Dole plc ransomware attack (2023)
+    category: Cybersecurity incidents
+    summary: A ransomware attack on a global fresh produce company affected about half of its legacy servers and a quarter of end-user computers, with direct costs the company reported at 10.5 million US dollars and exposure of US employee data.
+    date: "2023-02"
+    incident_category: Cyber incident (ransomware)
+    investigation_status: Disclosed by the company in SEC filings and state data-breach notifications
+    official_url: "https://www.sec.gov/Archives/edgar/data/1857475/000162828023018827/doleplcreportsfirstquarter.htm"
+    details:
+      documented_facts:
+        - Dole plc disclosed that in February 2023 it experienced a cybersecurity incident identified as ransomware.
+        - In its first-quarter 2023 results the company reported that the incident affected half of the legacy Dole company's servers and one quarter of its end-user computers, all of which had been restored or rebuilt.
+        - The company reported direct costs of 10.5 million US dollars, of which 4.8 million related to continuing operations.
+        - A notification filed with the Maine Attorney General reported that personal information of approximately 3,885 US residents, mostly employees, was involved.
+      consequences: Temporary disruption of operations and direct recovery costs, plus notification and credit-monitoring obligations to affected employees.
+      findings:
+        - The company characterized the operational impact as limited and the systems as fully restored.
+      unknowns:
+        - The ransomware variant, initial access route and any ransom demand have not been disclosed.
+        - Media reports of temporary production and shipment pauses in North America were based on internal communications and are not detailed in the company's filings.
+      remediation: Systems were restored or rebuilt; affected individuals were offered credit monitoring.
+    lessons:
+      - {lesson: "Perishable produce supply chains need continuity plans that keep harvesting, packing and shipping moving while order and logistics systems are restored.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Human-resources and employee data should be classified, minimized and encrypted, because ransomware incidents often include data theft as well as encryption.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Legacy servers inherited through mergers should be inventoried and brought under current security standards.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [dole-q1-2023-results, maine-ag-dole-breach-notice, sec-edgar]
+    related: ["RELATED_TO threat:ransomware", "MITIGATED_BY control:asset-inventory", "MITIGATED_BY control:data-classification", "MITIGATED_BY control:data-encryption", "MITIGATED_BY control:recovery-plan", "MITIGATED_BY control:business-continuity", "RELATED_TO facility:produce-packinghouse", "RELATED_TO segment:food-wholesale-distribution", "RELATED_TO commodity:lettuce", "RELATED_TO technology:erp-systems"]
+    last_verified: 2026-12-20
+
+  - slug: hpai-2014-2015
+    name: Highly pathogenic avian influenza outbreak (2014-2015)
+    category: Animal health emergencies
+    summary: An outbreak of highly pathogenic avian influenza in US poultry, concentrated in Upper Midwest turkey and egg-laying operations, led to the loss of about 50.5 million birds and was described by USDA as the largest poultry health disaster in US history at that time.
+    date: "2014-12"
+    incident_category: Animal disease outbreak
+    investigation_status: Response complete; USDA APHIS final report and epidemiological analyses published
+    official_url: "https://www.aphis.usda.gov/sites/default/files/finalreport14-15_shortppt.pdf"
+    details:
+      documented_facts:
+        - APHIS reported 211 detections on commercial poultry operations and 21 backyard detections.
+        - About 50.5 million birds were affected, through death from the disease or depopulation to control spread.
+        - The last detection in poultry was confirmed in a commercial flock on 16 June 2015.
+        - Federal summaries report findings in 21 states when wild and captive birds are included, 15 of them with poultry detections.
+      consequences: Large losses for turkey and egg producers, higher egg prices, trade restrictions by some importing countries and a major federal and state emergency response.
+      findings:
+        - APHIS epidemiological work pointed to wild bird introduction followed by lateral spread between farms, and identified biosecurity gaps as a concern.
+        - The response highlighted the need for faster depopulation and disposal capacity and pre-arranged indemnity procedures.
+      unknowns:
+        - The exact pathway of virus entry into each infected premises could not always be determined.
+      remediation: USDA updated its HPAI response plans, required biosecurity audits as a condition of indemnity, and worked with industry and states on preparedness and depopulation capacity.
+    lessons:
+      - {lesson: "Consistent on-farm biosecurity, including controls on people, vehicles and equipment moving between barns and farms, is the first line of defence against foreign animal disease.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Producers, states and USDA should plan depopulation, disposal and indemnity procedures before an outbreak so response speed is not limited by logistics.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Supply chains for eggs and turkey should consider regional concentration of production when planning for disease-driven supply shocks.", kind: safety_lesson, evidence_status: preliminary}
+    sources: [aphis-hpai-2014-2015-final-report, usda-aphis-hpai]
+    related: ["RELATED_TO threat:animal-disease-introduction", "MITIGATED_BY safety:on-farm-biosecurity", "RELATED_TO safety:one-health", "GUIDED_BY guidance:foreign-animal-disease-response", "REGULATED_BY regulation:animal-health-protection-act", "RELATED_TO commodity:turkeys", "RELATED_TO commodity:eggs", "RELATED_TO facility:poultry-house", "RELATED_TO industry:1123", "REPORTED_BY org:usda-aphis", "RELATED_TO org:woah"]
+    last_verified: 2026-12-20
+
+  - slug: hpai-2022-present
+    name: Highly pathogenic avian influenza H5N1 outbreak (2022-present)
+    category: Animal health emergencies
+    summary: An H5N1 avian influenza outbreak detected in US commercial poultry from February 2022 spread across many states and, from March 2024, was also found in dairy cattle, making it a long-running animal health, food supply and One Health emergency.
+    date: "2022-02-09"
+    incident_category: Animal disease outbreak
+    investigation_status: Ongoing; USDA APHIS publishes current detections in poultry, livestock and wild birds
+    official_url: "https://www.aphis.usda.gov/livestock-poultry-disease/avian/avian-influenza"
+    details:
+      documented_facts:
+        - USDA confirmed highly pathogenic H5N1 avian influenza in a commercial turkey flock in Dubois County, Indiana on 9 February 2022, the first confirmation in US commercial poultry since 2020.
+        - On 25 March 2024 federal and state agencies confirmed HPAI in two dairy herds in Texas and two in Kansas, based on samples including unpasteurized milk; detections in other states' herds followed.
+        - APHIS maintains continuously updated counts of affected flocks, birds and dairy herds on its avian influenza pages.
+      consequences: Repeated losses of egg-laying hens contributed to egg supply shortfalls and price spikes; dairy herds experienced reduced milk production; public health agencies monitored exposed farm workers.
+      findings:
+        - Federal agencies identified wild bird migration as a major source of introduction into poultry, with farm-to-farm and cattle movement also implicated in dairy spread.
+        - Detection in dairy cattle led USDA, FDA and CDC to coordinate on milk testing, pasteurization safety and worker protection.
+      unknowns:
+        - The outbreak is ongoing; final totals, costs and the full set of transmission pathways are not yet known.
+        - Long-term effects on poultry and dairy production capacity are still being assessed.
+      remediation: USDA indemnity and biosecurity programs for poultry producers, federal orders on testing of lactating dairy cattle before interstate movement, national milk testing, and expanded surveillance and research.
+    lessons:
+      - {lesson: "Biosecurity must be sustained over years, not only during a single season, when a virus becomes established in wild bird populations.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "A One Health approach linking animal health, food safety and worker health agencies is needed when an animal disease crosses into new species.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Food businesses that rely on eggs, poultry or milk should plan for disease-driven supply and price volatility, including supplier diversification.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [usda-aphis-hpai, aphis-hpai-dairy-2024]
+    related: ["RELATED_TO threat:animal-disease-introduction", "MITIGATED_BY safety:on-farm-biosecurity", "RELATED_TO safety:one-health", "GUIDED_BY guidance:foreign-animal-disease-response", "GUIDED_BY guidance:supplier-diversification", "REGULATED_BY regulation:animal-health-protection-act", "RELATED_TO commodity:eggs", "RELATED_TO commodity:broilers", "RELATED_TO commodity:turkeys", "RELATED_TO commodity:dairy-milk", "RELATED_TO facility:poultry-house", "RELATED_TO facility:dairy-farm", "REPORTED_BY org:usda-aphis", "RELATED_TO org:cdc", "RELATED_TO org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: romaine-ecoli-2018
+    name: E. coli O157:H7 outbreak linked to romaine lettuce from Yuma (2018)
+    category: Food safety incidents
+    summary: Romaine lettuce from the Yuma, Arizona growing region caused a multistate E. coli O157:H7 outbreak that CDC called the largest since a 2006 spinach outbreak. The outbreak strain was later found in irrigation canal water.
+    date: "2018-03"
+    incident_category: Foodborne illness outbreak
+    investigation_status: CDC declared the outbreak over on 28 June 2018; FDA environmental assessment published
+    official_url: "https://archive.cdc.gov/www_cdc_gov/ecoli/2018/o157h7-04-18/index.html"
+    details:
+      documented_facts:
+        - CDC reported 210 ill people in 36 states, with illness onsets from 13 March to 6 June 2018.
+        - 96 people were hospitalized, 27 developed hemolytic uremic syndrome (HUS), and 5 died.
+        - CDC laboratory testing found the outbreak strain in canal water samples from the Yuma growing region, closely related by whole genome sequencing to isolates from ill people.
+        - The last romaine shipments from the Yuma region were harvested on 16 April 2018.
+      consequences: Serious illness and deaths, a broad consumer advisory against romaine from the region, and significant losses for growers and distributors because product origin was hard to identify.
+      findings:
+        - Traceback was slowed because lettuce often lacked labeling that identified growing region or farm.
+        - Contaminated agricultural water was identified as a likely route of contamination.
+      unknowns:
+        - How the bacteria entered the canal water and how exactly it reached the lettuce were not definitively determined.
+      remediation: Industry adopted voluntary harvest-region and date labeling for romaine and strengthened agricultural water practices; FDA used the outbreak in its work on agricultural water requirements and on faster traceability.
+    lessons:
+      - {lesson: "Agricultural water used on produce should be assessed for nearby contamination sources and managed as a food safety hazard.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Lot-level traceability records shorten outbreak investigations and allow narrower, more targeted consumer advice.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Product labeling that identifies growing region and harvest date helps consumers and retailers act on advisories.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cdc-romaine-ecoli-2018, fda-outbreaks, cdc-outbreaks]
+    related: ["RELATED_TO commodity:lettuce", "MITIGATED_BY safety:produce-safety", "MITIGATED_BY safety:food-traceability", "REGULATED_BY regulation:fsma-produce-safety", "REGULATED_BY regulation:fsma-food-traceability", "RELATED_TO material:irrigation-water", "RELATED_TO journey:salad-field-to-bowl", "RELATED_TO facility:produce-packinghouse", "RELATED_TO industry:1112", "REPORTED_BY org:cdc", "RELATED_TO org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: peanut-corporation-salmonella-2008
+    name: Peanut Corporation of America Salmonella outbreak (2008-2009)
+    category: Food safety incidents
+    summary: Peanut butter and peanut paste from a Georgia processing plant caused a nationwide Salmonella Typhimurium outbreak and one of the largest food recalls in US history, because the ingredient went into thousands of other products. Former company officials were later convicted of federal crimes.
+    date: "2008-09"
+    incident_category: Foodborne illness outbreak
+    investigation_status: CDC investigation closed in 2009; federal criminal prosecutions concluded with sentencing in 2015
+    official_url: "https://archive.cdc.gov/www_cdc_gov/salmonella/2009/peanut-butter-2008-2009.html"
+    details:
+      documented_facts:
+        - CDC reported 714 people infected with the outbreak strain in 46 states, with illnesses from September 2008 onward.
+        - A CDC-linked study reported that 166 case patients (23 percent) were hospitalized and 9 died.
+        - The outbreak strain was isolated from an open container of the company's creamy peanut butter; the source was the company's plant in Blakely, Georgia.
+        - In 2015 a federal court sentenced former company officials to prison terms; the Department of Justice described the longest sentence as the largest criminal sentence in a food safety case.
+      consequences: Deaths and hospitalizations, recalls of a very large number of downstream products made with the company's peanut ingredients, closure and bankruptcy of the company, and lasting changes to food safety law and practice.
+      findings:
+        - The criminal case established that products were shipped despite positive Salmonella test results and with false certificates of analysis.
+        - The outbreak showed how a contaminated ingredient sold to many manufacturers can multiply the scope of a recall.
+      unknowns: []
+      remediation: The outbreak preceded enactment of the FDA Food Safety Modernization Act in January 2011, which requires preventive controls, supplier verification and gives FDA mandatory recall authority.
+    lessons:
+      - {lesson: "Manufacturers should verify ingredient suppliers' food safety controls rather than relying only on certificates of analysis.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Positive pathogen test results must trigger hold, investigation and corrective action, never release of the product.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Recall readiness should include mapping where ingredients go so that downstream customers can be reached quickly.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cdc-peanut-butter-salmonella-2009, doj-pca-sentencing-2015, fda-recalls]
+    related: ["RELATED_TO commodity:peanuts", "MITIGATED_BY safety:preventive-controls-human-food", "MITIGATED_BY safety:recall-readiness", "MITIGATED_BY safety:food-safety-culture", "MITIGATED_BY safety:food-traceability", "REGULATED_BY regulation:fsma", "REGULATED_BY regulation:fsma-pchf", "REGULATED_BY regulation:fdca", "RELATED_TO threat:economically-motivated-adulteration", "RELATED_TO industry:3119", "REPORTED_BY org:cdc", "RELATED_TO org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: jensen-farms-listeria-2011
+    name: Listeria outbreak linked to Jensen Farms cantaloupes (2011)
+    category: Food safety incidents
+    summary: Whole cantaloupes from a Colorado farm caused a listeriosis outbreak that killed 33 people, the deadliest US foodborne outbreak in decades. FDA found the outbreak strains on packing equipment and fruit at the farm's packing facility.
+    date: "2011-07"
+    incident_category: Foodborne illness outbreak
+    investigation_status: CDC final update addendum published August 2012; FDA environmental assessment completed
+    official_url: "https://archive.cdc.gov/www_cdc_gov/listeria/outbreaks/cantaloupes-jensen-farms/index.html"
+    details:
+      documented_facts:
+        - CDC reported 147 people infected with outbreak-associated strains in 28 states, 33 deaths and one miscarriage.
+        - 143 of 145 ill people with known information were hospitalized.
+        - The farm voluntarily recalled its cantaloupes on 14 September 2011.
+        - FDA isolated outbreak strains of Listeria monocytogenes from equipment and cantaloupe samples at the farm's packing facility in Granada, Colorado.
+      consequences: Many deaths, mostly among older adults, and loss of consumer confidence in cantaloupe nationwide.
+      findings:
+        - FDA's environmental assessment pointed to packing facility conditions, including equipment design that was hard to clean and sanitize and conditions that allowed water to pool on the floor, and the absence of a step to cool fruit after harvest.
+      unknowns:
+        - How Listeria was first introduced into the packing facility was not definitively determined.
+      remediation: Federal and state agencies and industry issued guidance on cantaloupe packing and sanitation; the outbreak informed the FSMA Produce Safety Rule. The farm's owners later pleaded guilty to federal misdemeanor charges.
+    lessons:
+      - {lesson: "Packinghouse equipment should be designed so it can be fully cleaned and sanitized, and changes to equipment should be reviewed for food safety.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Environmental monitoring for Listeria is important in fresh produce packing, not only in ready-to-eat processing plants.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Removing field heat promptly and keeping packing areas dry reduce conditions that let Listeria grow on produce.", kind: safety_lesson, evidence_status: verified}
+    sources: [cdc-cantaloupe-listeria-2011, fda-outbreaks]
+    related: ["MITIGATED_BY safety:environmental-monitoring-listeria", "MITIGATED_BY safety:sanitation-ssops", "MITIGATED_BY safety:produce-safety", "REGULATED_BY regulation:fsma-produce-safety", "RELATED_TO facility:produce-packinghouse", "RELATED_TO industry:1113", "REPORTED_BY org:cdc", "RELATED_TO org:fda"]
+    last_verified: 2026-12-20
+
+  - slug: infant-formula-shortage-2022
+    name: Infant formula recall and shortage (2022)
+    category: Supply chain interruptions
+    summary: A recall and shutdown at a major infant formula plant in Sturgis, Michigan, following Cronobacter illness reports, worsened a national infant formula shortage and exposed how few plants supply a product that many infants rely on entirely.
+    date: "2022-02-17"
+    incident_category: Supply disruption
+    investigation_status: FDA and CDC investigations closed; consent decree filed by the Department of Justice in May 2022
+    official_url: "https://www.fda.gov/food/outbreaks-foodborne-illness/fda-investigation-cronobacter-infections-powdered-infant-formula-february-2022"
+    details:
+      documented_facts:
+        - On 17 February 2022 FDA warned consumers not to use certain powdered infant formula products from the Sturgis, Michigan facility, and the company recalled products and stopped production there.
+        - CDC recorded four Cronobacter illnesses in infants in three states (Minnesota, Ohio, Texas) who had consumed formula from the facility; Cronobacter may have contributed to two deaths.
+        - On 16 May 2022 the Department of Justice filed a complaint and proposed consent decree alleging that formula from the facility was adulterated because it was made under insanitary conditions; the decree required an independent expert review, sanitation and environmental monitoring plans and training.
+        - FDA reported that the company had detected Cronobacter in finished product batches in 2019 and 2020.
+      consequences: Severe shortages of infant formula, especially specialty formulas, affecting families nationwide in spring and summer 2022.
+      findings:
+        - Federal agencies could not obtain whole genome sequencing matches between patient isolates and samples from the facility, so a definitive link for the illnesses was not established.
+        - The shortage showed high concentration of US infant formula production in a few plants and companies.
+      unknowns:
+        - The source of each infant's infection was not definitively determined.
+      remediation: Federal emergency measures to increase supply, including flexibility for imported formula and expedited transport; the plant reopened under the consent decree; FDA reviewed its own response and reorganized aspects of its food program.
+    lessons:
+      - {lesson: "Environmental monitoring and sanitation in dry powdered food plants must control persistent pathogens such as Cronobacter.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Critical foods produced by very few plants need contingency plans for supply when one plant stops production.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Complaints and whistleblower reports should be escalated and investigated promptly by both companies and regulators.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [fda-cronobacter-infant-formula-2022, cdc-cronobacter-formula-2022, doj-abbott-consent-decree-2022, fda-recalls]
+    related: ["MITIGATED_BY safety:environmental-monitoring-listeria", "MITIGATED_BY safety:preventive-controls-human-food", "MITIGATED_BY safety:recall-readiness", "MITIGATED_BY safety:food-safety-culture", "REGULATED_BY regulation:fdca", "REGULATED_BY regulation:fsma-pchf", "GUIDED_BY guidance:supplier-diversification", "GUIDED_BY guidance:inventory-buffers", "RELATED_TO commodity:dairy-milk", "RELATED_TO industry:3115", "RELATED_TO org:fda", "RELATED_TO org:cdc"]
+    last_verified: 2026-12-20
+
+  - slug: boars-head-listeria-2024
+    name: Listeria outbreak linked to Boar's Head deli meats (2024)
+    category: Food safety incidents
+    summary: Deli meats made at a plant in Jarratt, Virginia caused a multistate listeriosis outbreak with 10 deaths, leading to a recall of more than 7 million pounds of ready-to-eat products and an indefinite shutdown of the plant.
+    date: "2024-07-26"
+    incident_category: Foodborne illness outbreak
+    investigation_status: CDC declared the outbreak over in November 2024; USDA FSIS suspended inspection at the plant and later reviewed its own oversight
+    official_url: "https://www.cdc.gov/foodborne-outbreaks/"
+    details:
+      documented_facts:
+        - CDC reported 61 ill people in 19 states, 60 hospitalized and 10 deaths, with illnesses from late May to mid-September 2024.
+        - The company first recalled liverwurst and other products made on the same line after a Maryland sample tested positive; on 30 July 2024 it expanded the recall to about 7 million pounds covering 71 products made at the Jarratt plant between 10 May and 29 July 2024.
+        - Whole genome sequencing linked a deli meat sample to the outbreak strain.
+        - USDA FSIS suspended operations at the plant at the end of July 2024 citing failure to maintain sanitary conditions; FSIS records released afterwards documented repeated noncompliance findings in the preceding year.
+        - In September 2024 the company announced it was closing the plant indefinitely and permanently discontinuing its liverwurst.
+      consequences: Deaths and serious illness among vulnerable consumers, one of the largest ready-to-eat meat recalls in recent years, and closure of the plant and job losses.
+      findings:
+        - Inspection records showed recurring sanitation problems at the plant before the outbreak.
+        - The case prompted review of how inspection findings are escalated before an outbreak occurs.
+      unknowns:
+        - The specific harborage site and route by which Listeria contaminated the products have not been publicly detailed by regulators.
+      remediation: Recall and plant closure; FSIS reviews of Listeria control oversight in ready-to-eat establishments.
+    lessons:
+      - {lesson: "Ready-to-eat meat plants need robust Listeria environmental monitoring with escalating corrective actions when positives or sanitation findings recur.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Repeated sanitation noncompliance findings are leading indicators that should trigger management attention before an outbreak.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Lot and production-date traceability allows a recall to be scoped quickly and accurately.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cdc-outbreaks, usda-fsis]
+    related: ["MITIGATED_BY safety:environmental-monitoring-listeria", "MITIGATED_BY safety:sanitation-ssops", "MITIGATED_BY safety:haccp", "MITIGATED_BY safety:recall-readiness", "MITIGATED_BY safety:food-safety-culture", "REGULATED_BY regulation:fmia", "RELATED_TO facility:meat-poultry-processing-plant", "RELATED_TO industry:3116", "RELATED_TO commodity:hogs", "REPORTED_BY org:cdc", "RELATED_TO org:usda-fsis"]
+    last_verified: 2026-12-20
+
+  - slug: west-fertilizer-2013
+    name: West Fertilizer Company fire and explosion (2013)
+    category: Industrial accidents
+    summary: A fire at an agricultural fertilizer retail and distribution facility in West, Texas was followed by a detonation of stored ammonium nitrate, killing 15 people, most of them emergency responders, and causing widespread damage to the surrounding community.
+    date: "2013-04-17"
+    incident_category: Explosion and fire
+    investigation_status: CSB investigation complete; final report released January 2016
+    official_url: "https://www.csb.gov/west-fertilizer-explosion-and-fire-/"
+    details:
+      documented_facts:
+        - The incident occurred on 17 April 2013 at a facility that stored and sold fertilizer to local farmers.
+        - The CSB reported 15 fatalities, 12 of them emergency responders, and more than 260 injuries.
+        - Homes, schools, a nursing home and other buildings nearby were damaged or destroyed.
+        - In May 2016 the federal Bureau of Alcohol, Tobacco, Firearms and Explosives announced that it had determined the fire was intentionally set; no charges had been announced.
+      consequences: Loss of life among volunteer firefighters and residents and extensive damage to a small rural community.
+      findings:
+        - The CSB found that ammonium nitrate was stored in combustible wooden bins inside a wooden building without a sprinkler system.
+        - Responders did not have sufficient awareness of the detonation hazard of ammonium nitrate in a fire and were close to the building when it exploded.
+        - Residential and public buildings had been built close to the facility over the years, increasing the consequences.
+        - The CSB identified gaps in federal, state and local oversight of ammonium nitrate storage at agricultural retail sites.
+      unknowns:
+        - The CSB did not determine the cause of the initial fire; ATF's later determination did not identify who set it.
+      remediation: The CSB issued recommendations on ammonium nitrate storage, responder training, hazard communication and land use. A 2013 federal executive order on chemical facility safety and security followed, and fertilizer industry groups developed voluntary storage and handling programs for agricultural retailers.
+    lessons:
+      - {lesson: "Agricultural input retailers should store ammonium nitrate fertilizer in noncombustible structures separated from fuels and other combustibles.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Local responders need advance knowledge of fertilizer and agrochemical inventories at nearby ag retail sites and training on when not to fight a fire.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Land use planning in rural communities should keep schools, homes and care facilities at a safe distance from fertilizer storage.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Ag retail sites should secure fertilizer storage against unauthorized access, since intentional acts are a credible threat.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [csb-west-fertilizer]
+    related: ["RELATED_TO material:nitrogen-fertilizer", "RELATED_TO facility:ag-retail-input-dealer", "GUIDED_BY guidance:agrochemical-and-fertilizer-storage-security", "GUIDED_BY guidance:perimeter-access-control", "GUIDED_BY guidance:workforce-safety-in-emergencies", "GUIDED_BY guidance:public-private-coordination", "RELATED_TO segment:agricultural-inputs", "RELATED_TO category:farm-inputs-manufacturing", "RELATED_TO org:osha", "RELATED_TO org:epa"]
+    last_verified: 2026-12-20
+
+  - slug: imperial-sugar-dust-explosion-2008
+    name: Imperial Sugar refinery dust explosion (2008)
+    category: Industrial accidents
+    summary: Sugar dust explosions and fires at a sugar refinery and packaging plant near Savannah, Georgia killed 14 workers and injured 36, making it one of the deadliest combustible dust disasters in US history and a key case for food-ingredient processing safety.
+    date: "2008-02-07"
+    incident_category: Explosion and fire
+    investigation_status: CSB investigation complete; final report approved September 2009
+    official_url: "https://www.csb.gov/imperial-sugar-company-dust-explosion-and-fire/"
+    details:
+      documented_facts:
+        - The explosions occurred on 7 February 2008 at the refinery in Port Wentworth, Georgia.
+        - The CSB final report title records 14 killed and 36 injured.
+        - The CSB approved its final report on 24 September 2009.
+      consequences: Loss of life, severe burn injuries and destruction of much of the packaging buildings.
+      findings:
+        - The CSB concluded that inadequately designed and maintained dust collection equipment and poor housekeeping allowed sugar dust to accumulate.
+        - The CSB found the primary explosion likely began in an enclosed steel belt conveyor beneath the sugar silos, with secondary explosions fuelled by accumulated dust throughout the buildings.
+        - The CSB reported that the sugar industry had been aware of sugar dust explosion hazards for decades.
+        - Evacuation procedures and emergency planning were inadequate.
+      unknowns: []
+      remediation: The CSB recommended that the company follow National Fire Protection Association dust standards and improve housekeeping, training and evacuation, and renewed its call for an OSHA combustible dust standard. OSHA reissued its combustible dust National Emphasis Program in 2008.
+    lessons:
+      - {lesson: "Food-ingredient plants handling sugar, flour, starch or grain must treat combustible dust as an explosion hazard and keep accumulations under control.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Dust collection and conveyor enclosures need hazard analysis, proper design and maintenance to prevent dust release and confined explosions.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Workers need training on combustible dust hazards and practised evacuation plans.", kind: safety_lesson, evidence_status: verified}
+    sources: [csb-imperial-sugar, osha-grain]
+    related: ["MITIGATED_BY safety:grain-handling-safety", "RELATED_TO commodity:sugarcane", "RELATED_TO commodity:sugar-beets", "RELATED_TO facility:flour-mill", "RELATED_TO industry:3113", "GUIDED_BY guidance:workforce-safety-in-emergencies", "RELATED_TO org:osha", "RELATED_TO segment:food-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: covid-19-meatpacking-2020
+    name: COVID-19 meat and poultry processing disruptions (2020)
+    category: Supply chain interruptions
+    summary: In spring 2020 COVID-19 spread widely among meat and poultry processing workers, sickening thousands, causing deaths and forcing temporary plant closures and slowdowns that backed up livestock on farms and disrupted meat supply.
+    date: "2020-04"
+    incident_category: Supply disruption
+    investigation_status: CDC surveillance reports published in MMWR; later congressional and agency reviews
+    official_url: "https://www.cdc.gov/mmwr/volumes/69/wr/mm6927e2.htm"
+    details:
+      documented_facts:
+        - CDC reported that by 31 May 2020, 23 states had reported 16,233 COVID-19 cases among workers in 239 meat and poultry processing facilities, including 86 COVID-19-related deaths.
+        - Among 14 states reporting total workforce, COVID-19 was diagnosed in 9.1 percent of workers in affected facilities.
+        - CDC noted that many states did not respond to its data request, so national totals were likely undercounts.
+        - On 28 April 2020 an executive order delegated Defense Production Act authority with respect to meat and poultry processing to the Secretary of Agriculture.
+      consequences: Worker illness and deaths, temporary plant closures and reduced line speeds, reduced slaughter capacity that left livestock on farms, retail meat shortages and price increases.
+      findings:
+        - CDC identified close proximity on production lines and in shared spaces, shared transportation and congregate housing as factors contributing to transmission.
+        - CDC and OSHA issued joint interim guidance on engineering controls, screening, distancing and protective equipment for meat and poultry processing workers.
+      unknowns:
+        - Complete national counts of worker cases and deaths are not available because reporting was incomplete.
+      remediation: Plants installed physical barriers, screening, distancing and protective equipment following CDC and OSHA guidance; federal programs later supported smaller and regional processing capacity.
+    lessons:
+      - {lesson: "Worker health and safety is a food supply resilience issue; plans should cover infectious disease controls for workers in close-contact production lines.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Concentrated processing capacity creates single points of failure; continuity planning should consider how livestock and product will be handled if major plants slow or close.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Workforce resilience planning, including cross-training and staffing contingencies, helps keep critical food operations running during a public health emergency.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cdc-mmwr-meatpacking-covid-2020]
+    related: ["RELATED_TO facility:meat-poultry-processing-plant", "RELATED_TO commodity:hogs", "RELATED_TO commodity:cattle", "RELATED_TO commodity:broilers", "RELATED_TO material:farm-labor", "GUIDED_BY guidance:workforce-resilience", "GUIDED_BY guidance:workforce-safety-in-emergencies", "GUIDED_BY guidance:continuity-of-operations", "MITIGATED_BY control:business-continuity", "RELATED_TO industry:3116", "RELATED_TO journey:burger-pasture-to-plate", "REPORTED_BY org:cdc", "RELATED_TO org:osha", "RELATED_TO org:usda"]
+    last_verified: 2026-12-20

@@ -1,0 +1,116 @@
+table: assessment_templates
+items:
+  - slug: food-ag-sector-maturity-v1
+    name: Food and agriculture security and resilience self-assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment across fourteen domains. It is a platform-specific learning tool - not a NIST certification, an audit or a regulatory compliance determination.
+    sources: [nist-csf-2, nist-sp-800-82r3, cisa-cpg, applied-insight-editorial]
+    last_verified: 2026-12-14
+    details:
+      disclaimer: "This maturity model is specific to the Food and Agriculture Intelligence Atlas and is for education and internal discussion only. It is not an official NIST, CISA, USDA, FDA or OSHA assessment, not a food safety audit or certification, does not certify anything and does not determine legal or regulatory compliance. Do not enter sensitive operational details: a level and a short non-sensitive note are all that is needed."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: governance
+          name: Governance
+          practices:
+            - {key: gov-1, text: "Senior leadership has assigned accountability for cybersecurity and operational resilience.", evidence: "Named accountable executive; charter or policy approval record"}
+            - {key: gov-2, text: "Security policies cover both enterprise IT and operational technology and are reviewed on a schedule.", evidence: "Current policy set with review dates"}
+            - {key: gov-3, text: "Cyber risk is assessed and reported alongside food safety, worker safety and business risk.", evidence: "Risk register entries; leadership reporting"}
+            - {key: gov-4, text: "Applicable legal, regulatory and contractual obligations are identified and tracked.", evidence: "Obligations register with owners"}
+        - key: asset-management
+          name: Asset management
+          practices:
+            - {key: am-1, text: "An authorised inventory of IT and OT hardware, software and data flows is maintained.", evidence: "Inventory with owners and last-reviewed dates"}
+            - {key: am-2, text: "Every critical asset has a named owner and a criticality rating.", evidence: "Ownership and criticality fields populated"}
+            - {key: am-3, text: "Technology lifecycle, including unsupported systems, is planned and risk-accepted where needed.", evidence: "Lifecycle plan; documented risk acceptances"}
+            - {key: am-4, text: "Configuration baselines exist and changes are recorded.", evidence: "Baseline documents; change records"}
+        - key: identity-security
+          name: Identity security
+          practices:
+            - {key: id-1, text: "Multifactor authentication protects remote access and privileged accounts.", evidence: "Access policy; configuration review record"}
+            - {key: id-2, text: "Access follows least privilege and is removed promptly when roles change.", evidence: "Joiner-mover-leaver procedure; sample checks"}
+            - {key: id-3, text: "Privileged and shared accounts are inventoried, controlled and monitored.", evidence: "Privileged account list; review record"}
+            - {key: id-4, text: "Access rights are reviewed periodically by asset owners.", evidence: "Completed access review records"}
+        - key: network-protection
+          name: Network protection
+          practices:
+            - {key: net-1, text: "Enterprise IT and OT networks are separated, with controlled and documented connections.", evidence: "Approved architecture description; conduit list"}
+            - {key: net-2, text: "OT networks are segmented by function and criticality.", evidence: "Zone definitions; rule review record"}
+            - {key: net-3, text: "Remote access to OT is brokered, approved, time-bound and logged.", evidence: "Remote access procedure; session records"}
+            - {key: net-4, text: "Network changes follow change management that includes operations and safety review.", evidence: "Change records with operations sign-off"}
+        - key: ot-security
+          name: Operational technology security
+          practices:
+            - {key: ot-1, text: "OT security requirements are defined with operations, engineering, maintenance and food safety personnel.", evidence: "OT security standard or programme document"}
+            - {key: ot-2, text: "Patches and updates for OT are risk-assessed, tested and scheduled with operations.", evidence: "OT patch procedure; test records"}
+            - {key: ot-3, text: "Systems that monitor critical control points (for example pasteurisation or cooking temperatures) are protected and changes to them are strictly controlled.", evidence: "Critical control system list; change approvals"}
+            - {key: ot-4, text: "Removable media and transient devices used in OT are controlled.", evidence: "Media handling procedure; scanning station records"}
+        - key: monitoring
+          name: Monitoring
+          practices:
+            - {key: mon-1, text: "Security-relevant logs from key IT and OT systems are collected centrally and retained.", evidence: "Log source list; retention setting"}
+            - {key: mon-2, text: "OT network activity is monitored passively for unexpected behaviour.", evidence: "Monitoring coverage description"}
+            - {key: mon-3, text: "Alerts are triaged with defined severity and escalation paths that include operations.", evidence: "Triage procedure; escalation contacts"}
+            - {key: mon-4, text: "Detection coverage is reviewed after incidents, exercises and significant changes.", evidence: "Review notes; tuning records"}
+        - key: incident-response
+          name: Incident response
+          practices:
+            - {key: ir-1, text: "A documented incident response plan covers IT and OT and names decision makers.", evidence: "Approved plan with roles and contacts"}
+            - {key: ir-2, text: "Incidents are classified by impact on people, food safety, animals, production and data.", evidence: "Classification scheme"}
+            - {key: ir-3, text: "Internal, regulatory, customer and public communications are planned in advance.", evidence: "Communications plan; templates"}
+            - {key: ir-4, text: "The plan is exercised at least annually with operations and safety staff.", evidence: "Exercise reports and action tracking"}
+        - key: recovery
+          name: Recovery
+          practices:
+            - {key: rec-1, text: "Backups of critical IT and OT systems, including control system configurations, are kept offline or immutable.", evidence: "Backup scope list; storage description"}
+            - {key: rec-2, text: "Restoration is tested on a schedule and results are recorded.", evidence: "Restore test records"}
+            - {key: rec-3, text: "Recovery time and recovery point objectives are defined for critical processes.", evidence: "Business impact analysis"}
+            - {key: rec-4, text: "Restart after a cyber event includes food safety verification before product is released.", evidence: "Restart procedure referencing cyber scenarios"}
+        - key: third-party
+          name: Third-party management
+          practices:
+            - {key: tp-1, text: "Suppliers and service providers with access to systems or data are inventoried and risk-ranked.", evidence: "Supplier register with risk tier"}
+            - {key: tp-2, text: "Security expectations and incident notification are written into contracts.", evidence: "Contract clauses"}
+            - {key: tp-3, text: "Vendor remote access and on-site work on OT is authorised and supervised.", evidence: "Work authorisation records"}
+            - {key: tp-4, text: "Single-source dependencies for critical inputs and services are identified with contingency options.", evidence: "Dependency review; contingency notes"}
+        - key: workforce
+          name: Workforce preparedness
+          practices:
+            - {key: wf-1, text: "All staff receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
+            - {key: wf-2, text: "Engineers and operators are trained on OT-specific security practices.", evidence: "OT training curriculum"}
+            - {key: wf-3, text: "Staff know how to report suspicious activity and are encouraged to do so without blame.", evidence: "Reporting channel; reporting statistics"}
+            - {key: wf-4, text: "Critical roles have trained deputies and documented procedures.", evidence: "Succession and cross-training records"}
+        - key: physical-security
+          name: Physical security
+          practices:
+            - {key: ps-1, text: "Access to sites and sensitive areas is controlled and reviewed.", evidence: "Access procedure; periodic review"}
+            - {key: ps-2, text: "Visitors and contractors are registered, briefed and escorted as required.", evidence: "Visitor procedure; logs"}
+            - {key: ps-3, text: "Physical and cyber security teams share information and plan jointly.", evidence: "Joint meeting notes; shared procedures"}
+            - {key: ps-4, text: "Access to ingredients, bulk storage and agrochemical or fertilizer storage is restricted and discrepancies are investigated.", evidence: "Reconciliation procedure"}
+        - key: food-safety-defense
+          name: Food safety and food defense coordination
+          practices:
+            - {key: fsd-1, text: "Cyber scenarios that could affect critical control points, recipes, labels or traceability records are considered in food safety and food defense plans.", evidence: "Hazard analysis or food defense plan note"}
+            - {key: fsd-2, text: "Change management covers control system, recipe, label and software changes that affect product safety.", evidence: "Change procedure scope"}
+            - {key: fsd-3, text: "Food safety, food defense and cybersecurity staff review significant changes together.", evidence: "Joint review records"}
+            - {key: fsd-4, text: "Manual verification and hold-and-release capability are maintained if systems that record critical limits are unavailable.", evidence: "Operating procedures; drill records"}
+        - key: biosecurity
+          name: Biosecurity and animal and plant health
+          practices:
+            - {key: bio-1, text: "A written biosecurity plan covers people, vehicles, equipment and animal or plant movements onto the operation.", evidence: "Biosecurity plan with review date"}
+            - {key: bio-2, text: "Staff know the signs of reportable animal or plant diseases and how to report them to the State Veterinarian or plant health officials.", evidence: "Training records; reporting contacts"}
+            - {key: bio-3, text: "Records support rapid traceability of animal, feed and product movements.", evidence: "Movement and lot records"}
+            - {key: bio-4, text: "Continuity plans address movement restrictions and depopulation scenarios in an outbreak.", evidence: "Continuity plan section"}
+        - key: emergency-preparedness
+          name: Emergency preparedness
+          practices:
+            - {key: ep-1, text: "Emergency response plans are current and coordinated with local responders.", evidence: "Plan revision date; coordination record"}
+            - {key: ep-2, text: "Drills include scenarios such as loss of control systems, power, refrigeration or communications.", evidence: "Drill scenarios and reports"}
+            - {key: ep-3, text: "Business continuity plans cover loss of key suppliers, utilities and IT services.", evidence: "Continuity plan"}
+            - {key: ep-4, text: "Lessons from drills and real events are tracked to closure.", evidence: "Action tracker"}

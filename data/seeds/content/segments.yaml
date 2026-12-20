@@ -1,0 +1,218 @@
+# Food and Agriculture value-chain segments. These are educational, industry-level descriptions.
+# They state no statistics. Establishment, employment and payroll figures come from County Business
+# Patterns, and price indexes come from BLS, through statistical_observations using the NAICS codes
+# listed here. CBP excludes crop and animal production (NAICS 111-112), so farm segments use ERS and
+# FAOSTAT series instead.
+table: segments
+items:
+  - slug: crop-production
+    name: Crop production
+    category: Farm production
+    naics: ["111"]
+    summary: Farms that grow grains, oilseeds, vegetables, fruit, nuts, greenhouse and nursery crops, hay and other field crops.
+    details:
+      what_it_is: The farm businesses classified in NAICS 111, ranging from family grain farms to large specialty crop operations and greenhouses.
+      why_it_matters: Crops feed people directly, feed the nation's livestock, supply ethanol and biodiesel plants, and are a large share of U.S. exports.
+      major_product_families: ["Grains and oilseeds: corn, soybeans, wheat, rice, sorghum", "Vegetables and melons", "Fruit and tree nuts", "Greenhouse, nursery and floriculture", "Other crops: cotton, sugar crops, hay, peanuts"]
+      value_chain: ["Inputs: seed, fertilizer, crop protection, machinery, fuel, water, credit", "Farm production and on-farm storage", "First handlers: elevators, packinghouses, gins, mills", "Processors, exporters and fresh distributors"]
+      key_uses: [Food, Animal feed, Biofuels, Fiber, Exports]
+      trends: [Precision agriculture and data-driven management, Consolidation into larger operations, Conservation practices and cover crops, Climate adaptation and water constraints]
+      sustainability: Nutrient management, soil health practices, efficient irrigation and integrated pest management reduce environmental effects while maintaining yields.
+      data_note: County Business Patterns does not cover crop farms. Farm cash receipts (ERS) and FAOSTAT production series describe this segment instead.
+    sources: [usda-ers, ers-farm-income, faostat, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "CLASSIFIED_AS industry:111", "commodity:corn", "commodity:wheat", "commodity:lettuce", "category:crop-farming", "segment:agricultural-inputs"]
+    last_verified: 2026-12-20
+
+  - slug: animal-production
+    name: Animal production
+    category: Farm production
+    naics: ["112"]
+    summary: Ranches and farms raising cattle, dairy cows, hogs, poultry, eggs, sheep and other animals.
+    details:
+      what_it_is: Businesses in NAICS 112. They range from extensive pasture-based ranches to specialised confined operations.
+      why_it_matters: Meat, milk and eggs are major sources of protein and of farm income, and animal health is a national security concern because foreign animal diseases can spread quickly.
+      major_product_families: ["Cattle and beef", "Dairy (milk)", "Hogs and pork", "Broilers, turkeys and eggs", "Sheep, goats and other animals"]
+      value_chain: ["Feed, genetics, animal health and housing inputs", "Breeding, grow-out and finishing operations", "Processing plants under USDA FSIS inspection", "Distributors, retail and food service"]
+      key_uses: [Meat, Milk and dairy products, Eggs, By-products such as hides and rendered fats]
+      trends: [Contract and integrated production, Biosecurity investment after avian influenza and African swine fever, Animal welfare and housing standards, Sensor-based animal monitoring]
+      sustainability: Manure management, feed efficiency and grazing management are the main levers for reducing environmental effects.
+      data_note: County Business Patterns does not cover animal farms. ERS cash receipts and FAOSTAT inventory and production series describe this segment.
+    sources: [usda-ers, ers-farm-income, faostat, usda-aphis, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "CLASSIFIED_AS industry:112", "commodity:cattle", "commodity:dairy-milk", "commodity:hogs", "commodity:broilers", "category:animal-farming", "safety:on-farm-biosecurity"]
+    last_verified: 2026-12-20
+
+  - slug: aquaculture-fisheries
+    name: Aquaculture and seafood
+    category: Farm production
+    naics: ["1125"]
+    summary: Fish and shellfish farming. Wild-capture fisheries are outside the agricultural NAICS codes but share the seafood supply chain.
+    details:
+      what_it_is: Aquaculture (NAICS 1125) raises finfish, shellfish and other aquatic species. Commercial fishing (NAICS 1141) is classified separately.
+      why_it_matters: Seafood is an important protein, and the United States imports a large share of what it eats, so domestic aquaculture adds supply diversity.
+      major_product_families: [Catfish, "Trout, salmon and other finfish", "Oysters, clams and mussels", Ornamental and baitfish]
+      value_chain: [Hatcheries and feed, "Ponds, raceways, net pens and shellfish beds", Seafood processing, "Distribution, retail and restaurants"]
+      key_uses: [Food, Restocking]
+      trends: [Recirculating aquaculture systems, Offshore aquaculture policy discussions, Traceability for imported seafood]
+      sustainability: Water quality management, feed sourcing and disease control determine environmental performance.
+    sources: [ers-farm-income, usda-nass, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "CLASSIFIED_AS industry:1125", "commodity:aquaculture", "commodity:catfish", "category:aquaculture"]
+    last_verified: 2026-12-20
+
+  - slug: agricultural-inputs
+    name: Agricultural inputs
+    category: Inputs and services
+    naics: ["32531", "4244", "1151"]
+    summary: The suppliers of fertilizer, seed, crop protection, feed, animal health products, machinery, fuel and credit that farms buy every season.
+    details:
+      what_it_is: A cross-industry group. It includes fertilizer manufacturing (NAICS 32531, part of the Chemical Sector), seed and agrochemical companies, feed mills, equipment makers and dealers, and agricultural retailers.
+      why_it_matters: Input availability and prices drive farm costs and planting decisions, and many inputs come from other critical infrastructure sectors.
+      major_product_families: [Fertilizers, Seed, Crop protection products, Animal feed, Animal health products, Machinery and equipment, Fuel and energy]
+      value_chain: ["Raw materials such as natural gas and mined minerals", Manufacturing, Wholesale distribution, "Agricultural retailers and cooperatives", Farm application]
+      key_uses: [Crop and livestock production]
+      trends: [Biological inputs, Enhanced-efficiency fertilizers, Digital agronomy services, Supply diversification after price spikes]
+      sustainability: Better-targeted inputs, through precision application and nutrient management, cut both costs and environmental losses.
+      data_note: NAICS 32531 (fertilizer manufacturing) appears here as a cross-sector link. Its CBP figures are shown on their own and are not added to food manufacturing.
+    sources: [ers-fertilizer, ers-farm-income, census-cbp, bls-ppi, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "DEPENDS_ON_CATEGORY sector:chemical", "material:nitrogen-fertilizer", "material:seed", "material:crop-protection-products", "material:animal-feed", "facility:ag-retail-input-dealer", "category:farm-inputs-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: agricultural-services
+    name: Agricultural support services
+    category: Inputs and services
+    naics: ["115", "1151", "1152"]
+    summary: Businesses that perform work for farms and ranches, such as custom harvesting, cotton ginning, crop dusting, farm labor contracting and veterinary-adjacent animal services.
+    details:
+      what_it_is: NAICS 1151 (support activities for crop production) and 1152 (support activities for animal production).
+      why_it_matters: Many farms hire specialists for operations they cannot justify doing themselves. Support services also supply seasonal labor.
+      major_product_families: [Custom planting and harvesting, Cotton ginning, Aerial and ground application, Farm labor contracting, Farm management services, Animal breeding and husbandry services]
+      value_chain: [Equipment and labor providers, Farm customers]
+      key_uses: [Crop and livestock operations]
+      trends: [Drone application services, Data and agronomy services]
+      sustainability: Professional applicators and advisers can help farms adopt precision and conservation practices.
+    sources: [census-cbp, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "CLASSIFIED_AS industry:115", "CLASSIFIED_AS industry:1151", "CLASSIFIED_AS industry:1152", "category:ag-support-services", "technology:agricultural-drones"]
+    last_verified: 2026-12-20
+
+  - slug: food-manufacturing
+    name: Food manufacturing
+    category: Processing and manufacturing
+    naics: ["311"]
+    summary: Plants that turn farm products into food, including flour mills, meat and poultry plants, dairies, bakeries, canneries, sugar refiners and snack makers.
+    details:
+      what_it_is: NAICS 311, which covers nine four-digit industry groups from animal food to "other food manufacturing".
+      why_it_matters: Most food reaches consumers after manufacturing, and the processing, packaging and energy behind it account for a large slice of the food dollar.
+      major_product_families: ["Animal food (3111)", "Grain and oilseed milling (3112)", "Sugar and confectionery (3113)", "Fruit and vegetable preserving (3114)", "Dairy products (3115)", "Animal slaughtering and processing (3116)", "Seafood (3117)", "Bakeries and tortillas (3118)", "Other foods, such as snacks, coffee, flavourings and prepared foods (3119)"]
+      value_chain: [Farm commodities and ingredients, "Primary processing: milling, slaughter, pasteurising", "Secondary manufacturing: baking, prepared foods", Packaging, Wholesale and retail distribution]
+      key_uses: [Retail groceries, Restaurants and institutions, Exports]
+      trends: [Automation and robotics, "OT connectivity, and the cybersecurity exposure that comes with it", Food traceability requirements, Clean-label and plant-based products]
+      sustainability: Water reuse, energy efficiency, refrigerant management and food waste reduction.
+      sections:
+        - "Oversight :: FDA oversees most food plants under FSMA preventive controls. USDA FSIS inspects meat, poultry, catfish and processed egg products continuously."
+    sources: [census-cbp, census-naics, bls-ces, bls-ppi, ers-food-dollar, fda-fsma, usda-fsis, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "CLASSIFIED_AS industry:311", "category:food-processing", "facility:meat-poultry-processing-plant", "facility:dairy-processing-plant", "facility:flour-mill", "REGULATED_BY regulation:fsma-pchf", "technology:food-plant-plc", "technology:food-plant-scada"]
+    last_verified: 2026-12-20
+
+  - slug: beverage-manufacturing
+    name: Beverage manufacturing
+    category: Processing and manufacturing
+    naics: ["312", "3121"]
+    summary: Soft drinks, bottled water, juice drinks, beer, wine and distilled spirits. Beverage manufacturing is NAICS 3121; tobacco (3122) shares subsector 312 but is not food.
+    details:
+      what_it_is: Plants that bottle, can and package beverages, plus breweries, wineries and distilleries.
+      why_it_matters: Beverages are a large consumer category, and the industry depends on water, sweeteners, grains, fruit, CO2 and packaging.
+      major_product_families: [Soft drinks and bottled water, Breweries, Wineries, Distilleries]
+      value_chain: [Water and agricultural ingredients, CO2 and packaging suppliers, Bottling and canning, "Distributors (three-tier for alcohol)", Retail and food service]
+      key_uses: [Retail, Restaurants and bars]
+      trends: [Water stewardship, Lightweight and recycled packaging, Craft producers]
+      sustainability: Water efficiency and packaging recovery are the main focus areas.
+      data_note: Subsector 312 includes tobacco manufacturing. The Atlas uses 3121 when it needs beverages alone.
+    sources: [census-cbp, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "CLASSIFIED_AS industry:3121", "category:beverages", "facility:beverage-plant", "material:food-grade-co2", "material:packaging", "commodity:barley", "commodity:grapes"]
+    last_verified: 2026-12-20
+
+  - slug: food-wholesale-distribution
+    name: Food wholesale and distribution
+    category: Distribution
+    naics: ["4244", "4245"]
+    summary: Wholesalers and distributors that buy from manufacturers and growers and deliver to grocery stores, restaurants, schools and hospitals.
+    details:
+      what_it_is: Grocery and related product merchant wholesalers (NAICS 4244), farm product raw material wholesalers (4245), and broadline food service distributors.
+      why_it_matters: Distributors aggregate products from thousands of suppliers and deliver mixed loads, so they are a critical link between production and consumption.
+      major_product_families: [Grocery and packaged foods, Fresh produce, "Meat, poultry and seafood", Dairy, Grain and livestock (farm product raw materials)]
+      value_chain: [Manufacturers and growers, Distribution centres, Truck fleets, Retail and food service customers]
+      key_uses: [Grocery replenishment, Restaurant and institutional supply]
+      trends: [Warehouse automation, Route optimisation and telematics, Direct-to-consumer delivery]
+      sustainability: Route efficiency, refrigerated fleet electrification and food donation programmes.
+    sources: [census-cbp, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "category:wholesale-distribution", "facility:food-distribution-center", "technology:warehouse-management-systems", "DEPENDS_ON_CATEGORY sector:transportation-systems", "threat:cargo-theft"]
+    last_verified: 2026-12-20
+
+  - slug: cold-chain-logistics
+    name: Cold chain and warehousing
+    category: Distribution
+    naics: ["49312"]
+    summary: Refrigerated warehouses and temperature-controlled transport that keep perishable food safe from farm to store.
+    details:
+      what_it_is: Refrigerated warehousing and storage (NAICS 49312) plus refrigerated trucking, rail and container shipping.
+      why_it_matters: Meat, dairy, produce and frozen foods depend on an unbroken cold chain for safety and quality.
+      major_product_families: [Public refrigerated warehouses, Frozen food storage, Refrigerated trucking, Temperature-controlled ocean containers]
+      value_chain: [Packers and processors, Cold storage warehouses, Refrigerated carriers, Distribution centres and stores]
+      key_uses: [Perishable food distribution, Import and export staging]
+      trends: [Continuous temperature monitoring, Automated cold warehouses, Lower-impact refrigerants]
+      sustainability: Refrigerant choice, energy efficiency and on-site solar.
+    sources: [census-cbp, census-naics, fda-fsma, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "category:transport-warehousing", "facility:cold-storage-warehouse", "material:refrigeration", "safety:cold-chain-temperature-control", "safety:sanitary-transportation", "technology:cold-chain-monitoring", "guidance:cold-chain-redundancy"]
+    last_verified: 2026-12-20
+
+  - slug: grocery-retail
+    name: Grocery retail
+    category: Retail and food service
+    naics: ["445", "4451"]
+    summary: Supermarkets, grocery stores, convenience stores and specialty food stores, the main channel for food eaten at home.
+    details:
+      what_it_is: Food and beverage retailers (NAICS 445). Warehouse clubs and supercenters, which also sell much of the nation's groceries, are classified under general merchandise retail.
+      why_it_matters: Retailers are where most households buy food, and where SNAP and WIC benefits are redeemed.
+      major_product_families: [Supermarkets and grocery stores, Convenience retailers, Specialty food stores, Online grocery]
+      value_chain: [Distributors and direct store delivery, Store operations, Checkout and payments]
+      key_uses: [Food at home]
+      trends: [Online ordering and delivery, Self-checkout, Retail media and loyalty data]
+      sustainability: Food waste reduction and donation, refrigeration efficiency.
+      data_note: NAICS 2022 restructured part of retail trade, so 445 and 4451 in the 2022 and 2023 CBP releases are not strictly comparable with 2017.
+    sources: [census-cbp, census-naics, ers-food-expenditure, fns-snap, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "category:food-retail", "facility:grocery-store", "technology:pos-ecommerce", "segment:food-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: food-service
+    name: Food service
+    category: Retail and food service
+    naics: ["722", "7225"]
+    summary: Restaurants, cafeterias, caterers and other places that prepare food to eat away from home.
+    details:
+      what_it_is: Food services and drinking places (NAICS 722). Restaurants and other eating places (7225) are the largest part.
+      why_it_matters: Food away from home is a large share of household food spending and a major employer.
+      major_product_families: [Full-service restaurants, Limited-service restaurants, Cafeterias and buffets, Caterers and food service contractors, Drinking places]
+      value_chain: [Broadline food service distributors, Restaurant kitchens, Delivery platforms]
+      key_uses: [Food away from home]
+      trends: [Digital ordering and delivery, Labor-saving kitchen technology]
+      sustainability: Food waste tracking and donation, energy-efficient kitchens.
+    sources: [census-cbp, census-naics, bls-ces, ers-food-expenditure, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "category:food-service", "facility:restaurant-kitchen", "technology:pos-ecommerce"]
+    last_verified: 2026-12-20
+
+  - slug: food-assistance
+    name: Food assistance and the charitable food system
+    category: Food security
+    naics: []
+    summary: Federal nutrition programmes such as SNAP, WIC and school meals, and food banks and pantries, which help households that cannot reliably afford enough food.
+    details:
+      what_it_is: USDA FNS programmes delivered with state agencies, retailers and schools, plus the network of food banks and community pantries.
+      why_it_matters: These programmes stabilise food access during recessions and disasters, and they are an important sales channel for retailers and farmers.
+      major_product_families: [SNAP benefits redeemed at authorised retailers, WIC, National School Lunch and Breakfast Programs, The Emergency Food Assistance Program (TEFAP), Charitable food banks and pantries]
+      value_chain: [Federal funding and commodity purchases, State agencies, Retailers and schools, Food banks and pantries, Households]
+      key_uses: [Food security, Disaster feeding]
+      trends: [Online SNAP purchasing, Electronic benefit transfer modernisation, Disaster SNAP]
+      sustainability: Food recovery and donation connect surplus food to people who need it.
+      data_note: Food insecurity prevalence (ERS) and SNAP participation and benefits (FNS) appear in the Food security module.
+    sources: [fns-snap, usda-fns, ers-food-security, applied-insight-editorial]
+    related: ["BELONGS_TO sector:food-and-agriculture", "category:food-assistance-network", "facility:food-bank", "org:usda-fns", "org:feeding-america", "guidance:emergency-food-distribution"]
+    last_verified: 2026-12-20

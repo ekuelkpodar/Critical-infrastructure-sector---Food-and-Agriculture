@@ -1,0 +1,725 @@
+# Food and Agriculture Intelligence Atlas (Sector 10) — threat_categories.
+# Defensive, educational content. No statistics, incident specifics or facility names are asserted here.
+table: threat_categories
+items:
+- slug: ransomware
+  name: Ransomware
+  category: Extortion and disruption
+  summary: Ransomware is malicious software that locks up systems or data, usually by encrypting them, so that criminals can demand payment; many groups also steal data and threaten to publish it. Food processors and agricultural cooperatives have been affected, and the FBI has warned that criminals may time attacks to critical seasons such as planting and harvest.
+  details:
+    business_consequences:
+    - Lost access to ordering, scheduling, grain accounting, shipping and invoicing systems
+    - Processing plants slowing or pausing when business and plant systems are interdependent
+    - Perishable product, animals and harvested grain that cannot wait for systems to be restored
+    - Delays in paying growers, employees and suppliers
+    - Exposure of employee, member and customer information, and recovery costs
+    defensive_principles:
+    - Assume business IT could be lost and plan for plants, elevators and farms to keep operating safely or pause in a controlled way
+    - Limit how far an intrusion can spread through segmentation and least privilege
+    - Make recovery dependable through backups an intruder cannot reach
+    - Decide in advance who can isolate networks or stop production, especially during harvest and other critical periods
+    prevention:
+    - Require multifactor authentication for remote access, email and administrative accounts
+    - Patch internet-facing systems promptly, prioritising known exploited vulnerabilities
+    - Separate IT and OT networks and control the connections between them
+    - Filter malicious email and train staff to report suspicious messages
+    - Keep offline, tested backups of business systems and plant configurations
+    detection:
+    - Centralise logs and alert on unusual logins and administrative activity
+    - Watch for unexpected mass file changes or large data transfers
+    - Monitor the IT/OT boundary for traffic that does not match approved flows
+    - Use endpoint protection that flags suspicious behaviour, where operationally suitable
+    incident_response:
+    - Activate the incident response plan and establish leadership early
+    - Isolate affected systems while involving operations, food-safety and animal-care staff in decisions that affect production
+    - Preserve evidence and engage legal counsel, insurers and specialist responders as planned
+    - Report to the FBI or CISA and meet any regulatory or contractual notification duties
+    - Communicate with members, growers, customers and employees
+    recovery:
+    - Restore from offline, tested backups in a prioritised order agreed in advance
+    - Rebuild or verify systems before reconnecting them
+    - Reset credentials that may have been exposed
+    - Restart production under normal food-safety and operating procedures, verifying records for the outage period
+    - Review lessons learned and update plans
+    workforce_education:
+    - How to recognise and report phishing and unusual system behaviour
+    - What to do, and not do, if a ransom note or lockout appears
+    - Manual procedures for receiving grain, shipping product and caring for animals during outages
+    guidance:
+    - CISA StopRansomware Guide
+    - FBI Private Industry Notification on ransomware targeting agricultural cooperatives
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    - NIST SP 800-61 incident response recommendations
+    - Food and Ag-ISAC
+  sources:
+  - cisa-stopransomware
+  - fbi-ic3-ag-pin
+  - cisa-cpg
+  - nist-sp-800-61
+  - food-ag-isac
+  related:
+  - MITIGATED_BY control:offline-backups
+  - MITIGATED_BY control:backup-testing
+  - MITIGATED_BY control:mfa
+  - MITIGATED_BY control:it-ot-separation
+  - MITIGATED_BY control:incident-response-plan
+  - threat:business-email-compromise
+  - incident:jbs-ransomware-2021
+  - incident:new-cooperative-ransomware-2021
+  - incident:crystal-valley-ransomware-2021
+  - incident:dole-ransomware-2023
+  - course:ransomware-preparedness
+  last_verified: &id001 2026-12-20
+- slug: business-email-compromise
+  name: Business email compromise and payment fraud
+  category: Fraud and social engineering
+  summary: Business email compromise is fraud in which criminals impersonate or take over email accounts of executives, suppliers or customers to redirect payments or obtain sensitive information. Agricultural and food businesses that handle large payments for commodities, inputs and freight are attractive targets.
+  details:
+    business_consequences:
+    - Payments for grain, livestock, inputs or freight sent to criminals' accounts
+    - Diverted grower or employee payments
+    - Disclosure of contracts, pricing and personal data
+    - Damaged trust with trading partners
+    defensive_principles:
+    - Never rely on email alone to approve changes to payment details
+    - Protect email accounts as gateways to the business
+    - Make it easy and expected for staff to verify unusual requests
+    prevention:
+    - Require multifactor authentication on email
+    - Verify bank detail changes by calling a known number, not one in the message
+    - Use dual approval for large or unusual payments
+    - Enable email authentication (SPF, DKIM, DMARC) and external sender warnings
+    detection:
+    - Alert on new mailbox forwarding rules and unusual sign-ins
+    - Review vendor master-data changes
+    - Encourage staff and partners to report suspicious requests
+    incident_response:
+    - Contact the bank immediately to attempt to recall funds
+    - Report to the FBI's Internet Crime Complaint Center
+    - Secure compromised accounts and review mailbox rules
+    - Notify affected partners
+    recovery:
+    - Reset credentials and review access
+    - Strengthen payment verification procedures
+    - Share lessons with partners
+    workforce_education:
+    - Recognising urgent or secretive payment requests
+    - Verification steps for payment changes
+    - Reporting suspected fraud quickly
+    guidance:
+    - FBI Internet Crime Complaint Center
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - cisa-cpg
+  - nist-csf-2
+  related:
+  - MITIGATED_BY control:payment-verification
+  - MITIGATED_BY control:email-security
+  - MITIGATED_BY control:mfa
+  - MITIGATED_BY control:security-awareness-training
+  - sector:financial-services
+  - threat:ransomware
+  last_verified: *id001
+- slug: ot-disruption
+  name: Operational technology disruption
+  category: Industrial and farm systems
+  summary: Operational technology (OT) disruption is the loss, malfunction or manipulation of systems that control physical processes in food plants, grain facilities, farms and cold storage, whether caused by a cyber incident, misconfiguration or failure. It can affect food safety, animal welfare and worker safety as well as production.
+  details:
+    business_consequences:
+    - Stopped processing or packaging lines and spoiled product
+    - Food-safety deviations if critical controls are affected
+    - Animal welfare risk when housing climate or milking systems fail
+    - Refrigeration or utility upsets affecting stored food and worker safety
+    - Costly verification of product and records produced during the event
+    defensive_principles:
+    - Design processes so that safety and food-safety controls do not depend solely on networked systems
+    - Separate OT from IT and the internet
+    - Know what OT assets exist and how they communicate
+    - Prepare manual and fail-safe operation
+    prevention:
+    - Maintain OT asset inventories
+    - Segment networks and control remote access
+    - Apply secure configurations and controlled changes
+    - Back up controller programmes and configurations offline
+    detection:
+    - Monitor OT networks for unexpected communications
+    - Alert on configuration and setpoint changes
+    - Train operators to report unusual process behaviour
+    incident_response:
+    - Prioritise safety of people, animals and food
+    - Move to manual or safe-state operation as planned
+    - Involve OT engineers and vendors in containment
+    - Hold and assess product produced during the event
+    recovery:
+    - Restore controllers from verified backups
+    - Verify process and food-safety controls before restart
+    - Review causes and strengthen controls
+    workforce_education:
+    - Recognising abnormal process behaviour
+    - Manual operation and safe shutdown procedures
+    - Reporting channels for suspected cyber issues in OT
+    guidance:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+    - CISA industrial control systems resources
+    - MITRE ATT&CK for ICS (defensive reference)
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  - cisa-ics
+  - mitre-attack-ics
+  related:
+  - MITIGATED_BY control:it-ot-separation
+  - MITIGATED_BY control:ot-asset-inventory
+  - MITIGATED_BY control:ot-network-monitoring
+  - MITIGATED_BY control:manual-operations-fallback
+  - technology:food-plant-plc
+  - technology:food-plant-scada
+  - technology:animal-housing-environmental-controls
+  - course:ot-security-in-food-processing
+  last_verified: *id001
+- slug: supply-chain-software-compromise
+  name: Software and technology supply chain compromise
+  category: Supply chain
+  summary: A software supply chain compromise happens when a trusted vendor's product, update or service is tampered with or breached, so that customers inherit the problem. Farms and food companies rely on many vendors for machinery software, telematics, ERP and plant automation.
+  details:
+    business_consequences:
+    - Malicious or faulty updates reaching many customers at once
+    - Loss of trust in vendor tools and connected machinery
+    - Disruption across multiple operations simultaneously
+    defensive_principles:
+    - Know your technology suppliers and what access they have
+    - Verify the integrity of software and updates
+    - Limit vendor connectivity to what is needed
+    prevention:
+    - Include security requirements in procurement
+    - Obtain software from authenticated sources
+    - Control and monitor vendor remote access
+    - Maintain an inventory of software and connected services
+    detection:
+    - Monitor for unusual behaviour after updates
+    - Follow vendor and government advisories
+    - Share information through the Food and Ag-ISAC
+    incident_response:
+    - Disconnect affected products as advised
+    - Coordinate with vendors and CISA
+    - Assess which assets are affected
+    recovery:
+    - Apply verified fixes
+    - Restore from known-good backups
+    - Review supplier relationships
+    workforce_education:
+    - Understanding vendor access and update risks
+    - Reporting unexpected vendor activity
+    guidance:
+    - NIST Cybersecurity Framework 2.0 (supply chain risk management)
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    - ISA/IEC 62443 series
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  - isa-62443
+  related:
+  - MITIGATED_BY control:supply-chain-risk-management
+  - MITIGATED_BY control:third-party-risk
+  - MITIGATED_BY control:vendor-access-control
+  - technology:farm-telematics
+  - technology:cloud-ag-platforms
+  - sector:information-technology
+  last_verified: *id001
+- slug: insider-threat
+  name: Insider threat
+  category: People
+  summary: Insider threat is the risk that someone with legitimate access, such as an employee, contractor or seasonal worker, misuses it, intentionally or accidentally, to harm the organisation. Food and agriculture rely on large, sometimes temporary workforces with access to facilities, product and systems.
+  details:
+    business_consequences:
+    - Product tampering or contamination risk
+    - Theft of product, inputs, equipment or data
+    - Sabotage of systems or processes
+    - Accidental errors with significant consequences
+    defensive_principles:
+    - Grant only the access people need
+    - Build a culture where concerns can be raised safely
+    - Combine physical, personnel and cyber measures
+    prevention:
+    - Screen personnel consistent with law and policy
+    - Apply least privilege and promptly remove access when roles end
+    - Control access to sensitive areas and systems
+    - Use two-person rules for critical actions where practical
+    detection:
+    - Monitor for unusual access patterns
+    - Encourage reporting of concerning behaviour
+    - Audit sensitive activities
+    incident_response:
+    - Respond consistently with HR, legal and security involvement
+    - Preserve evidence
+    - Assess product and system impact
+    recovery:
+    - Restore affected systems and product controls
+    - Review and adjust access practices
+    workforce_education:
+    - Recognising and reporting concerning behaviour
+    - Food defense awareness
+    - Responsibilities for protecting access credentials
+    guidance:
+    - CISA insider threat mitigation resources
+    - FDA food defense resources
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - fda-food-defense
+  - nist-csf-2
+  related:
+  - MITIGATED_BY control:least-privilege
+  - MITIGATED_BY control:account-lifecycle
+  - MITIGATED_BY control:physical-access-control
+  - MITIGATED_BY control:food-defense-integration
+  - guidance:insider-risk-awareness
+  - safety:food-defense-plans
+  last_verified: *id001
+- slug: intentional-adulteration
+  name: Intentional adulteration (food defense preparedness)
+  category: Food defense
+  summary: Intentional adulteration is the deliberate contamination of food with the intent to cause harm. Food defense is the set of preparedness measures, required for many facilities under FSMA's intentional adulteration rule, that reduce vulnerabilities and support response; this entry covers preparedness only.
+  details:
+    business_consequences:
+    - Potential public health harm
+    - Recalls, product destruction and loss of consumer confidence
+    - Regulatory action and legal consequences
+    - Disruption across supply chains
+    defensive_principles:
+    - Identify vulnerable points through a food defense plan
+    - Layer mitigation strategies
+    - Train staff in food defense awareness
+    prevention:
+    - Conduct vulnerability assessments as required
+    - Implement mitigation strategies at actionable process steps
+    - Control access to sensitive areas
+    - Monitor and verify mitigation strategies
+    detection:
+    - Monitoring of mitigation strategies
+    - Staff awareness and reporting of unusual activity
+    - Product testing and complaint monitoring
+    incident_response:
+    - Activate the food defense and recall plans
+    - Contact FDA or USDA FSIS and law enforcement
+    - Hold suspect product
+    recovery:
+    - Investigate and correct vulnerabilities
+    - Communicate with public and partners
+    - Review and update food defense plans
+    workforce_education:
+    - Food defense awareness training
+    - Reporting procedures for suspicious activity
+    guidance:
+    - FDA Mitigation Strategies to Protect Food Against Intentional Adulteration (21 CFR Part 121)
+    - FDA food defense resources
+    - USDA FSIS food defense resources
+  sources:
+  - fda-food-defense
+  - fda-fsma
+  - usda-fsis
+  related:
+  - REGULATED_BY regulation:fsma-intentional-adulteration
+  - MITIGATED_BY control:food-defense-integration
+  - MITIGATED_BY control:physical-access-control
+  - safety:food-defense-plans
+  - guidance:food-defense-vulnerability-thinking
+  - course:food-defense
+  last_verified: *id001
+- slug: economically-motivated-adulteration
+  name: Economically motivated adulteration and food fraud
+  category: Food integrity
+  summary: Economically motivated adulteration is food fraud for profit, such as substituting, diluting or mislabelling ingredients or misrepresenting origin. Besides economic harm, it can create food-safety risks such as undeclared allergens or unsafe substances.
+  details:
+    business_consequences:
+    - Food-safety risk from undeclared allergens or unapproved substances
+    - Recalls, product withdrawals and brand damage
+    - Unfair competition that harms honest producers and cooperatives
+    - Loss of buyer and consumer trust in origin and quality claims
+    - Regulatory and legal exposure
+    defensive_principles:
+    - Know your suppliers and where your supply chain is most exposed to fraud
+    - Treat high-value, easily substituted and hard-to-verify ingredients as higher risk
+    - Consider economically motivated hazards in hazard analysis where FDA preventive controls rules require it
+    - Share information with industry partners and regulators
+    prevention:
+    - Approve and verify suppliers, including foreign suppliers under the FSVP rule where applicable
+    - Use specifications, certificates of analysis and risk-based testing for vulnerable ingredients
+    - Maintain traceability records that make substitution harder to hide
+    - Avoid unusually cheap sources without additional verification
+    - Protect labels, packaging and certificates from misuse
+    detection:
+    - Watch for prices or availability that do not match market conditions
+    - Review test results and certificates for inconsistencies
+    - Monitor complaints and customer feedback
+    - Audit suppliers on a risk basis
+    incident_response:
+    - Place suspect product on hold
+    - Notify FDA or USDA FSIS and customers as required
+    - Initiate a recall if product may be unsafe or misbranded
+    - Preserve records and samples
+    recovery:
+    - Correct or replace suppliers and strengthen verification
+    - Update the hazard analysis and supplier programme
+    - Communicate transparently with customers
+    workforce_education:
+    - Indicators of possible food fraud for purchasing, receiving and quality staff
+    - How to escalate concerns about ingredients or documents
+    guidance:
+    - FDA resources on economically motivated adulteration
+    - FDA preventive controls and Foreign Supplier Verification Program rules
+    - GFSI benchmarking requirements on food fraud vulnerability
+  sources:
+  - fda-fsma
+  - fda
+  - gfsi
+  related:
+  - MITIGATED_BY control:supply-chain-risk-management
+  - MITIGATED_BY control:third-party-risk
+  - safety:foreign-supplier-verification
+  - safety:food-traceability
+  - safety:allergen-control
+  - technology:digital-traceability-ledgers
+  - technology:laboratory-information-systems
+  - REGULATED_BY regulation:fsma-fsvp
+  - regulation:gfsi-benchmarking
+  - commodity:honey
+  last_verified: *id001
+- slug: animal-disease-introduction
+  name: Animal disease introduction (biosecurity preparedness)
+  category: Biosecurity
+  summary: Serious animal diseases can be introduced and spread through wildlife, animal movements, people, vehicles, equipment or trade, and can severely disrupt livestock and poultry production. Biosecurity and preparedness reduce the risk and speed response; this entry covers preparedness only.
+  details:
+    business_consequences:
+    - Loss of animals and production, with animal welfare consequences
+    - Quarantines, movement controls and trade restrictions
+    - Economic hardship for producers, processors and rural communities
+    - Effects on supply and prices of animal products
+    - Strain on veterinarians, responders and workers
+    defensive_principles:
+    - Keep disease out through strong, practical on-farm biosecurity
+    - Detect and report early, because speed limits spread
+    - Respond through coordinated public–private action led by animal health officials
+    - Recognise links between animal, human and environmental health (One Health)
+    prevention:
+    - Develop and follow a written biosecurity plan with a clear line of separation
+    - Control movements of people, vehicles, equipment and animals onto the premises
+    - Reduce contact with wildlife where practical
+    - Source animals from known health status
+    - Use vaccination only where appropriate and authorised
+    detection:
+    - Observe animals daily and keep health and mortality records
+    - Report unusual illness or deaths promptly to a veterinarian or state or federal animal health officials
+    - Participate in official surveillance programmes
+    incident_response:
+    - Follow directions from USDA APHIS and state animal health officials
+    - Restrict movements as instructed
+    - Protect workers with appropriate personal protective equipment and health guidance
+    - Keep records needed for tracing and indemnity
+    recovery:
+    - Clean, disinfect and restock under official guidance
+    - Use business continuity plans and available assistance programmes
+    - Review biosecurity and update plans
+    workforce_education:
+    - Biosecurity practices for employees, contractors and visitors
+    - Recognising and reporting signs of illness
+    - Worker health precautions during disease events
+    guidance:
+    - USDA APHIS animal disease preparedness and response resources
+    - USDA APHIS avian influenza resources
+    - World Organisation for Animal Health (WOAH)
+  sources:
+  - usda-aphis
+  - usda-aphis-hpai
+  - woah
+  related:
+  - safety:on-farm-biosecurity
+  - safety:one-health
+  - guidance:foreign-animal-disease-response
+  - guidance:visitor-and-contractor-management
+  - incident:hpai-2014-2015
+  - incident:hpai-2022-present
+  - org:usda-aphis
+  - org:woah
+  - REGULATED_BY regulation:animal-health-protection-act
+  - regulation:agricultural-bioterrorism-protection-act
+  - commodity:broilers
+  - commodity:eggs
+  - commodity:turkeys
+  - course:animal-and-plant-health
+  last_verified: *id001
+- slug: plant-pest-introduction
+  name: Plant pest and disease introduction (plant health preparedness)
+  category: Biosecurity
+  summary: Invasive plant pests and diseases can arrive through trade, travel, contaminated equipment or natural spread and can damage crops, forests and export markets. Surveillance, safeguards and rapid response by USDA APHIS, states and growers reduce the risk; this entry covers preparedness only.
+  details:
+    business_consequences:
+    - Crop and orchard losses and higher management costs
+    - Quarantines that restrict movement and sale of products
+    - Loss of export market access
+    - Environmental and landscape damage
+    defensive_principles:
+    - Prevent entry through inspection, certification and safeguards
+    - Detect early through scouting and surveillance
+    - Respond rapidly through coordinated official programmes
+    prevention:
+    - Use certified, inspected seed and nursery stock from reputable sources
+    - Follow federal and state quarantine and movement rules
+    - Clean equipment and vehicles moving between farms and regions
+    - Avoid moving untreated plant material and soil
+    detection:
+    - Scout fields and orchards regularly
+    - Report unusual pests or symptoms to extension, state departments of agriculture or USDA APHIS
+    - Use diagnostic laboratories to confirm identification
+    incident_response:
+    - Follow official guidance and quarantine measures
+    - Keep records needed for tracing
+    - Communicate with buyers about restrictions
+    recovery:
+    - Participate in management or eradication programmes under official direction
+    - Adjust rotations, varieties and practices as advised
+    workforce_education:
+    - Recognising and reporting unusual pests and symptoms
+    - Equipment sanitation between sites
+    guidance:
+    - USDA APHIS plant health resources
+    - Plant Protection Act
+  sources:
+  - usda-aphis
+  related:
+  - REGULATED_BY regulation:plant-protection-act
+  - org:usda-aphis
+  - technology:ai-crop-disease-detection
+  - technology:satellite-remote-sensing
+  - material:seed
+  - commodity:oranges
+  - commodity:wheat
+  - course:animal-and-plant-health
+  last_verified: *id001
+- slug: gnss-disruption
+  name: GNSS and PNT disruption
+  category: Positioning and timing
+  summary: Disruption of satellite positioning, navigation and timing (PNT) services, whether from radio interference, space weather or system faults, can affect auto-guidance, autonomous machinery, drones, fleet tracking and systems that depend on precise time.
+  details:
+    business_consequences:
+    - Interrupted or less precise planting, spraying and harvest operations
+    - Overlaps, skips and wasted inputs
+    - Autonomous machines stopping or requiring manual control
+    - Logistics tracking and timing-dependent systems affected
+    defensive_principles:
+    - Plan for degraded positioning as a normal operating condition
+    - Keep people able to operate equipment manually
+    - Use resilient receivers and alternative time sources where practical
+    prevention:
+    - Choose receivers and correction services with resilience features recommended in CISA PNT guidance
+    - Keep firmware current from authenticated sources
+    - Train operators to recognise and respond to degraded positioning
+    - Identify which operations and systems depend on GNSS time
+    detection:
+    - Watch for loss-of-fix, accuracy and correction warnings
+    - Compare machine position with field landmarks when anomalies occur
+    - Log incidents of unexplained degradation
+    incident_response:
+    - Switch to manual operation or pause precision tasks
+    - Ensure autonomous machines stop safely
+    - Report suspected interference to the appropriate authorities
+    recovery:
+    - Resume operations once positioning is reliable
+    - Check and correct field records made during the event
+    - Review dependencies and resilience measures
+    workforce_education:
+    - Recognising GNSS problems and manual fallback procedures
+    guidance:
+    - CISA positioning, navigation and timing resilience resources
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - gnss-pnt
+  - nist-csf-2
+  related:
+  - MITIGATED_BY control:gnss-resilience
+  - MITIGATED_BY control:manual-operations-fallback
+  - technology:gnss-auto-guidance
+  - technology:autonomous-farm-equipment
+  - technology:agricultural-drones
+  - sector:communications
+  - sector:transportation-systems
+  last_verified: *id001
+- slug: data-integrity-manipulation
+  name: Data integrity manipulation
+  category: Data
+  summary: Data integrity manipulation is the unauthorised or accidental alteration of data such as prescriptions, recipes, laboratory results, traceability records, temperature logs or sensor readings. Because many decisions now rest on data, wrong data can lead to wrong actions with food-safety, animal-welfare, economic or environmental consequences.
+  details:
+    business_consequences:
+    - Incorrect fertilizer, crop protection or irrigation applications
+    - Product released, held or recalled on the basis of wrong records
+    - Inaccurate traceability during a recall
+    - Disputes with buyers, insurers or lenders
+    - Loss of trust in digital records
+    defensive_principles:
+    - Protect integrity through access control, audit trails and change control
+    - Validate critical data against independent sources
+    - Keep trusted backups that allow records to be restored
+    prevention:
+    - Restrict edit rights to those who need them
+    - Enable audit trails on systems holding food-safety and agronomic records
+    - Use plausibility limits for prescriptions, recipes and setpoints
+    - Secure data transfers between systems and partners
+    detection:
+    - Reconcile records against independent evidence such as scale tickets, as-applied data and lab reports
+    - Alert on unusual changes or bulk edits
+    - Encourage staff to question data that does not look right
+    incident_response:
+    - Hold affected product and pause affected operations
+    - Determine the scope and time period of changes
+    - Preserve logs and evidence
+    recovery:
+    - Restore data from trusted backups
+    - Correct records and notify partners where needed
+    - Strengthen controls
+    workforce_education:
+    - Why data integrity matters for food safety and agronomy
+    - How to report suspicious data
+    guidance:
+    - NIST Cybersecurity Framework 2.0
+    - NIST SP 800-82 Rev. 3
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  related:
+  - MITIGATED_BY control:logging-monitoring
+  - MITIGATED_BY control:anomaly-detection
+  - MITIGATED_BY control:precision-ag-data-governance
+  - MITIGATED_BY control:data-classification
+  - technology:variable-rate-application
+  - technology:laboratory-information-systems
+  - technology:traceability-systems
+  - technology:cold-chain-monitoring
+  last_verified: *id001
+- slug: third-party-cloud-outage
+  name: Third-party and cloud service outage
+  category: Dependencies
+  summary: Outages at cloud providers, software-as-a-service vendors, telecommunications carriers, payment processors or other third parties can interrupt farm, plant, distribution and retail operations that depend on them, even when the organisation itself is not attacked.
+  details:
+    business_consequences:
+    - Loss of access to records, prescriptions, orders or monitoring
+    - Delayed shipments, deliveries or payments
+    - Missed critical windows in planting, harvest or production
+    defensive_principles:
+    - Know which operations depend on which external services
+    - Keep essential capability available locally
+    - Build resilience requirements into contracts
+    prevention:
+    - Assess vendor resilience and incident notification commitments
+    - Keep local or offline copies of essential data
+    - Arrange alternative communications and service options where practical
+    detection:
+    - Monitor vendor service status and alerts
+    - Detect failed data synchronisation
+    incident_response:
+    - Activate business continuity and manual procedures
+    - Communicate with customers and partners
+    recovery:
+    - Reconcile data entered manually after restoration
+    - Review vendor performance and dependencies
+    workforce_education:
+    - Manual procedures for key processes
+    guidance:
+    - NIST Cybersecurity Framework 2.0
+    - ISO 22301 business continuity management
+  sources:
+  - nist-csf-2
+  - iso-22301
+  related:
+  - MITIGATED_BY control:cloud-resilience
+  - MITIGATED_BY control:business-continuity
+  - MITIGATED_BY control:third-party-risk
+  - technology:cloud-ag-platforms
+  - technology:farm-telematics
+  - sector:information-technology
+  - sector:communications
+  last_verified: *id001
+- slug: hacktivism-ddos
+  name: Hacktivism and denial of service
+  category: Disruption
+  summary: Hacktivists may target food and agriculture organisations to draw attention to a cause, using website defacement, data leaks or denial-of-service attacks that overwhelm websites and online services with traffic.
+  details:
+    business_consequences:
+    - Unavailable websites, online ordering or customer portals
+    - Reputational harm and misinformation
+    - Exposure of internal data
+    - Distraction of staff during a busy period
+    defensive_principles:
+    - Protect public-facing services and keep them separate from operational systems
+    - Prepare communications in advance
+    - Use providers that can absorb traffic surges
+    prevention:
+    - Use denial-of-service protection from hosting or network providers
+    - Harden and patch public websites
+    - Minimise sensitive data exposed online
+    - Protect social media accounts with multifactor authentication
+    detection:
+    - Monitor service availability and traffic
+    - Monitor for leaked data and impersonation
+    incident_response:
+    - Engage hosting and network providers
+    - Communicate accurately with stakeholders
+    - Report to CISA or the FBI
+    recovery:
+    - Restore services and review lessons learned
+    workforce_education:
+    - Awareness of public-facing risks and social media security
+    guidance:
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - cisa-cpg
+  - nist-csf-2
+  related:
+  - MITIGATED_BY control:communications-plan
+  - MITIGATED_BY control:cloud-resilience
+  - MITIGATED_BY control:threat-intelligence-sharing
+  - technology:pos-ecommerce
+  last_verified: *id001
+- slug: cargo-theft
+  name: Cargo theft and fraudulent pickups
+  category: Physical and logistics
+  summary: Cargo theft targets food and beverage shipments in transit or storage, including through impersonation of legitimate carriers and fraudulent pickups. Stolen food may re-enter commerce without proper temperature control or traceability.
+  details:
+    business_consequences:
+    - Lost product and disrupted customer orders
+    - Food-safety concerns if stolen perishable product is resold
+    - Insurance claims and higher costs
+    defensive_principles:
+    - Verify carriers and drivers before releasing loads
+    - Secure facilities, trailers and yards
+    - Maintain visibility of shipments
+    prevention:
+    - Vet carriers and confirm booking changes through known contacts
+    - Use seals, secure parking and controlled yard access
+    - Track high-risk shipments
+    detection:
+    - Monitor shipment location, seal status and delivery confirmations
+    - Investigate unexpected changes to pickup details
+    incident_response:
+    - Report to law enforcement
+    - Notify customers and insurers
+    - Assess whether recovered product is safe
+    recovery:
+    - Review carrier vetting and dispatch procedures
+    workforce_education:
+    - Recognising fraudulent carrier contacts and pickup requests
+    guidance:
+    - FDA sanitary transportation rule
+    - Applied Insight guidance on cargo and transport security
+  sources:
+  - fda-fsma
+  - applied-insight-editorial
+  related:
+  - MITIGATED_BY control:physical-access-control
+  - MITIGATED_BY control:payment-verification
+  - guidance:cargo-and-transport-security
+  - safety:sanitary-transportation
+  - sector:transportation-systems
+  - technology:warehouse-management-systems
+  last_verified: *id001

@@ -1,0 +1,342 @@
+# Sector-level and industry-level relationships only. No companies, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# direction: from_primary = Food and Agriculture supplies the other sector;
+#            to_primary   = the other sector supplies Food and Agriculture.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "fertilizers and crop protection products", description: "Nitrogen, phosphate and potash fertilizers and pesticides made by the Chemical Sector are core farm inputs."}
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "sanitation chemicals, food-grade CO2 and packaging materials", description: "Food plants use cleaning and sanitising chemicals, CO2 for carbonation and chilling, and plastics for packaging."}
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "renewable feedstocks", description: "Corn, soybean oil, sugars and animal fats are feedstocks for ethanol, oleochemicals and bio-based chemicals."}
+    direct_dependencies: [Crop yields depend on fertilizer availability, Food plant sanitation depends on cleaning chemicals]
+    indirect_dependencies: [Fertilizer cost follows natural gas prices, CO2 supply depends on ammonia and ethanol plant operations]
+    economic_significance: Fertilizer and pesticide spending is one of the largest farm expense categories, and agriculture is one of the Chemical Sector's main customers.
+    shared_infrastructure: [Rail and barge networks moving fertilizer and grain, Agricultural retail sites that store both fertilizer and crop protection products]
+    resilience_considerations: [Short planting windows magnify the impact of fertilizer delivery delays, Fertilizer and agrochemical storage needs security and safety controls]
+    cooperation_opportunities: [Joint product stewardship programmes for agricultural retailers, Coordinated planning for seasonal logistics peaks]
+    public_research: [ers-fertilizer, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [ers-fertilizer, ers-farm-income, cisa-food-ag-sector, cisa-sectors]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "food for venues, hotels and shopping centres", description: "Restaurants, stadiums, hotels and malls depend on food distribution and food service supply."}
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "retail and food service premises", description: "Many grocery stores and restaurants operate within commercial facilities."}
+    direct_dependencies: [Venues and lodging rely on continuous food deliveries]
+    indirect_dependencies: [Food safety incidents at public venues can affect large numbers of people]
+    economic_significance: Food away from home is a large share of household food spending, much of it in commercial facilities.
+    shared_infrastructure: [Local water and power, Municipal emergency services]
+    resilience_considerations: [Large events need food defense awareness, Mass gatherings increase demand peaks]
+    cooperation_opportunities: [Food defense awareness for venue food service, Joint emergency planning for large events]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, ers-food-expenditure, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "rural broadband, cellular and satellite connectivity", description: "Precision agriculture, telematics, remote monitoring, ordering systems and payments depend on communications networks."}
+    direct_dependencies: [Connected equipment, sensors and cloud farm platforms need connectivity, Retail payments and online ordering need networks]
+    indirect_dependencies: [Network outages can stop electronic benefit transfer (SNAP) transactions at stores]
+    economic_significance: Digital agriculture and modern food logistics are built on reliable connectivity.
+    shared_infrastructure: [Electric power, Towers and fiber in rural areas]
+    resilience_considerations: [Rural connectivity gaps limit adoption and backup options, Plan manual fallbacks for ordering, tracking and payment]
+    cooperation_opportunities: [Rural broadband programmes, Priority restoration planning for food distribution centres]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "farm machinery, processing equipment and refrigeration equipment", description: "Tractors, combines, food processing lines, refrigeration systems and trucks come from Critical Manufacturing."}
+    direct_dependencies: [Harvest depends on working machinery and parts, Food plants depend on specialised equipment and spares]
+    indirect_dependencies: [Equipment software and connectivity create shared cyber exposure]
+    economic_significance: Machinery and equipment are major capital investments for farms and food manufacturers.
+    shared_infrastructure: [Dealer and service networks, Parts logistics]
+    resilience_considerations: [Long lead times for specialised parts, Dependence on manufacturer diagnostic tools]
+    cooperation_opportunities: [Secure-by-design equipment, Coordinated vulnerability disclosure for agricultural equipment]
+    public_research: [cisa-sectors]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: dams
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "irrigation water storage and navigation", description: "Reservoirs store irrigation water, and locks and dams keep inland waterways navigable for grain barges."}
+    direct_dependencies: [Western irrigated agriculture depends on reservoir releases, Barge shipping of grain depends on lock operations]
+    indirect_dependencies: [Drought reduces reservoir storage available to farms]
+    economic_significance: Irrigated agriculture produces many high-value fruit, vegetable and nut crops.
+    shared_infrastructure: [Inland waterways, Water conveyance systems]
+    resilience_considerations: [Lock closures interrupt grain exports, Water allocations change with drought]
+    cooperation_opportunities: [Drought planning with water districts, Coordinated lock maintenance scheduling around harvest]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "rations and food supply for military forces", description: "The military buys food through defence procurement channels, relying on commercial food producers and distributors."}
+    direct_dependencies: [Military food supply depends on commercial food manufacturing]
+    indirect_dependencies: [Shared reliance on transportation and packaging]
+    economic_significance: Defence food procurement is a specialised market for food manufacturers.
+    shared_infrastructure: [Transportation networks]
+    resilience_considerations: [Surge demand during mobilisation]
+    cooperation_opportunities: [Supplier readiness planning]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "response to farm, food plant and transport emergencies", description: "Fire, EMS and hazmat teams respond to grain bin entrapments, ammonia releases, barn fires and food plant incidents."}
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "food for disaster feeding", description: "Food distributors, retailers and food banks supply mass feeding during disasters."}
+    direct_dependencies: [Rural fire and EMS cover large agricultural areas, Disaster feeding depends on the food supply chain]
+    indirect_dependencies: [Foreign animal disease response needs coordinated emergency management]
+    economic_significance: Rapid response limits losses of life, animals and product.
+    shared_infrastructure: [Emergency communications, Incident command structures]
+    resilience_considerations: [Responder familiarity with agricultural hazards, Mass animal carcass disposal planning]
+    cooperation_opportunities: [Joint exercises on animal disease and food emergencies, Pre-incident planning with food plants]
+    public_research: [fema-preparedness, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, fema-preparedness, osha-grain]
+
+  - sector: energy
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "electricity, natural gas, diesel and propane", description: "Farms, food plants, cold storage and grocery stores depend on electric power and fuels."}
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "biofuel feedstocks", description: "Corn becomes ethanol and soybean oil and animal fats become biodiesel and renewable diesel."}
+    direct_dependencies: [Animal housing ventilation and milk cooling need continuous power, Cold chain refrigeration needs power, Field operations need diesel]
+    indirect_dependencies: [Natural gas prices drive nitrogen fertilizer costs]
+    economic_significance: Energy is a major farm and food system cost, and biofuels are a major market for corn and soybean oil.
+    shared_infrastructure: [Rural electric cooperatives, Pipelines and fuel terminals]
+    resilience_considerations: [Backup generation for animal housing and cold storage, Fuel priority during emergencies]
+    cooperation_opportunities: [Priority restoration planning for food facilities, On-farm renewable energy]
+    public_research: [eia, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [eia, ers-farm-income, cisa-food-ag-sector]
+
+  - sector: financial-services
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "credit, insurance, payments and commodity markets", description: "Farm loans, crop insurance, futures markets and payment systems support the whole food chain."}
+    direct_dependencies: [Seasonal operating credit, Crop insurance, Electronic payments at every stage]
+    indirect_dependencies: [SNAP benefits rely on electronic benefit transfer systems]
+    economic_significance: Agriculture is capital-intensive, with long gaps between expenses and revenue.
+    shared_infrastructure: [Payment networks, Commodity exchanges]
+    resilience_considerations: [Payment fraud and business email compromise, Outages in payment processing at retail]
+    cooperation_opportunities: [Fraud awareness for agricultural businesses, Continuity planning for payment systems]
+    public_research: [cisa-sectors]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, usda-rma, usda-fsa]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "inspection, regulation, statistics and disease surveillance", description: "USDA, FDA, state agencies and laboratories provide inspection, standards, market information and disease detection."}
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "school and institutional meals", description: "Schools, prisons and government institutions depend on food supply chains."}
+    direct_dependencies: [Meat and poultry plants cannot operate without FSIS inspection, Export certification depends on government services]
+    indirect_dependencies: [Public statistics inform markets and planning]
+    economic_significance: Government services underpin trust in the food supply and access to export markets.
+    shared_infrastructure: [Public laboratories, Government data systems]
+    resilience_considerations: [Continuity of inspection services, Continuity of nutrition programme delivery]
+    cooperation_opportunities: [Public-private information sharing, Laboratory network surge planning]
+    public_research: [cisa-food-ag-sector]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-food-ag-sector, usda-fsis, fda]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "safe and nutritious food", description: "Nutrition and food safety are foundations of public health, and hospitals depend on food service supply."}
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "outbreak detection and One Health surveillance", description: "CDC and public health laboratories detect foodborne illness outbreaks and zoonotic diseases."}
+    direct_dependencies: [Outbreak investigations depend on public health surveillance, Hospitals need reliable food service]
+    indirect_dependencies: [Zoonotic diseases such as avian influenza link animal and human health]
+    economic_significance: Foodborne illness and diet-related disease carry large health costs.
+    shared_infrastructure: [Laboratory networks, Health information systems]
+    resilience_considerations: [Rapid traceback depends on good records, Workforce health in food plants]
+    cooperation_opportunities: [One Health coordination, Shared genomic surveillance]
+    public_research: [cdc-foodsafety]
+    confidence: high
+    evidence_status: documented
+    sources: [cdc-foodsafety, cdc-outbreaks, fda-outbreaks]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "software, cloud services and cybersecurity", description: "Farm management platforms, ERP, warehouse systems, traceability software and cloud services run modern food businesses."}
+    direct_dependencies: [Order, inventory and logistics systems, Industrial control systems in food plants]
+    indirect_dependencies: [Third-party software compromise can affect many food businesses at once]
+    economic_significance: IT is now a core operational dependency across the food chain.
+    shared_infrastructure: [Cloud platforms, Managed service providers]
+    resilience_considerations: [Ransomware has disrupted meat processing and grain cooperatives, Offline backups and manual fallbacks]
+    cooperation_opportunities: [Food and Ag-ISAC information sharing, Supplier security requirements]
+    public_research: [cisa-food-ag-sector, food-ag-isac]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-food-ag-sector, food-ag-isac, fbi-ic3-ag-pin]
+
+  - sector: nuclear
+    flows:
+      - {direction: to_primary, type: RELATED_TO, exchanged: "food irradiation and emergency planning zones", description: "Irradiation is an approved food safety treatment, and agricultural areas near nuclear plants are part of ingestion-pathway emergency planning."}
+    direct_dependencies: [Ingestion pathway planning protects food after a radiological release]
+    indirect_dependencies: [Nuclear power supplies part of the electricity used by agriculture]
+    economic_significance: Limited direct economic linkage.
+    shared_infrastructure: [Electric grid]
+    resilience_considerations: [Food protection plans for radiological emergencies]
+    cooperation_opportunities: [Joint ingestion pathway exercises]
+    public_research: [fema-preparedness]
+    confidence: low
+    evidence_status: widely_accepted
+    sources: [fema-preparedness, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "truck, rail, barge, ocean and air freight", description: "Nearly every food product moves by truck at some point; grain moves by rail and barge; exports and imports move through ports."}
+      - {direction: from_primary, type: SUPPLIES_CATEGORY, exchanged: "freight volume", description: "Agricultural and food products are a major share of freight."}
+    direct_dependencies: [Perishable products need timely refrigerated transport, Grain exports need rail, barge and port capacity]
+    indirect_dependencies: [Driver availability, Low river levels on the Mississippi restrict barge loads]
+    economic_significance: Transportation and logistics are a large share of the food dollar.
+    shared_infrastructure: [Highways, railroads, inland waterways and ports]
+    resilience_considerations: [Cargo theft, Weather disruption, Port congestion]
+    cooperation_opportunities: [Cargo security programmes, Contingency routing]
+    public_research: [cisa-sectors, ers-food-dollar]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, ers-food-dollar, applied-insight-editorial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: to_primary, type: SUPPLIES_CATEGORY, exchanged: "potable and process water, wastewater treatment", description: "Food plants need safe water as an ingredient and for cleaning, and discharge wastewater to treatment systems."}
+      - {direction: from_primary, type: RELATED_TO, exchanged: "nutrient runoff management", description: "Farm nutrient management affects source water quality for utilities."}
+    direct_dependencies: [Food processing cannot operate without safe water, Livestock need clean drinking water]
+    indirect_dependencies: [Agricultural runoff affects drinking water treatment]
+    economic_significance: Water is essential and has no substitute in food production.
+    shared_infrastructure: [Watersheds, Municipal treatment systems]
+    resilience_considerations: [Boil-water notices can halt food production, Drought restrictions]
+    cooperation_opportunities: [Source water protection partnerships, Pretreatment planning for food plants]
+    public_research: [epa-ag]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [epa-ag, cisa-sectors, applied-insight-editorial]
+
+supply_chain:
+  nodes:
+    # upstream
+    - {key: farm-inputs, label: Farm inputs, layer: upstream, description: "Seed, fertilizer, crop protection, feed, animal health products and machinery."}
+    - {key: energy-fuel, label: Energy and fuel, layer: upstream, description: "Electricity, natural gas, diesel and propane."}
+    - {key: water, label: Water, layer: upstream, description: "Irrigation, livestock drinking water and process water."}
+    - {key: land-genetics, label: Land and genetics, layer: upstream, description: "Farmland, soils, plant varieties and animal genetics."}
+    # midstream
+    - {key: crop-farms, label: Crop farms, layer: midstream, description: "Grain, oilseed, vegetable, fruit and nut production."}
+    - {key: livestock-farms, label: Livestock and poultry farms, layer: midstream, description: "Cattle, dairy, hogs, poultry, eggs and aquaculture."}
+    - {key: first-handlers, label: First handlers, layer: midstream, description: "Grain elevators, packinghouses, cotton gins, milk haulers and livestock markets."}
+    - {key: food-processing, label: Food processing, layer: midstream, description: "Milling, slaughter, dairy processing, baking, canning and prepared foods."}
+    - {key: packaging, label: Packaging, layer: midstream, description: "Cans, cartons, films and shipping containers."}
+    # downstream
+    - {key: wholesale-distribution, label: Wholesale distribution, layer: downstream, description: "Grocery wholesalers and broadline food service distributors."}
+    - {key: grocery-retail, label: Grocery retail, layer: downstream, description: "Supermarkets, convenience stores, clubs and online grocers."}
+    - {key: food-service, label: Food service, layer: downstream, description: "Restaurants, schools, hospitals and caterers."}
+    - {key: exports, label: Exports, layer: downstream, description: "Bulk commodities and processed foods shipped abroad."}
+    - {key: food-assistance, label: Food assistance, layer: downstream, description: "SNAP retailers, school meals and food banks."}
+    - {key: households, label: Households, layer: downstream, description: "Food eaten at home and away from home."}
+    # supporting
+    - {key: transportation, label: Transportation, layer: supporting, description: "Truck, rail, barge and ocean freight."}
+    - {key: cold-chain, label: Cold chain, layer: supporting, description: "Refrigerated warehouses and transport."}
+    - {key: finance-insurance, label: Finance and insurance, layer: supporting, description: "Credit, crop insurance, futures and payments."}
+    - {key: digital-technology, label: Digital technology, layer: supporting, description: "Farm platforms, ERP, control systems and traceability."}
+    - {key: workforce, label: Workforce, layer: supporting, description: "Farmworkers, plant employees, drivers and store staff."}
+    - {key: government-oversight, label: Government oversight, layer: supporting, description: "Inspection, disease surveillance, standards and statistics."}
+    - {key: research-extension, label: Research and extension, layer: supporting, description: "Universities, USDA research and extension educators."}
+
+  links:
+    # upstream -> farms
+    - {from: farm-inputs, to: crop-farms, exchanged: "seed, fertilizer and crop protection", description: "Crop farms buy inputs every season before planting.", confidence: high, evidence_status: documented, sources: [ers-farm-income]}
+    - {from: farm-inputs, to: livestock-farms, exchanged: "feed, animal health products and genetics", description: "Feed is usually the largest cost in livestock production.", confidence: high, evidence_status: documented, sources: [ers-farm-income]}
+    - {from: energy-fuel, to: crop-farms, exchanged: "diesel, propane and electricity", description: "Field operations, grain drying and irrigation pumps use fuel and power.", confidence: high, evidence_status: documented, sources: [ers-farm-income]}
+    - {from: energy-fuel, to: livestock-farms, exchanged: "electricity for ventilation, milking and cooling", description: "Confined animal housing needs continuous power.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: energy-fuel, to: food-processing, exchanged: "electricity and natural gas", description: "Processing uses power for motors and refrigeration and gas for steam and cooking.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: water, to: crop-farms, exchanged: "irrigation water", description: "Irrigation supports specialty crops and stabilises yields.", confidence: high, evidence_status: widely_accepted, sources: [usda-nrcs]}
+    - {from: water, to: food-processing, exchanged: "ingredient and cleaning water", description: "Safe water is an ingredient and essential for sanitation.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: land-genetics, to: crop-farms, exchanged: "farmland and varieties", description: "Soils and improved varieties set yield potential.", confidence: high, evidence_status: widely_accepted, sources: [usda-ars]}
+    - {from: land-genetics, to: livestock-farms, exchanged: "pasture and animal genetics", description: "Pasture and breeding stock underpin animal production.", confidence: high, evidence_status: widely_accepted, sources: [usda-ars]}
+    # farms -> handlers and processing
+    - {from: crop-farms, to: livestock-farms, exchanged: "feed grains and forage", description: "Much corn, soybean meal and hay is fed to animals.", confidence: high, evidence_status: documented, sources: [usda-ers]}
+    - {from: crop-farms, to: first-handlers, exchanged: "grain, produce and cotton", description: "Elevators, packinghouses and gins receive the harvest.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: livestock-farms, to: first-handlers, exchanged: "milk and live animals", description: "Milk haulers and livestock markets aggregate output.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: livestock-farms, to: food-processing, exchanged: "animals for slaughter, milk and eggs", description: "Packing plants, dairies and egg processors receive animal products.", confidence: high, evidence_status: widely_accepted, sources: [usda-fsis]}
+    - {from: first-handlers, to: food-processing, exchanged: "raw commodities", description: "Mills, crushers and processors buy from handlers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: first-handlers, to: exports, exchanged: "bulk grain and oilseeds", description: "Export terminals ship grain and oilseeds overseas.", confidence: high, evidence_status: documented, sources: [usda-fas]}
+    - {from: first-handlers, to: wholesale-distribution, exchanged: "fresh produce", description: "Packed fresh produce moves directly to distributors.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: packaging, to: food-processing, exchanged: "containers and labels", description: "Packaging must be available for production lines to run.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # processing -> downstream
+    - {from: food-processing, to: wholesale-distribution, exchanged: "packaged and fresh foods", description: "Distributors buy from thousands of manufacturers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: food-processing, to: exports, exchanged: "processed foods and meat", description: "Meat, dairy and processed foods are exported.", confidence: high, evidence_status: documented, sources: [usda-fas]}
+    - {from: wholesale-distribution, to: grocery-retail, exchanged: "store deliveries", description: "Distribution centres replenish stores.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wholesale-distribution, to: food-service, exchanged: "restaurant and institutional deliveries", description: "Broadline distributors supply restaurants and institutions.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wholesale-distribution, to: food-assistance, exchanged: "food bank and programme supply", description: "Food banks receive donated and purchased food through distribution networks.", confidence: medium, evidence_status: widely_accepted, sources: [usda-fns]}
+    - {from: grocery-retail, to: households, exchanged: "food at home", description: "Households buy most food for home use at retail.", confidence: high, evidence_status: documented, sources: [ers-food-expenditure]}
+    - {from: food-service, to: households, exchanged: "food away from home", description: "Restaurants and institutions serve prepared meals.", confidence: high, evidence_status: documented, sources: [ers-food-expenditure]}
+    - {from: food-assistance, to: households, exchanged: "benefits and food", description: "SNAP, WIC, school meals and food banks support food access.", confidence: high, evidence_status: documented, sources: [fns-snap]}
+    # supporting
+    - {from: transportation, to: first-handlers, exchanged: "farm-to-elevator and elevator-to-processor freight", description: "Trucks, rail and barges move bulk commodities.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: transportation, to: wholesale-distribution, exchanged: "inbound and outbound freight", description: "Distribution depends on trucking.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: cold-chain, to: food-processing, exchanged: "refrigerated storage", description: "Processors rely on cold storage for raw materials and finished products.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: cold-chain, to: grocery-retail, exchanged: "refrigerated delivery", description: "Perishables move to stores by refrigerated truck.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: finance-insurance, to: crop-farms, exchanged: "credit and crop insurance", description: "Operating loans and insurance support each season.", confidence: high, evidence_status: documented, sources: [usda-rma]}
+    - {from: digital-technology, to: food-processing, exchanged: "control systems and ERP", description: "Plants run on industrial control and business systems.", confidence: high, evidence_status: widely_accepted, sources: [cisa-food-ag-sector]}
+    - {from: digital-technology, to: crop-farms, exchanged: "precision agriculture platforms", description: "Guidance, telematics and farm management software.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: workforce, to: food-processing, exchanged: "plant labor", description: "Processing remains labor-intensive.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: workforce, to: crop-farms, exchanged: "harvest labor", description: "Specialty crops depend on hired labor.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: government-oversight, to: food-processing, exchanged: "inspection and standards", description: "FSIS and FDA oversight are prerequisites to selling food.", confidence: high, evidence_status: documented, sources: [usda-fsis, fda-fsma]}
+    - {from: government-oversight, to: livestock-farms, exchanged: "disease surveillance and response", description: "APHIS surveillance detects foreign animal diseases.", confidence: high, evidence_status: documented, sources: [usda-aphis]}
+    - {from: research-extension, to: crop-farms, exchanged: "varieties, practices and education", description: "Public research and extension spread innovation.", confidence: high, evidence_status: widely_accepted, sources: [usda-nifa]}
+
+  strategies:
+    - slug: reserve-inventory
+      name: Reserve inventory and buffer stocks
+      summary: Holding extra stocks of inputs, ingredients, packaging or finished food so that a short interruption does not stop production or deliveries.
+      details:
+        how_it_helps: Inventory buys time between the start of a disruption and recovery or an alternative supply.
+        trade_offs: [Costs money and storage space, Perishable products have limited shelf life, Stored fertilizer and agrochemicals carry safety and security obligations]
+    - slug: supplier-diversification
+      name: Supplier diversification
+      summary: Qualifying more than one source for important ingredients, packaging and inputs, ideally in different regions.
+      details:
+        how_it_helps: If one source fails, purchases shift to another; regional diversity limits the effect of a single storm, disease outbreak or outage.
+        trade_offs: [Qualifying suppliers takes time and food safety verification, Splitting volume can raise costs, Suppliers may share upstream dependencies]
+    - slug: transport-flexibility
+      name: Transportation mode and route flexibility
+      summary: Being able to ship by more than one mode or route, such as rail and truck, or two different ports.
+      details:
+        how_it_helps: When a river, rail line or port is blocked, shipments can continue another way at reduced volume.
+        trade_offs: [Alternatives often cost more, Sites need equipment for each mode, Refrigerated capacity is limited]
+    - slug: cold-chain-backup
+      name: Cold chain backup
+      summary: Backup power, spare refrigeration capacity and contingency storage for perishable food.
+      details:
+        how_it_helps: Keeps food safe when power or refrigeration fails.
+        trade_offs: [Generators need fuel, testing and maintenance, Spare capacity is costly]
+    - slug: biosecurity-and-surveillance
+      name: Biosecurity and early detection
+      summary: Preventing disease introduction on farms and detecting it early through surveillance.
+      details:
+        how_it_helps: Early detection keeps outbreaks small and shortens recovery.
+        trade_offs: [Requires constant discipline, Costs of facilities and testing]
+    - slug: recovery-planning
+      name: Recovery planning and exercises
+      summary: Deciding ahead of time how operations will be restored, in what order, and practising the plan.
+      details:
+        how_it_helps: Rehearsed recovery is faster and safer than improvised recovery, including recovery from ransomware.
+        trade_offs: [Staff time, Plans go stale without review]
+    - slug: supply-chain-visibility
+      name: Supply chain visibility and traceability
+      summary: Sharing timely information about inventories, shipments and lot codes between suppliers, carriers and customers.
+      details:
+        how_it_helps: Early warning gives time to reprioritise; traceability narrows recalls.
+        trade_offs: [Requires trust and data protection, Information alone does not create supply]

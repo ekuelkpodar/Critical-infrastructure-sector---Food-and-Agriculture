@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Intelligence Atlas — Applied Insight</title>
+<meta name="description" content="An open, educational web application for understanding, visualizing and protecting America's chemical critical infrastructure. State-level public data, defensive security and safety content, synthetic simulations.">
+<meta property="og:title" content="Chemical Intelligence Atlas">
+<meta property="og:description" content="Understanding, visualizing and protecting America's chemical critical infrastructure.">
+<meta property="og:image" content="https://ekuelkpodar.github.io/Critical-infrastructure-sector---Chemical/screenshots/overview.png">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f4f6f9; --surface: #ffffff; --surface-2: #edf1f6; --fg: #0f1b2d; --muted: #4d5b73; --line: #d6dde8;
+    --accent: #1757ac; --accent-soft: #e3eefc; --accent-fg: #ffffff; --nav: #0b1a30; --nav-fg: #d6dfec; --nav-muted: #93a3bd;
+    --positive: #04705a; --positive-soft: #dff5ee; --caution: #8a4b00; --caution-soft: #fdf0d3; --brand: #0f9d7a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a111e; --surface: #111a2b; --surface-2: #18243a; --fg: #e7edf6; --muted: #9dabc2; --line: #27354f;
+      --accent: #84b9f3; --accent-soft: #17305a; --accent-fg: #0a111e;
+      --positive: #5fd3b4; --positive-soft: #0d3b31; --caution: #f2c46b; --caution-soft: #3d2c08;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: var(--nav); color: #fff; padding: 28px 0 0; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  .brand span.logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--brand); font-weight: 700; }
+  .brand small { display: block; color: var(--nav-muted); font-weight: 400; font-size: 13px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; margin: 56px 0 16px; max-width: 17ch; text-wrap: balance; }
+  .hero p.lede { color: var(--nav-fg); font-size: 1.15rem; max-width: 62ch; margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+  .btn.primary { background: #84b9f3; color: #0a111e; } .btn.ghost { border-color: #36507a; color: #fff; }
+  .hero figure { margin: 0; border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid #27354f; border-bottom: 0; box-shadow: 0 -8px 40px rgba(0,0,0,.35); }
+  img { display: block; width: 100%; height: auto; }
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .sub { color: var(--muted); max-width: 70ch; margin: 0 0 32px; }
+  .notice { background: var(--caution-soft); color: var(--fg); border: 1px solid color-mix(in srgb, var(--caution) 35%, transparent); border-radius: 8px; padding: 14px 18px; margin: 28px 0 0; }
+  .notice strong { color: var(--caution); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .facts b { display: block; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .facts span { color: var(--muted); font-size: .9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .card p, .card ul { margin: 0; color: var(--muted); font-size: .94rem; }
+  .card ul { padding-left: 18px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 28px; }
+  .shots figure { margin: 0; }
+  .shots a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .shots figcaption { margin-top: 10px; font-size: .94rem; color: var(--muted); }
+  .shots figcaption b { color: var(--fg); }
+  .rules { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 28px; }
+  .rules li { counter-increment: r; padding-left: 44px; position: relative; }
+  .rules li::before { content: counter(r); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+  .rules b { display: block; }
+  .rules span { color: var(--muted); font-size: .94rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 600; } tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+  pre { background: var(--nav); color: #e7edf6; padding: 18px 20px; border-radius: 8px; overflow-x: auto; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0 0 16px; }
+  pre .c { color: #93a3bd; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+  .docs { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .docs a { display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; font-size: .93rem; }
+  footer { padding: 36px 0 56px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">Ci</span><div>Chemical Intelligence Atlas<small>Applied Insight · Sector 01 of 16</small></div></div>
+    <h1>Understanding, visualizing and protecting America's chemical critical infrastructure</h1>
+    <p class="lede">An open, educational web application about the U.S. Chemical Sector: what it makes, where the industry is concentrated, how it connects to the other fifteen critical infrastructure sectors, and how organisations keep it safe, secure and resilient.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical">View the source on GitHub</a>
+      <a class="btn ghost" href="#run">Run it locally</a>
+      <a class="btn ghost" href="#tour">Screenshot tour</a>
+    </div>
+    <figure><img src="screenshots/overview.png" width="1440" height="900" alt="The national overview page: indicator cards for establishments, change in establishments and value of shipments, each showing its year, geography, source and verification date."></figure>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <h2>What it is</h2>
+    <p class="sub">A full-stack application — a FastAPI service over PostgreSQL or SQLite, and a Next.js front end — with 36 connected modules, real public statistics and original educational content. It is built for students, engineers, defenders, researchers and policymakers.</p>
+    <ul class="facts">
+      <li><b>36</b><span>modules in 7 groups</span></li>
+      <li><b>9,352</b><span>dated observations from 8 public datasets</span></li>
+      <li><b>54</b><span>chemicals profiled</span></li>
+      <li><b>49</b><span>defensive controls (NIST CSF 2.0)</span></li>
+      <li><b>24</b><span>courses with quizzes</span></li>
+      <li><b>164</b><span>automated tests</span></li>
+    </ul>
+    <p class="notice"><strong>This page is a project overview, not a live demo.</strong> The Atlas needs its API and database, which GitHub Pages cannot host. Everything shown below is a screenshot of the real application running locally with the data committed in the repository; <a href="#run">three commands</a> start it on your machine.</p>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <h2>Screenshot tour</h2>
+    <p class="sub">Select any image to open it at full size.</p>
+    <div class="shots">
+      <figure><a href="screenshots/atlas.png"><img loading="lazy" src="screenshots/atlas.png" width="1440" height="900" alt="Geographic atlas: a choropleth map of the United States shaded by number of chemical manufacturing establishments per state, beside a top-ten ranking."></a><figcaption><b>Geographic atlas.</b> State-level statistics on a map, with a ranking and a full data table. State is the finest geography anywhere in the system.</figcaption></figure>
+      <figure><a href="screenshots/chemical.png"><img loading="lazy" src="screenshots/chemical.png" width="1440" height="900" alt="Encyclopedia page for ammonia with classification, applications, general hazard communication and a rotating 3D ball-and-stick model."></a><figcaption><b>Chemical encyclopedia.</b> Identifiers, uses and general hazard communication for 54 chemicals, with 3D structures from PubChem.</figcaption></figure>
+      <figure><a href="screenshots/graph.png"><img loading="lazy" src="screenshots/graph.png" width="1440" height="900" alt="Knowledge graph page with the guided path 'From natural gas to the dinner table' selected, listing natural gas, ammonia, urea, fertilizer and the food and agriculture sector."></a><figcaption><b>Knowledge graph.</b> 546 nodes and 2,625 relationships between categories and published records; each relationship records its source, evidence and confidence.</figcaption></figure>
+      <figure><a href="screenshots/supply-chain.png"><img loading="lazy" src="screenshots/supply-chain.png" width="1440" height="900" alt="Supply chain page: a flow diagram from resources such as natural gas and electricity through chemical manufacturing to end uses such as agriculture, water treatment and healthcare."></a><figcaption><b>Supply chain.</b> Industry categories only. Link widths are uniform because no flow quantities are loaded, and the page says so.</figcaption></figure>
+      <figure><a href="screenshots/cyber-defense.png"><img loading="lazy" src="screenshots/cyber-defense.png" width="1440" height="900" alt="Cyber defense library listing defensive controls grouped by NIST Cybersecurity Framework function."></a><figcaption><b>Cyber defense library.</b> Defensive controls for IT and operational technology, organised by the six NIST CSF 2.0 functions.</figcaption></figure>
+      <figure><a href="screenshots/process-safety.png"><img loading="lazy" src="screenshots/process-safety.png" width="1440" height="900" alt="Process safety page with diagrams explaining barrier thinking."></a><figcaption><b>Process safety.</b> Barrier models, bow-tie analysis and layers of protection, explained visually and without operational detail.</figcaption></figure>
+      <figure><a href="screenshots/simulation.png"><img loading="lazy" src="screenshots/simulation.png" width="1440" height="900" alt="Simulation laboratory: a Monte Carlo supply interruption model with assumption sliders, a result summary showing average service level and its percentile range, and a synthetic-data label."></a><figcaption><b>Simulation laboratory.</b> Four seeded models of fictional systems, with uncertainty bands, scenario comparison and sensitivity analysis of defensive levers.</figcaption></figure>
+      <figure><a href="screenshots/assessment.png"><img loading="lazy" src="screenshots/assessment.png" width="1440" height="900" alt="Security maturity self-assessment: practices rated from zero to five, a radar chart of thirteen domains and an improvement roadmap."></a><figcaption><b>Maturity self-assessment.</b> Private by design: thirteen domains, a radar profile and a roadmap. An educational tool, not a NIST certification.</figcaption></figure>
+      <figure><a href="screenshots/regulations.png"><img loading="lazy" src="screenshots/regulations.png" width="1440" height="900" alt="Regulatory library listing laws, regulations and standards with their legal status."></a><figcaption><b>Regulatory library.</b> Every entry carries a legal status and the date it was last verified.</figcaption></figure>
+      <figure><a href="screenshots/academy.png"><img loading="lazy" src="screenshots/academy.png" width="1440" height="900" alt="Learning academy showing a grid of courses with levels and durations."></a><figcaption><b>Learning academy.</b> 24 courses with lessons, quizzes and progress tracking; no account needed.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What is in it</h2>
+    <p class="sub">Seven groups of modules, all served from the same database and linked through the knowledge graph.</p>
+    <div class="grid">
+      <div class="card"><h3>Explore</h3><p>National overview, industry ecosystem, geographic atlas, knowledge graph, cross-sector dependencies.</p></div>
+      <div class="card"><h3>Industry</h3><p>NAICS 325 taxonomy, chemical encyclopedia, fertilizer and five other segments, generic facility types, organisations.</p></div>
+      <div class="card"><h3>Intelligence</h3><p>Supply chain, raw materials, production statistics, trade, economy, environmental reporting.</p></div>
+      <div class="card"><h3>Security and safety</h3><p>Industrial technology, cyber threat categories, defensive controls, physical security, process safety, incident case studies, regulations, emergency preparedness, resilience, self-assessment.</p></div>
+      <div class="card"><h3>Research and simulation</h3><p>Simulation laboratory, research index, emerging technologies.</p></div>
+      <div class="card"><h3>Learn</h3><p>Courses and quizzes, reports and shareable collections, a cited assistant that works without an API key.</p></div>
+      <div class="card"><h3>Data and administration</h3><p>Source registry, datasets, ingestion pipeline, review queue, roles, audit log.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Rules the system enforces</h2>
+    <p class="sub">The Atlas is a tool for education, industrial safety, defensive cybersecurity and resilience. These constraints are implemented on the server and covered by tests.</p>
+    <ol class="rules">
+      <li><b>No invented statistics</b><span>Every number is a dated observation from a named source. Missing data is shown as missing, never as zero or an estimate.</span></li>
+      <li><b>State is the finest geography</b><span>No facility locations, inventories, layouts, network details or security assessments of real sites.</span></li>
+      <li><b>Nothing is published automatically</b><span>New data waits in a review queue; only an administrator publishes it.</span></li>
+      <li><b>Private assessments stay private</b><span>Owner-only, and excluded from search, the graph, exports, sharing and the assistant.</span></li>
+      <li><b>Defensive and educational content only</b><span>No synthesis routes, exploit methods or procedures for causing harm.</span></li>
+      <li><b>Regulatory claims carry a status and a date</b><span>For example, CFATS is recorded as lapsed since 28 July 2023, with its verification date.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Data loaded today</h2>
+    <p class="sub">Snapshots are committed in the repository, so a fresh clone works offline. Indicators without verified data are labelled "not available" in the application.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Source</th><th scope="col">What is used</th><th scope="col">Observations</th></tr></thead>
+      <tbody>
+        <tr><td>U.S. Census Bureau — County Business Patterns</td><td>Establishments, employment and payroll by state and industry</td><td class="num">5,148</td></tr>
+        <tr><td>U.S. EPA — Toxics Release Inventory</td><td>State and national totals only; small cells suppressed</td><td class="num">2,360</td></tr>
+        <tr><td>U.S. Bureau of Labor Statistics</td><td>Producer price indexes and monthly employment</td><td class="num">1,063</td></tr>
+        <tr><td>FAO — FAOSTAT</td><td>Fertilizer production, trade and use by nutrient</td><td class="num">768</td></tr>
+        <tr><td>U.S. Census Bureau — Economic Census highlights</td><td>Establishments and value of shipments, 2017 and 2022</td><td class="num">11</td></tr>
+        <tr><td>U.S. EPA — Chemical Data Reporting</td><td>Number of chemicals reported per cycle</td><td class="num">2</td></tr>
+        <tr><td>NIH — PubChem</td><td>Identifiers, computed properties and structures</td><td>49 structures</td></tr>
+        <tr><td>OpenAlex</td><td>Research publications in eight themes</td><td>106 records</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin:16px 0 0">Not yet loaded: Census international trade values (needs a free API key), value added, capital expenditure, firm counts and production volumes.</p>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <h2>Run it locally</h2>
+    <p class="sub">Requirements: <a href="https://docs.astral.sh/uv/">uv</a>, Node 22 and pnpm. No configuration or API keys are needed.</p>
+<pre><code>git clone https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical.git
+cd Critical-infrastructure-sector---Chemical
+pnpm setup      <span class="c"># install, create the database, load seeds and data snapshots</span>
+pnpm dev:api    <span class="c"># terminal 1 — API on http://127.0.0.1:8000</span>
+pnpm dev:web    <span class="c"># terminal 2 — web app on http://localhost:3000</span></code></pre>
+    <h3 style="margin:32px 0 12px">Status</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>API tests on SQLite and on PostgreSQL 14</td><td>68 passed on each</td></tr>
+        <tr><td>Front-end unit tests</td><td>12 passed</td></tr>
+        <tr><td>End-to-end tests: every route, key flows, accessibility scan in both themes, mobile layout</td><td>84 passed</td></tr>
+        <tr><td>Continuous integration on GitHub Actions (clean runner, PostgreSQL 17)</td><td>Passing</td></tr>
+        <tr><td>Docker Compose stack</td><td>Written, not yet run</td></tr>
+        <tr><td>Expert review of safety, security and regulatory content</td><td>Not yet done</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin:16px 0 0">The full list of what is finished, unfinished and untested is in the <a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/IMPLEMENTATION_PLAN.md">implementation plan</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Documentation</h2>
+    <p class="sub">All documents live in the repository.</p>
+    <ul class="docs">
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical#readme">README</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/ARCHITECTURE.md">Architecture</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/METHODOLOGY.md">Methodology</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/DISCLOSURE_POLICY.md">Disclosure policy</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/DATA_SOURCES.md">Data sources</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/DATA_DICTIONARY.md">Data dictionary</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/SECURITY.md">Security</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/PRIVACY.md">Privacy</a></li>
+      <li><a href="https://github.com/ekuelkpodar/Critical-infrastructure-sector---Chemical/blob/main/docs/DESIGN_SYSTEM.md">Design system</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Chemical Intelligence Atlas · Applied Insight. Educational and research use; not legal, safety, security or compliance advice. Statistics are dated observations from the cited public sources — verify against the source before relying on a figure.</div>
+</footer>
+</body>
+</html>
