@@ -24,7 +24,8 @@ ALLOWED_OBSERVATION_ENTITIES = ("industry", "sector", "nutrient", "series", "dat
 FORBIDDEN_PUBLIC_FIELDS = frozenset({
     "latitude", "longitude", "lat", "lon", "lng", "coordinates", "street_address", "address",
     "facility_name", "facility_id", "trifd", "frs_id", "chemical_inventory", "inventory_quantity",
-    "farm_name", "farm_id", "premises_id", "operation_name", "producer_name", "herd_location", "fsis_establishment_number",
+    "farm_name", "farm_id", "premises_id", "operation_name", "producer_name", "operator_name", "herd_location", "herd_size", "flock_size",
+    "field_boundaries", "field_id", "parcel_id", "fsis_establishment_number", "registration_number",
     "storage_quantity", "security_posture", "vulnerability", "vulnerabilities", "network_diagram",
     "ip_address", "credentials", "password", "password_hash", "assessment_responses",
 })

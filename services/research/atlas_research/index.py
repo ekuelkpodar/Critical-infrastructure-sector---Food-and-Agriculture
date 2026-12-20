@@ -11,7 +11,7 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from sector_core import models as m
@@ -201,9 +201,17 @@ class SearchIndex:
 _cache: dict[str, object] = {"stamp": None, "index": None}
 
 
+def _published_counts(session: Session) -> tuple[int, ...]:
+    """How many records of each content type are currently public. Part of the cache stamp, so a record that stops
+    being published (by review, by an administrator or directly in the database) leaves the search index at once."""
+    return tuple(session.scalar(select(func.count()).select_from(ct.model).where(public_filter(ct.model))) or 0
+                 for ct in CONTENT_TYPES.values())
+
+
 def get_index(session: Session) -> SearchIndex:
-    """Cached index, rebuilt whenever content is re-seeded or a review decision changes what is public."""
-    stamp = session.scalar(select(m.AuditLog.id).where(m.AuditLog.action.in_(("seed.run", "review.approve", "review.reject"))).order_by(m.AuditLog.id.desc()).limit(1))
+    """Cached index, rebuilt whenever content is re-seeded or anything changes what is public."""
+    last = session.scalar(select(m.AuditLog.id).where(m.AuditLog.action.in_(("seed.run", "review.approve", "review.reject"))).order_by(m.AuditLog.id.desc()).limit(1))
+    stamp = (last, _published_counts(session))
     if _cache["index"] is None or _cache["stamp"] != stamp:
         _cache["index"] = SearchIndex(collect_documents(session))
         _cache["stamp"] = stamp

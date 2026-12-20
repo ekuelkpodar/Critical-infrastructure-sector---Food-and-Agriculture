@@ -8,28 +8,45 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 | Metric | Unit | Domain | Definition | Limitations | Observations loaded |
 |---|---|---|---|---|---|
-| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 1,716 |
-| **Change in establishments** (`establishment-growth`) | percent | economic | Percentage change in the number of establishments between two reference years of the same program. | Only valid within a single statistical program. | 2 |
-| **Change in value of shipments** (`value-of-shipments-growth`) | percent | economic | Percentage change in nominal value of shipments between two Economic Census years. | Not adjusted for price changes. | 1 |
-| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. | 1,835 |
-| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | Economic Census and County Business Patterns counts differ; never mix them in one trend. | 1,720 |
-| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 944 |
-| **Value of shipments** (`value-of-shipments`) | USD | economic | Net selling values, f.o.b. plant, of all products shipped plus miscellaneous receipts. | Nominal dollars; not adjusted for price changes. Includes duplication where one plant's output is another's input. | 4 |
-| **TRI on-site air releases** (`tri-air-releases`) | pounds | environmental | Fugitive plus stack air emissions reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI on-site surface water discharges** (`tri-water-releases`) | pounds | environmental | Discharges to streams or water bodies reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste disposed of or released** (`tri-waste-released`) | pounds | environmental | Quantity disposed of or otherwise released (section 8.1). | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste recycled** (`tri-waste-recycled`) | pounds | environmental | Quantity recycled on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste treated** (`tri-waste-treated`) | pounds | environmental | Quantity treated on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste used for energy recovery** (`tri-waste-energy-recovery`) | pounds | environmental | Quantity combusted for energy recovery on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI reporting facilities** (`tri-reporting-facilities`) | facilities | environmental | Number of distinct facilities with primary NAICS 325 that filed at least one TRI form for the reporting year. | Only facilities meeting TRI thresholds report. | 295 |
-| **TRI total on- and off-site releases** (`tri-total-releases`) | pounds | environmental | Total on-site and off-site disposal or other releases reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **Chemicals reported to CDR** (`cdr-chemicals-reported`) | chemicals | production | Number of chemical substances reported by manufacturers and importers in a Chemical Data Reporting cycle. | Not a count of all chemicals in commerce; reflects reporting thresholds and exemptions. | 2 |
-| **Fertilizer nutrient agricultural use** (`fertilizer-agricultural-use`) | tonnes of nutrient | production | Nutrients applied in agriculture, in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient production** (`fertilizer-production`) | tonnes of nutrient | production | Domestic production of fertilizer expressed as tonnes of nutrient (N, P2O5 or K2O). | May be estimated or imputed (see flag). | 192 |
-| **Export value** (`trade-exports-value`) | USD | trade | Total value of U.S. exports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
-| **Fertilizer nutrient exports** (`fertilizer-exports`) | tonnes of nutrient | trade | Export quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient imports** (`fertilizer-imports`) | tonnes of nutrient | trade | Import quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Import value (general imports)** (`trade-imports-value`) | USD | trade | Total value of U.S. general imports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
+| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 3,588 |
+| **Consumer price index** (`consumer-price-index`) | index | economic | CPI for All Urban Consumers (CPI-U), U.S. city average, 1982-84=100, not seasonally adjusted. | An index level, not a price; compare changes, not levels across categories. | 2,868 |
+| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. Neither covers self-employed farm operators. | 4,305 |
+| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | CBP excludes crop and animal production; never mix programs in one trend. | 3,588 |
+| **Farm cash receipts** (`farm-cash-receipts`) | USD | economic | Cash income received by farmers from marketing a commodity or group of commodities in a calendar year. | Nominal. Receipts are sales, attributed to the state where sold; not a measure of production volume or profit. | 28,009 |
+| **Farm production expenses** (`farm-production-expenses`) | USD | economic | Expenses of farm production by category (seed, fertilizer, pesticides, feed, fuel, labor, interest and others) and in total. | Nominal. Categories follow ERS definitions. | 19,905 |
+| **Farm share of the food dollar** (`food-dollar-farm-share`) | cents per domestic food dollar | economic | Cents of each domestic food dollar that farm establishments receive from sales of raw food commodities (the farm value). | Farm share is not farm profit; farms also buy inputs from other industries. | 893 |
+| **Farms (Census of Agriculture)** (`farm-operations`) | farms | economic | Number of farm operations: places from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year. | Not loaded in this database (requires a NASS API key). | none — shown as unavailable |
+| **Food dollar share by industry group** (`food-dollar-industry-share`) | cents per domestic food dollar | economic | Cents of each dollar spent on domestically produced food (or on one food account) that pay for value added by an industry group. | Model-based. Shares within an account sum to 100 subject to rounding. | 11,609 |
+| **Food dollar share by industry group and primary factor** (`food-dollar-factor-share`) | cents per domestic food dollar | economic | Cents of the food dollar paid to salaries and benefits, property income, output taxes or imported inputs within an industry group. | Model-based; top-level accounts only in the Atlas. Output taxes are net of subsidies, so they can be negative (ERS reports negative net output taxes for the crops industry group in many years). | 5,928 |
+| **Food dollar spending base** (`food-dollar-spending`) | USD | economic | Total, domestic and imported food (or alcohol) spending that the Food Dollar decomposes. | Nominal; model-consistent totals differ slightly from the Food Expenditure Series. | 342 |
+| **Food expenditure** (`food-expenditure`) | USD | economic | Spending on food by all purchasers, by channel (at home / away from home) and outlet type, without taxes and tips. | Nominal. | 261 |
+| **Government payments to farmers** (`farm-government-payments`) | USD | economic | Total direct federal government payments to farm operators and landlords. | Nominal; includes ad hoc and emergency programs, which vary sharply year to year. | 1,327 |
+| **Gross cash farm income** (`gross-cash-farm-income`) | USD | economic | Cash receipts from commodity sales, direct government payments and other farm-related cash income. | Nominal. | 1,327 |
+| **Market value of agricultural products sold** (`market-value-ag-products-sold`) | USD | economic | Gross market value before taxes and production expenses of all agricultural products sold or removed from the place. | Not loaded in this database (requires a NASS API key). | none — shown as unavailable |
+| **Marketing share of the food dollar** (`food-dollar-marketing-share`) | cents per domestic food dollar | economic | Cents of each domestic food dollar paid for everything after the farm gate: processing, transport, wholesale, retail, food service and other services. | Complement of the farm share. | 893 |
+| **Net cash farm income** (`net-cash-farm-income`) | USD | economic | Gross cash income minus cash expenses. | Nominal; can be negative. Forecast years are flagged. | 1,327 |
+| **Net farm income** (`net-farm-income`) | USD | economic | Gross farm income minus all production expenses, including non-cash items such as inventory change and capital consumption. | Nominal; can be negative. Forecast years are flagged. | 1,327 |
+| **Producer price index** (`producer-price-index`) | index | economic | Average change over time in selling prices received by domestic producers. | Index levels are not comparable across series with different base periods; compare changes. | 1,195 |
+| **Household food insecurity** (`food-insecurity-prevalence`) | percent of households | food_security | Share of households that were uncertain of having, or unable to acquire, enough food for all members at some time during the year because of insufficient money or other resources (low plus very low food security). | Survey estimate with sampling error; state values are three-year averages. | 76 |
+| **SNAP average benefit per person** (`snap-average-benefit`) | USD per person per month | food_security | Average monthly benefit per participant. | Nominal; temporary pandemic-era emergency allotments raised FY2020-FY2023 values. | 57 |
+| **SNAP participation (average monthly)** (`snap-participation`) | persons | food_security | Average monthly number of people receiving SNAP benefits in the fiscal year. | Fiscal years; subject to revision. | 57 |
+| **SNAP total benefits** (`snap-benefits`) | USD | food_security | Total value of SNAP benefits issued in the fiscal year. | Nominal. | 57 |
+| **SNAP total program cost** (`snap-total-cost`) | USD | food_security | Benefits plus the federal share of administrative and other program costs. | Nominal. | 57 |
+| **Very low food security** (`very-low-food-security-prevalence`) | percent of households | food_security | Share of households in which eating patterns of one or more members were disrupted and food intake reduced at times during the year because of limited resources. | As above. | 76 |
+| **Animals slaughtered or producing** (`producing-animals`) | head | production | Animals slaughtered for meat, dairy cows milked, or hens laying in the year. | Element differs by product: read the series label. | 448 |
+| **Area harvested** (`area-harvested`) | hectares | production | Area from which a crop is gathered. | Differs from area planted; double-cropped land counts twice. | 1,344 |
+| **Crop yield** (`crop-yield`) | kilograms per hectare | production | Production per unit of area harvested. | Ratio of FAO-harmonised figures. | 1,344 |
+| **Fertilizer agricultural use (nutrient)** (`fertilizer-agricultural-use`) | tonnes of nutrient | production | Nutrient used in agriculture. | Not apparent consumption. | 192 |
+| **Fertilizer production (nutrient)** (`fertilizer-production`) | tonnes of nutrient | production | Quantity of nutrient produced. | Nutrient tonnes, not product tonnes. | 192 |
+| **Land in farms** (`land-in-farms`) | acres | production | Acres operated by farms, including cropland, pasture and woodland. | Not loaded in this database (requires a NASS API key). | none — shown as unavailable |
+| **Livestock inventory** (`livestock-inventory`) | head | production | Number of live animals on hand (FAO 'stocks'). | Reference date follows the national source. | 320 |
+| **Production quantity** (`agricultural-production`) | tonnes | production | Quantity produced in the calendar year: harvested crops, meat (bone-in carcass weight), raw milk, eggs in shell, honey. | FAO item definitions; estimated or imputed years are flagged. | 1,856 |
+| **Agricultural export quantity** (`agricultural-export-quantity`) | tonnes | trade | Quantity exported. | Product weight as traded. | 578 |
+| **Agricultural export value** (`agricultural-export-value`) | USD | trade | Value of exports of an FAO agricultural item or aggregate. | Nominal; FAO definitions differ from USDA trade aggregates. | 646 |
+| **Agricultural import quantity** (`agricultural-import-quantity`) | tonnes | trade | Quantity imported. | Product weight as traded. | 578 |
+| **Agricultural import value** (`agricultural-import-value`) | USD | trade | Value of imports of an FAO agricultural item or aggregate. | Nominal; FAO definitions differ from USDA trade aggregates. | 646 |
+| **Fertilizer exports (nutrient)** (`fertilizer-exports`) | tonnes of nutrient | trade | Nutrient exported. | Nutrient tonnes. | 192 |
+| **Fertilizer imports (nutrient)** (`fertilizer-imports`) | tonnes of nutrient | trade | Nutrient imported. | Nutrient tonnes. | 192 |
 
 ## Controlled vocabularies
 
@@ -43,7 +60,7 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 ### `audit_logs`
 
-_19 rows after seeding._
+_22 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -71,7 +88,7 @@ _56 rows after seeding._
 
 ### `industry_relationships`
 
-Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _128 rows after seeding._
+Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _83 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -93,7 +110,7 @@ Sector- and industry-level relationships (cross-sector flows, value-chain links)
 
 ### `ingestion_jobs`
 
-_6 rows after seeding._
+_10 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -111,7 +128,7 @@ _6 rows after seeding._
 
 ### `metrics`
 
-_22 rows after seeding._
+_39 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -123,10 +140,11 @@ _22 rows after seeding._
 | domain | varchar(20) | no |  |
 | methodology | text | yes |  |
 | limitations | text | yes |  |
+| allows_negative | boolean | no |  |
 
 ### `research_publications`
 
-_106 rows after seeding._
+_121 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -164,7 +182,7 @@ _16 rows after seeding._
 
 ### `simulation_runs`
 
-_15 rows after seeding._
+_11 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -178,7 +196,7 @@ _15 rows after seeding._
 
 ### `sources`
 
-_76 rows after seeding._
+_158 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -239,7 +257,7 @@ _0 rows after seeding._
 
 ### `chemical_families`
 
-_21 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -259,7 +277,7 @@ _21 rows after seeding._
 
 ### `chemicals`
 
-_54 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -289,9 +307,31 @@ _54 rows after seeding._
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
+### `commodities`
+
+An agricultural commodity profile (a crop, a livestock species or product, an aquaculture species). Statistics for a commodity are *not* stored here: they live in statistical_observations under entity_type="commodity" and are linked through the identifiers kept in `extra` (FAOSTAT item names, ERS cash-receipt categories, food-dollar accounts, NAICS codes). _32 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| commodity_type | varchar(20) | no |  |
+| scientific_name | varchar(200) | yes |  |
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
 ### `datasets`
 
-_10 rows after seeding._
+_12 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -307,7 +347,27 @@ _10 rows after seeding._
 
 ### `facility_types`
 
-Generic, educational facility *types*. There is deliberately no table of real facilities. _14 rows after seeding._
+Generic, educational facility *types*. There is deliberately no table of real facilities. _18 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
+### `food_journeys`
+
+An educational farm-to-table journey: an ordered list of stages (in `extra["stages"]`). _8 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -327,7 +387,7 @@ Generic, educational facility *types*. There is deliberately no table of real fa
 
 ### `guidance_topics`
 
-_38 rows after seeding._
+_31 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -368,7 +428,7 @@ _0 rows after seeding._
 
 ### `incidents`
 
-_12 rows after seeding._
+_14 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -392,7 +452,7 @@ _12 rows after seeding._
 
 ### `industries`
 
-A node of an official statistical classification (NAICS). _55 rows after seeding._
+A node of an official statistical classification (NAICS). _28 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -409,7 +469,7 @@ A node of an official statistical classification (NAICS). _55 rows after seeding
 
 ### `industry_categories`
 
-Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, services...). _11 rows after seeding._
+Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, services...). _13 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -429,7 +489,7 @@ Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, se
 
 ### `knowledge_graph_nodes`
 
-_546 rows after seeding._
+_563 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -466,7 +526,7 @@ _24 rows after seeding._
 
 ### `materials`
 
-Raw materials and feedstock categories. _16 rows after seeding._
+Raw materials and feedstock categories. _18 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -506,7 +566,7 @@ _0 rows after seeding._
 
 ### `organizations`
 
-_69 rows after seeding._
+_37 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -564,7 +624,7 @@ _0 rows after seeding._
 
 ### `regulatory_documents`
 
-_20 rows after seeding._
+_33 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -622,7 +682,7 @@ _0 rows after seeding._
 
 ### `safety_controls`
 
-_15 rows after seeding._
+_19 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -677,7 +737,7 @@ _49 rows after seeding._
 
 ### `segments`
 
-Editorial industry segment profiles (fertilizers, petrochemicals, industrial gases...). _6 rows after seeding._
+Editorial industry segment profiles (fertilizers, petrochemicals, industrial gases...). _12 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -697,7 +757,7 @@ Editorial industry segment profiles (fertilizers, petrochemicals, industrial gas
 
 ### `simulation_models`
 
-_4 rows after seeding._
+_5 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -717,7 +777,7 @@ _4 rows after seeding._
 
 ### `technologies`
 
-_29 rows after seeding._
+_34 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -737,7 +797,7 @@ _29 rows after seeding._
 
 ### `threat_categories`
 
-_13 rows after seeding._
+_14 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -784,7 +844,7 @@ _0 rows after seeding._
 
 ### `chemical_identifiers`
 
-_152 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -796,7 +856,7 @@ _152 rows after seeding._
 
 ### `dataset_versions`
 
-An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _8 rows after seeding._
+An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _11 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -815,7 +875,7 @@ An immutable snapshot of a dataset. New retrievals add versions; they never over
 
 ### `incident_lessons`
 
-_36 rows after seeding._
+_43 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -828,7 +888,7 @@ _36 rows after seeding._
 
 ### `industry_classifications`
 
-Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _49 rows after seeding._
+Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _27 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -842,7 +902,7 @@ Crosswalk from an ecosystem category (or industry) to codes in official classifi
 
 ### `knowledge_graph_edges`
 
-_2,625 rows after seeding._
+_3,401 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -864,7 +924,7 @@ _2,625 rows after seeding._
 
 ### `learning_modules`
 
-_57 rows after seeding._
+_71 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -879,7 +939,7 @@ _57 rows after seeding._
 
 ### `quizzes`
 
-One multiple-choice question belonging to a course. _116 rows after seeding._
+One multiple-choice question belonging to a course. _120 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -893,7 +953,7 @@ One multiple-choice question belonging to a course. _116 rows after seeding._
 
 ### `regulatory_versions`
 
-_52 rows after seeding._
+_81 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -906,7 +966,7 @@ _52 rows after seeding._
 
 ### `statistical_observations`
 
-One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _9,352 rows after seeding._
+One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _97,600 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|

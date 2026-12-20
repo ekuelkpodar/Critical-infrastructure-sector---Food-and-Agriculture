@@ -6,13 +6,13 @@ import { downloadBlob, useChartTheme } from "./theme";
 /** Entity types are grouped into eight families; each family has a fixed colour slot AND a shape, so identity never rests on colour alone. */
 export const GRAPH_FAMILIES: { key: string; label: string; slot: number; shape: string; types: string[] }[] = [
   { key: "sector", label: "Sectors and industries", slot: 0, shape: "round-rectangle", types: ["CriticalInfrastructureSector", "Industry", "IndustrySubsector"] },
-  { key: "chemistry", label: "Chemicals and materials", slot: 2, shape: "ellipse", types: ["Chemical", "ChemicalFamily", "RawMaterial", "Product"] },
+  { key: "commodities", label: "Commodities and inputs", slot: 2, shape: "ellipse", types: ["AgriculturalCommodity", "RawMaterial", "Product", "Chemical", "ChemicalFamily"] },
   { key: "org", label: "Organizations and facility types", slot: 1, shape: "diamond", types: ["Organization", "FacilityType"] },
   { key: "tech", label: "Technology", slot: 6, shape: "hexagon", types: ["Technology"] },
   { key: "security", label: "Hazards and security controls", slot: 7, shape: "triangle", types: ["HazardCategory", "SecurityControl"] },
   { key: "safety", label: "Safety and incidents", slot: 3, shape: "pentagon", types: ["SafetyControl", "Incident"] },
   { key: "rules", label: "Regulations and standards", slot: 4, shape: "rectangle", types: ["Regulation", "Standard"] },
-  { key: "knowledge", label: "Learning, sources and datasets", slot: 5, shape: "barrel", types: ["LearningModule", "Source", "Dataset", "ResearchPublication"] },
+  { key: "knowledge", label: "Learning, journeys, sources and datasets", slot: 5, shape: "barrel", types: ["LearningModule", "FoodJourney", "Source", "Dataset", "ResearchPublication"] },
 ];
 export function familyOf(type: string) { return GRAPH_FAMILIES.find((f) => f.types.includes(type)) ?? GRAPH_FAMILIES[7]; }
 

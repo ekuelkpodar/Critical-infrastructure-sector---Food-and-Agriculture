@@ -2,11 +2,12 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Every navigation entry plus representative detail pages: each must render a heading and no error state.
-const ROUTES = ["/", "/overview", "/ecosystem", "/atlas", "/graph", "/cross-sector", "/industries", "/chemicals", "/fertilizer", "/segments/petrochemicals", "/segments/industrial-gases",
-  "/segments/specialty-chemicals", "/segments/pharmaceutical-chemicals", "/segments/polymers-materials", "/facilities", "/organizations", "/supply-chain", "/raw-materials", "/statistics", "/trade", "/economy",
-  "/environment", "/technology", "/cyber", "/cyber-defense", "/physical-security", "/process-safety", "/incidents", "/regulations", "/emergency", "/resilience", "/simulation", "/research",
-  "/emerging-tech", "/academy", "/reports", "/data", "/assistant", "/assessment", "/account", "/admin", "/search?q=ammonia", "/browse/security",
-  "/industries/3253", "/chemicals/ammonia", "/regulations/cfats", "/cyber-defense/network-segmentation", "/incidents/bp-texas-city-2005", "/process-safety/pha", "/academy/introduction-to-critical-infrastructure"];
+const ROUTES = ["/", "/overview", "/ecosystem", "/journeys", "/atlas", "/graph", "/cross-sector", "/industries", "/crops", "/livestock", "/inputs", "/segments",
+  "/segments/food-wholesale-distribution", "/segments/grocery-retail", "/facilities", "/organizations", "/supply-chain", "/food-dollar", "/statistics", "/trade", "/economy",
+  "/food-security", "/environment", "/technology", "/cyber", "/cyber-defense", "/physical-security", "/food-safety", "/incidents", "/regulations", "/emergency", "/resilience",
+  "/simulation", "/research", "/emerging-tech", "/academy", "/reports", "/data", "/assistant", "/assessment", "/account", "/admin", "/search?q=corn", "/browse/security",
+  "/industries/311", "/crops/corn", "/livestock/dairy-milk", "/inputs/nitrogen-fertilizer", "/journeys/bread-wheat-to-loaf", "/regulations/fsma-food-traceability",
+  "/cyber-defense/network-segmentation", "/incidents/hpai-2022-present", "/food-safety/haccp", "/academy/introduction-to-food-and-agriculture"];
 
 for (const route of ROUTES) {
   test(`renders ${route}`, async ({ page }) => {
@@ -22,11 +23,11 @@ for (const route of ROUTES) {
 }
 
 test("unknown records show a not-found page, not an error", async ({ page }) => {
-  await page.goto("/chemicals/not-a-real-chemical");
+  await page.goto("/crops/not-a-real-crop");
   await expect(page.getByText(/not found|could not be found|doesn’t exist|does not exist/i).first()).toBeVisible();
 });
 
-for (const route of ["/overview", "/chemicals/ammonia", "/cyber-defense", "/regulations/cfats", "/assessment", "/academy/introduction-to-critical-infrastructure", "/data", "/atlas"]) {
+for (const route of ["/overview", "/crops/corn", "/journeys/bread-wheat-to-loaf", "/food-dollar", "/cyber-defense", "/assessment", "/data", "/atlas"]) {
   for (const theme of ["light", "dark"] as const) {
     test(`no serious accessibility violations on ${route} (${theme})`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("atlas.theme", t), theme);

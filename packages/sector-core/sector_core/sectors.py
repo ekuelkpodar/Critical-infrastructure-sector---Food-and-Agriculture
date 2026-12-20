@@ -59,8 +59,10 @@ FOOD_AND_AGRICULTURE = SectorConfig(
     classification_roots=("111", "112", "115", "311", "312"),
     description=(
         "The Food and Agriculture Sector grows, raises, processes, distributes and serves the food Americans eat. "
-        "CISA describes it as almost entirely under private ownership, made up of an estimated 2.1 million farms, "
-        "935,000 restaurants and more than 200,000 registered food manufacturing, processing and storage facilities. "
+        "CISA describes it as almost entirely privately owned and composed of an estimated 1.9 million farms, over "
+        "700,000 restaurants and more than 220,000 registered facilities in food manufacturing, processing and storage, "
+        "with agriculture, food and related industries at 5.6% of U.S. GDP and 10.4% of U.S. employment "
+        "(CISA sector page, verified 20 December 2026). "
         "Its statistical footprint spans crop and animal production (NAICS 111-112), support activities (115), food and "
         "beverage manufacturing (311-312), and wholesale, retail and food service activities classified elsewhere. "
         "USDA and HHS (through FDA) share the Sector Risk Management Agency role."

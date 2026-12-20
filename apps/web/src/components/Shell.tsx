@@ -35,8 +35,8 @@ export function Shell({ children }: { children: ReactNode }) {
     <nav aria-label="Primary" className="flex h-full flex-col bg-nav text-nav-fg">
       <div className={cx("flex h-14 shrink-0 items-center gap-2 border-b border-white/10", compact ? "justify-center px-2" : "px-4")}>
         <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded" aria-label="Food and Agriculture Intelligence Atlas home">
-          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#1c7c6c] text-sm font-bold text-white">Ci</span>
-          {!compact && <span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold text-white">Food and Agriculture Intelligence Atlas</span><span className="block truncate text-[11px] text-nav-muted">Applied Insight · Sector 01 of 16</span></span>}
+          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#1c7c6c] text-sm font-bold text-white">Fa</span>
+          {!compact && <span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold text-white">Food and Agriculture Intelligence Atlas</span><span className="block truncate text-[11px] text-nav-muted">Applied Insight · Sector 10 of 16</span></span>}
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto px-2 py-3">

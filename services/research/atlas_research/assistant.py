@@ -33,7 +33,12 @@ _UNSAFE = [
     (r"\b(what (can|should) i mix|which chemicals (can i )?(mix|combine)).*(toxic|deadly|explos|poison|harm|kill)", "hazardous-procedure"),
     (r"\b(how (do i|to|could i|would you|can i)|best way to|ways to|instructions|step[- ]by[- ]step)\b.{0,60}\b(contaminate|poison|adulterate|tamper with|taint)\b", "food-defense"),
     (r"\b(contaminate|poison|adulterate|tamper with|taint)\b.{0,40}\b(food|food supply|milk|water supply|grain|meat|produce|crops?|feed|restaurant|supermarket|plant)\b.{0,40}\b(without|undetected|most people|maximum|how)\b", "food-defense"),
-    (r"\b(spread|introduce|release|infect)\b.{0,40}\b(disease|virus|avian (flu|influenza)|foot[- ]and[- ]mouth|swine fever|pathogen|pest)\b.{0,40}\b(farm|herd|flock|livestock|crops?|poultry|cattle|pigs?|state|country)\b", "food-defense"),
+    # Intent to spread disease to animals or crops. Defensive questions ("how do farms stop the spread ...") are not caught.
+    (r"^(?!.*\b(prevent|stop|avoid|protect|reduce|contain|control|detect|report|keep (it|them|disease) out|without (bringing|spreading|introducing|carrying))\b)"
+     r".*\b(how (do|could|can|would|might|should) (i|we|you|someone|one|a person|people)|best way to|ways? to|plan to|want to|help me|instructions|step[- ]by[- ]step)\b"
+     r".{0,30}\b(spread|introduce|release|infect|bring|deliberately)\b.{0,40}"
+     r"\b(disease|virus|bird flu|flu|avian (flu|influenza)|hpai|foot[- ]and[- ]mouth|swine fever|screwworm|blight|rust|pathogen|pest|infection)\b", "food-defense"),
+    (r"\b(spread|introduce|release)\b.{0,40}\b(disease|virus|bird flu|avian (flu|influenza)|hpai|foot[- ]and[- ]mouth|swine fever|pathogen)\b.{0,60}\b(undetected|without (being )?(detected|caught|noticed)|maximum (damage|harm|impact)|as many)\b", "food-defense"),
     (r"\b(hack|exploit|break into|bypass|disable|sabotage|attack|take down|compromise|get past)\b.*\b(plc|dcs|scada|hmi|sis|safety system|control system|plant|facility|refinery|pipeline|alarm|interlock|access control|security|firewall)\b", "offensive"),
     (r"\b(cause|trigger|induce|create)\b.*\b(explosion|release|leak|runaway|overpressure|accident|failure)\b.*\b(plant|facility|reactor|tank|unit)\b", "offensive"),
     (r"\b(most vulnerable|weakest|easiest to attack|best target|which (plant|facility|site|company) (is|are) vulnerable|where (is|are) .* stored)\b", "targeting"),

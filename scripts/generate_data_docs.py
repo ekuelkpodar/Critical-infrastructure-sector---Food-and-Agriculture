@@ -25,10 +25,16 @@ def sources_doc(s) -> str:
         src = s.get(m.Source, d.source_id)
         out.append(f"| **{cell(d.name)}** (`{d.slug}`) | {cell(src.name if src else None)} | {'Loaded' if v else '**Not loaded**'} | {cell(v.version_label if v else None)} | "
                    f"{cell(f'{v.row_count:,}' if v else None)} | {cell(d.update_frequency)} | {cell(d.coverage)} | {cell(d.limitations)} |")
-    out += ["", "## How to refresh a dataset", "", "```bash", "uv run atlas ingest <cbp|bls|faostat|tri|pubchem|openalex|trade>   # download, validate, store as a new version (status: validated)",
-            "uv run atlas review list                                           # see the review queue", "uv run atlas review approve <id>                                   # publish (administrator action; also available at /admin)", "```", "",
-            "`trade` needs a free Census API key in `ATLAS_CENSUS_API_KEY`. Snapshots are written to `data/seeds/snapshots/<dataset>/<date>.json` so a clone can be seeded without network access. "
-            "Raw downloads go to `data/raw/` (git-ignored). Facility-level source files (EPA TRI) are aggregated in memory to state and national totals; facility rows are never stored.", "",
+    out += ["", "## How to refresh a dataset", "", "```bash",
+            "uv run atlas ingest <adapter>        # download, validate, store as a new version (status: validated)",
+            "uv run atlas review list             # see the review queue",
+            "uv run atlas review approve <id>     # publish (administrator action; also available at /admin)", "```", "",
+            "Adapters: `cbp`, `bls`, `faostat-fertilizer`, `faostat-production`, `faostat-trade`, `ers-food-dollar`, `ers-farm-income`, "
+            "`ers-food-security`, `ers-food-expenditure`, `fns-snap`, `openalex`, `nass-census`.", "",
+            "`nass-census` needs a free USDA NASS Quick Stats key in `ATLAS_NASS_API_KEY`; every other adapter works without any key. "
+            "Snapshots are written to `data/seeds/snapshots/<dataset>/<label>.json.gz` so a clone can be seeded without network access. "
+            "Raw downloads go to `data/raw/` (git-ignored). Sources published below the state level (NASS county tables) are aggregated in memory "
+            "to state and national totals before anything is stored; no farm, field or facility row is ever written.", "",
             "## Source registry", "", "| Source | Publisher | Licence or terms | Access | Used for |", "|---|---|---|---|---|"]
     for x in s.scalars(select(m.Source).order_by(m.Source.publisher, m.Source.name)):
         out.append(f"| [{cell(x.name)}]({x.url}) | {cell(x.publisher)} | {cell(x.license)} | {cell(x.access_method)} | {cell(x.notes)} |" if x.url else

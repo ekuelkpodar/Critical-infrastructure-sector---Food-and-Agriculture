@@ -52,7 +52,7 @@ export default async function Journey({ params }: P) {
                         <>
                           <dd className="num mt-0.5 text-lg font-semibold">{formatValue(x.observation.value, x.observation.unit)} <span className="text-xs font-normal text-muted">{x.observation.unit !== "USD" ? x.observation.unit : ""}</span></dd>
                           <dd className="text-xs text-muted">{formatPeriod(x.observation.period, x.observation.period_type)} · {x.observation.source.publisher}</dd>
-                          <details className="mt-1 text-xs"><summary className="cursor-pointer text-accent">Definition and source</summary><div className="mt-2"><ProvenanceDetails o={x.observation} /></div></details>
+                          <dd><details className="mt-1 text-xs"><summary className="cursor-pointer text-accent">Definition and source</summary><div className="mt-2"><ProvenanceDetails o={x.observation} /></div></details></dd>
                         </>
                       ) : <dd className="mt-0.5 text-sm text-muted">— Not available in the loaded data</dd>}
                     </div>

@@ -87,14 +87,14 @@ def test_guest_scoring_is_stateless(client):
 
 def test_collections_only_accept_public_paths(app, client):
     c, h = register(app, "share@atlas-tests.org")
-    for bad in ("/assessment", "/admin", "/account", "/api/v1/admin/users", "https://evil.example/x", "//evil.example", "/chemicals/../admin", "javascript:alert(1)"):
+    for bad in ("/assessment", "/admin", "/account", "/api/v1/admin/users", "https://evil.example/x", "//evil.example", "/crops/../admin", "javascript:alert(1)"):
         r = c.post(V + "/collections", headers=h, json={"title": "x", "items": [{"path": bad, "title": "bad"}]})
         assert r.status_code == 422, bad
-    ok = c.post(V + "/collections", headers=h, json={"title": "Fertilizer brief", "items": [{"path": "/chemicals/ammonia", "title": "Ammonia", "note": "start here"}, {"path": "/atlas?metric=establishments", "title": "Map"}]})
+    ok = c.post(V + "/collections", headers=h, json={"title": "Bread brief", "items": [{"path": "/crops/wheat", "title": "Wheat", "note": "start here"}, {"path": "/atlas?metric=establishments", "title": "Map"}]})
     assert ok.status_code == 200
     token = ok.json()["token"]
     public = client.get(f"{V}/collections/{token}")
-    assert public.status_code == 200 and [i["path"] for i in public.json()["items"]] == ["/chemicals/ammonia", "/atlas?metric=establishments"]
+    assert public.status_code == 200 and [i["path"] for i in public.json()["items"]] == ["/crops/wheat", "/atlas?metric=establishments"]
     assert "share@atlas-tests.org" not in public.text            # the owner's e-mail is not disclosed by the share link
     assert client.delete(f"{V}/collections/{token}").status_code == 401
     assert c.delete(f"{V}/collections/{token}", headers=h).status_code == 200
@@ -106,14 +106,14 @@ def test_fresh_ingest_waits_for_review_and_only_an_administrator_publishes(app, 
     admin, ah = register(app, "admin@atlas-tests.org")            # bootstrap administrator (ATLAS_BOOTSTRAP_ADMIN_EMAIL)
     assert admin.get(V + "/auth/me").json()["role"] == "administrator"
     with session_scope() as s:
-        base = s.scalar(select(m.DatasetVersion).join(m.Dataset).where(m.Dataset.slug == "bls-chemical-series"))
+        base = s.scalar(select(m.DatasetVersion).join(m.Dataset).where(m.Dataset.slug == "bls-food-series"))
         ds = s.get(m.Dataset, base.dataset_id)
         snap = Snapshot(dataset=ds.slug, adapter="bls", version_label="2099-01-01-test", retrieved_at="2099-01-01", source_urls=["https://example.test/x"],
-                        records=[ObservationRecord(metric="producer-price-index", entity_type="industry", entity_key="naics:325", period="2099-01", period_type="month", value=999.0,
+                        records=[ObservationRecord(metric="producer-price-index", entity_type="industry", entity_key="naics:311", period="2099-01", period_type="month", value=999.0,
                                                   unit=s.scalar(select(m.Metric.unit).where(m.Metric.slug == "producer-price-index")))])
         version = load_snapshot(s, snap, publish=False)
         assert version is not None and version.status == "validated"
-    seen = client.get(V + "/observations?metric=producer-price-index&entity=naics:325&limit=5000").json()
+    seen = client.get(V + "/observations?metric=producer-price-index&entity=naics:311&limit=5000").json()
     assert "2099-01" not in {r["period"] for r in seen["rows"]}, "unreviewed data must not be public"
 
     item = next(i for i in admin.get(V + "/admin/review").json()["items"] if i["state"] == "pending")
@@ -122,7 +122,7 @@ def test_fresh_ingest_waits_for_review_and_only_an_administrator_publishes(app, 
     assert admin.put(f"{V}/admin/users/{uid}/role", headers=ah, json={"role": "reviewer"}).status_code == 200
     assert reviewer.post(f"{V}/admin/review/{item['id']}", headers=rh, json={"approve": True}).status_code == 403
     assert admin.post(f"{V}/admin/review/{item['id']}", headers=ah, json={"approve": True, "notes": "test"}).status_code == 200
-    seen = client.get(V + "/observations?metric=producer-price-index&entity=naics:325&limit=5000").json()
+    seen = client.get(V + "/observations?metric=producer-price-index&entity=naics:311&limit=5000").json()
     assert "2099-01" in {r["period"] for r in seen["rows"]}
     # A refresh never overwrites history: the earlier version and its observations are still stored and published,
     # and the public API serves one vintage at a time (the latest published version) rather than mixing them.
@@ -135,7 +135,7 @@ def test_fresh_ingest_waits_for_review_and_only_an_administrator_publishes(app, 
         new.status, new.classification = "archived", "rejected"
         for o in s.scalars(select(m.StatisticalObservation).where(m.StatisticalObservation.dataset_version_id == new.id)):
             o.status, o.classification = "archived", "rejected"
-    after = client.get(V + "/observations?metric=producer-price-index&entity=naics:325&limit=5000").json()
+    after = client.get(V + "/observations?metric=producer-price-index&entity=naics:311&limit=5000").json()
     assert "2099-01" not in {r["period"] for r in after["rows"]} and len(after["rows"]) > 1
     actions = [a["action"] for a in admin.get(V + "/admin/audit?limit=200").json()["items"]]
     assert any("review" in a for a in actions) and any("role" in a for a in actions)
@@ -144,7 +144,7 @@ def test_fresh_ingest_waits_for_review_and_only_an_administrator_publishes(app, 
 def test_account_deletion_removes_personal_data(app):
     c, h = register(app, "gone@atlas-tests.org", "organization_assessment_user")
     c.post(V + "/assessments", headers=h, json={"title": "mine", "responses": []})
-    token = c.post(V + "/collections", headers=h, json={"title": "my notes", "items": [{"path": "/chemicals/ammonia", "title": "Ammonia"}]}).json()["token"]
+    token = c.post(V + "/collections", headers=h, json={"title": "my notes", "items": [{"path": "/crops/wheat", "title": "Wheat"}]}).json()["token"]
     assert c.delete(V + "/me", headers=h).status_code == 200
     with session_scope() as s:
         assert s.scalar(select(m.UserProfile).where(m.UserProfile.email == "gone@atlas-tests.org")) is None

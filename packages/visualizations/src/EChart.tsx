@@ -71,7 +71,7 @@ export function EChart({ option, title, description, height = 320, table, source
       `<rect width="100%" height="100%" fill="${theme.surface}"/>` +
       `<text x="12" y="22" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="${theme.fg}">${esc(title)}</text>` +
       `<g transform="translate(0,30)">${inner}</g>` +
-      `<text x="12" y="${h + extra - 8}" font-family="system-ui,sans-serif" font-size="10" fill="${theme.muted}">${esc(source ? `Source: ${source}. ` : "")}Chemical Intelligence Atlas · Applied Insight</text></svg>`;
+      `<text x="12" y="${h + extra - 8}" font-family="system-ui,sans-serif" font-size="10" fill="${theme.muted}">${esc(source ? `Source: ${source}. ` : "")}Food and Agriculture Intelligence Atlas · Applied Insight</text></svg>`;
   }
   function saveSvg() { downloadBlob(`${fileBase}.svg`, new Blob([svgWithCaption()], { type: "image/svg+xml" })); }
   function savePng() {

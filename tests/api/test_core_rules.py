@@ -46,6 +46,23 @@ def test_roles_are_capabilities_not_a_simple_ladder():
     assert not pub.has_role("made-up", "public")
 
 
+def test_allows_negative_is_required_for_negative_values(seeded):
+    """Net farm income and net output taxes can be negative; everything else must not be."""
+    from atlas_ingestion.core import ObservationRecord, validate_records
+    from sector_core.db import session_scope
+    neg_allowed = ObservationRecord(metric="net-farm-income", entity_type="sector", entity_key="farm-sector:all", period="2023", value=-1000.0, unit="USD")
+    neg_refused = ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:311", period="2023", value=-1.0, unit="establishments")
+    with session_scope() as s:
+        valid, report = validate_records(s, [neg_allowed, neg_refused])
+    assert len(valid) == 1 and valid[0].metric == "net-farm-income", report
+
+
+def test_no_farm_or_facility_field_is_ever_disclosable():
+    for field in ("latitude", "longitude", "address", "farm_name", "operator_name", "herd_size", "field_boundaries"):
+        assert field in disclosure.FORBIDDEN_PUBLIC_FIELDS, field
+    assert disclosure.find_forbidden({"rows": [{"herd_size": 100}]})
+
+
 def test_minimum_cell_size_and_geography():
     assert not disclosure.cell_is_disclosable(None)
     assert not disclosure.cell_is_disclosable(2)
@@ -65,14 +82,14 @@ def test_scrub_removes_forbidden_fields_recursively():
 def test_observation_record_rejects_non_finite_values():
     from atlas_ingestion.core import ObservationRecord
     with pytest.raises(ValueError):
-        ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:325", period="2023", value=float("nan"), unit="establishments")
-    assert ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:325", period="2023", value=None, unit="establishments").value is None
+        ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:311", period="2023", value=float("nan"), unit="establishments")
+    assert ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:311", period="2023", value=None, unit="establishments").value is None
 
 
 def test_validation_rejects_unknown_metric_and_fine_geography(seeded):
     from atlas_ingestion.core import ObservationRecord, validate_records
     from sector_core.db import session_scope
-    good = ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:325", period="2023", value=10, unit="establishments")
+    good = ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:311", period="2023", value=10, unit="establishments")
     unknown = good.model_copy(update={"metric": "not-a-metric"})
     county = good.model_copy(update={"region_code": "48201"})          # a county FIPS: finer than the platform publishes
     facility = good.model_copy(update={"entity_type": "facility", "entity_key": "site-1"})
