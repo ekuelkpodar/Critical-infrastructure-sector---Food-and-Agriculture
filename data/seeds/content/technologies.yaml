@@ -1,0 +1,1293 @@
+# Food and Agriculture Intelligence Atlas (Sector 10) — technologies.
+# Defensive, educational content. No statistics, incident specifics or facility names are asserted here.
+table: technologies
+sources:
+- slug: faa-uas
+  name: Unmanned Aircraft Systems (UAS)
+  publisher: Federal Aviation Administration
+  url: https://www.faa.gov/uas
+  license: U.S. Government work (public domain)
+  access_method: manual
+- slug: gs1-standards
+  name: GS1 standards
+  publisher: GS1
+  url: https://www.gs1.org/standards
+  license: Website terms
+  access_method: manual
+- slug: pci-dss
+  name: PCI Data Security Standard
+  publisher: PCI Security Standards Council
+  url: https://www.pcisecuritystandards.org/
+  license: Website terms
+  access_method: manual
+items:
+- slug: gnss-auto-guidance
+  name: GNSS auto-guidance and auto-steer
+  category: Precision agriculture
+  summary: Auto-guidance uses satellite positioning (GNSS, such as GPS) and correction signals to steer tractors, sprayers and harvesters along planned paths. It reduces overlap and operator fatigue and underpins most other precision agriculture tools.
+  details:
+    layer: ot
+    what_it_does: Receives satellite positioning signals, often improved by a correction service, and drives the machine's steering so that it follows planned lines across a field. Guidance records also feed mapping, planting and application records.
+    why_it_matters: Accurate, repeatable passes reduce overlapping seed, fertilizer and crop protection applications, allow controlled traffic and work in low visibility, and make field records more reliable. Many farms now depend on positioning for daily fieldwork.
+    role_in_manufacturing: 'In farming this is the positioning backbone of field operations: planting, spraying, side-dressing, strip-till and harvest are all planned and recorded against GNSS coordinates.'
+    related_systems:
+    - Satellite positioning receivers and correction services
+    - In-cab displays and machine controllers
+    - Variable-rate application and section control
+    - Yield monitors and farm management information systems
+    - Telematics that report machine location
+    safety_considerations: Loss or degradation of positioning can cause machines to drift from planned paths, so operators must be able to recognise degraded guidance and take manual control. Steering systems must never be relied on in place of an attentive operator around people, ditches, power lines and public roads.
+    defensive_practices:
+    - Train operators to recognise loss-of-fix and degraded-accuracy warnings and to switch to manual steering
+    - Keep receiver and display firmware updated from the manufacturer through authenticated channels
+    - Record which correction services each machine uses and how they are authenticated
+    - Plan fieldwork that can continue at reduced precision if positioning is unavailable
+    - Report suspected interference to the appropriate authorities
+    standards_and_resources:
+    - CISA positioning, navigation and timing (PNT) resilience resources
+    - ISO 11783 (ISOBUS) for tractor–implement communication
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - gnss-pnt
+  - nist-csf-2
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - technology:variable-rate-application
+  - technology:yield-monitoring
+  - technology:autonomous-farm-equipment
+  - ASSOCIATED_WITH threat:gnss-disruption
+  - PROTECTED_BY control:gnss-resilience
+  - PROTECTED_BY control:manual-operations-fallback
+  - sector:communications
+  last_verified: &id001 2026-12-20
+- slug: variable-rate-application
+  name: Variable-rate application (VRA)
+  category: Precision agriculture
+  summary: Variable-rate application changes how much seed, fertilizer, lime or crop protection product is applied as a machine moves, following a prescription map or live sensor readings. It aims to put inputs where the crop can use them.
+  details:
+    layer: ot
+    what_it_does: Reads a prescription map or sensor reading for the machine's current position and adjusts rates on planters, spreaders and sprayers, often together with section or nozzle control that switches off over areas already covered.
+    why_it_matters: Fields are not uniform. Matching rates to soil, yield history and crop condition can improve input efficiency, reduce losses to the environment and support nutrient stewardship programmes.
+    role_in_manufacturing: 'Connects agronomic planning in the office with execution in the field: agronomists create prescriptions in software, and machine controllers carry them out and log what was actually applied.'
+    related_systems:
+    - Prescription-writing software and farm management information systems
+    - GNSS auto-guidance
+    - Rate controllers, section control and ISOBUS task controllers
+    - Soil sampling and laboratory results
+    - Satellite and drone imagery
+    safety_considerations: A wrong or altered prescription can over- or under-apply fertilizer or crop protection products, with consequences for crop, environment, label compliance and worker exposure. Applicators must follow product labels regardless of what a prescription says.
+    defensive_practices:
+    - Check prescriptions for plausible rates before loading them into machines
+    - Restrict who can create and edit prescriptions and keep a change history
+    - Transfer prescription files through trusted, authenticated channels
+    - Compare as-applied records with prescriptions after each job
+    - Keep label rate limits as an independent check on any automated rate
+    standards_and_resources:
+    - ISO 11783 (ISOBUS) task controller
+    - EPA pesticide label requirements
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - epa-pesticides
+  - nist-csf-2
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - technology:gnss-auto-guidance
+  - technology:farm-management-information-systems
+  - material:nitrogen-fertilizer
+  - material:crop-protection-products
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  - PROTECTED_BY control:precision-ag-data-governance
+  - safety:pesticide-residue-management
+  - regulation:fifra
+  last_verified: *id001
+- slug: yield-monitoring
+  name: Yield monitoring and mapping
+  category: Precision agriculture
+  summary: Yield monitors on combines measure grain flow and moisture as the crop is harvested and tie each reading to a position, producing a yield map. The maps help farmers understand how productivity varies across fields and years.
+  details:
+    layer: ot
+    what_it_does: Uses flow and moisture sensors in the combine together with GNSS position to estimate yield continuously and record it as georeferenced data that can be cleaned, calibrated and mapped.
+    why_it_matters: Yield maps are one of the main records farmers use to evaluate hybrids and varieties, management zones, drainage and input decisions. They also feed crop insurance, landlord and marketing conversations.
+    role_in_manufacturing: Closes the loop of the growing season by measuring what each part of a field produced, which shapes the next season's prescriptions and purchasing.
+    related_systems:
+    - Combine displays and sensors
+    - GNSS auto-guidance
+    - Farm management information systems and cloud agronomy platforms
+    - Grain carts, scales and elevator delivery tickets used for calibration
+    safety_considerations: Yield data is not itself safety critical, but calibration and sensor cleaning are done on large machines; follow lockout and manufacturer procedures when servicing combine components.
+    defensive_practices:
+    - Back up yield data off the machine and off the cloud service at the end of each harvest
+    - Control which advisers and service providers may access yield data, and review sharing settings
+    - Validate yield data against scale tickets to catch errors or tampering
+    - Keep firmware on displays current from authenticated sources
+    standards_and_resources:
+    - Ag Data Transparent core principles for agricultural data (American Farm Bureau Federation and partners)
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - nist-csf-2
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - technology:gnss-auto-guidance
+  - technology:farm-management-information-systems
+  - commodity:corn
+  - commodity:soybeans
+  - commodity:wheat
+  - PROTECTED_BY control:precision-ag-data-governance
+  - PROTECTED_BY control:offline-backups
+  last_verified: *id001
+- slug: farm-management-information-systems
+  name: Farm management information systems (FMIS)
+  category: Precision agriculture
+  summary: 'Farm management information systems are software used to plan, record and analyse farm operations: fields, crops, inputs, labour, equipment, animals, finances and compliance records. They are the farm''s system of record.'
+  details:
+    layer: enterprise_it
+    what_it_does: Stores field boundaries, planting and application records, input inventories, machine data, work orders and financial information, and turns them into plans, reports and compliance records.
+    why_it_matters: Records drive agronomic decisions, input purchasing, crop insurance and programme reporting, food-safety audits, and conversations with lenders, landlords and buyers. Losing them, or having them altered, disrupts the farm's business.
+    role_in_manufacturing: Acts as the planning and record-keeping hub of a farm, connecting machines in the field with advisers, input suppliers, grain buyers and accountants.
+    related_systems:
+    - Machine displays and telematics
+    - Cloud agriculture platforms
+    - Accounting and payroll software
+    - Input dealer and agronomy service portals
+    - Produce-safety and traceability records
+    safety_considerations: Application and treatment records may be needed for worker protection, re-entry intervals, withdrawal times and pre-harvest intervals. Their accuracy therefore has food-safety and worker-safety implications.
+    defensive_practices:
+    - Use multifactor authentication on FMIS accounts and email used for password resets
+    - Give each family member, employee and adviser their own account with appropriate permissions
+    - Export and back up records regularly to storage the service cannot overwrite
+    - Review data-sharing agreements and connected applications each season
+    - Remove access promptly when employees or advisers leave
+    standards_and_resources:
+    - Ag Data Transparent core principles for agricultural data
+    - NIST Cybersecurity Framework 2.0
+    - CISA Cross-Sector Cybersecurity Performance Goals
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - USED_IN segment:animal-production
+  - technology:cloud-ag-platforms
+  - technology:farm-telematics
+  - technology:yield-monitoring
+  - PROTECTED_BY control:mfa
+  - PROTECTED_BY control:precision-ag-data-governance
+  - PROTECTED_BY control:offline-backups
+  - ASSOCIATED_WITH threat:ransomware
+  - ASSOCIATED_WITH threat:business-email-compromise
+  last_verified: *id001
+- slug: farm-telematics
+  name: Farm machinery telematics
+  category: Precision agriculture
+  summary: Telematics units on tractors, combines and other machines send location, engine data, alerts and work records over cellular or satellite links to manufacturers, dealers and farm offices. They support remote diagnostics, fleet coordination and automatic record transfer.
+  details:
+    layer: cross
+    what_it_does: Collects machine health, location and operating data and transmits it to a cloud service, where farmers and authorised dealers can view it, receive alerts and, on some platforms, push files such as prescriptions back to the machine.
+    why_it_matters: Remote diagnostics can shorten downtime in narrow planting and harvest windows, and automatic data transfer reduces manual record keeping. The same connectivity creates a path between the internet and machinery that must be governed.
+    role_in_manufacturing: Links field machinery with the farm office, the equipment dealer and the manufacturer, making machines part of a connected fleet.
+    related_systems:
+    - Machine controllers and in-cab displays
+    - Manufacturer and dealer cloud portals
+    - Farm management information systems
+    - Cellular and satellite communications
+    safety_considerations: Remote access by dealers or manufacturers should never allow unexpected machine movement or changes during operation. Operators remain responsible for safe operation, and service work follows manufacturer and lockout procedures.
+    defensive_practices:
+    - Know which machines have telematics and who can access each one
+    - Review and limit dealer and third-party remote access, and require it to be authorised for each job where possible
+    - Use strong, unique credentials and multifactor authentication on manufacturer portals
+    - Apply manufacturer software updates through authenticated channels
+    - Ask suppliers how they secure their platforms and handle farm data
+    standards_and_resources:
+    - NIST Cybersecurity Framework 2.0
+    - CISA Cross-Sector Cybersecurity Performance Goals
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - material:farm-machinery
+  - technology:farm-management-information-systems
+  - technology:cloud-ag-platforms
+  - PROTECTED_BY control:vendor-access-control
+  - PROTECTED_BY control:secure-remote-access
+  - ASSOCIATED_WITH threat:supply-chain-software-compromise
+  - ASSOCIATED_WITH threat:third-party-cloud-outage
+  - sector:communications
+  last_verified: *id001
+- slug: agricultural-drones
+  name: Agricultural drones (uncrewed aircraft)
+  category: Precision agriculture
+  summary: Agricultural drones are small uncrewed aircraft used to photograph and scout fields and, increasingly, to apply crop protection products, fertilizer or seed. They give farmers a quick view of crop condition and reach areas ground machines cannot.
+  details:
+    layer: cross
+    what_it_does: Flies planned or manual routes carrying cameras and multispectral sensors, or spray and spreading systems, and returns imagery or application records to software for analysis.
+    why_it_matters: Drones help detect problems such as uneven emergence, water stress, pests and storm damage early, and can treat small or wet areas without driving heavy equipment onto a field.
+    role_in_manufacturing: Supports scouting, mapping and targeted application within crop production, feeding images and records into agronomy software and farm records.
+    related_systems:
+    - Ground control software and mobile apps
+    - GNSS positioning
+    - Image processing and agronomy platforms
+    - Variable-rate prescriptions
+    safety_considerations: Drone operations are subject to aviation rules, and spraying drones also involve pesticide application rules, label requirements and drift management. Operators must keep people, livestock and neighbouring property safe and follow manufacturer limits for weather and payload.
+    defensive_practices:
+    - Keep flight controller and app software updated from the manufacturer
+    - Review where flight logs and imagery are stored and who can access them
+    - Use only trusted apps and accounts to plan and upload missions
+    - Have a procedure for loss of control link or positioning
+    - Comply with aviation and pesticide application requirements
+    standards_and_resources:
+    - Federal Aviation Administration rules for small uncrewed aircraft (14 CFR Part 107) and agricultural aircraft operations (14 CFR Part 137)
+    - EPA pesticide label requirements
+    - CISA positioning, navigation and timing resources
+  sources:
+  - faa-uas
+  - epa-pesticides
+  - gnss-pnt
+  related:
+  - USED_IN segment:crop-production
+  - USED_IN segment:agricultural-services
+  - technology:satellite-remote-sensing
+  - technology:ai-crop-disease-detection
+  - technology:variable-rate-application
+  - ASSOCIATED_WITH threat:gnss-disruption
+  - regulation:fifra
+  - material:crop-protection-products
+  last_verified: *id001
+- slug: autonomous-farm-equipment
+  name: Autonomous and semi-autonomous farm equipment
+  category: Precision agriculture
+  summary: Autonomous farm equipment can carry out field tasks such as tillage, spraying or grain cart work with limited or no operator in the cab, supervised remotely. It builds on guidance, sensors and machine controllers.
+  details:
+    layer: ot
+    what_it_does: Combines positioning, perception sensors such as cameras or radar, onboard computers and remote supervision so that a machine can follow a planned job, detect obstacles and stop or alert a supervisor when needed.
+    why_it_matters: It can help farms cope with labour shortages and long working days in critical windows. Because machines act on their own, their safety systems and the integrity of their software and commands are essential.
+    role_in_manufacturing: Extends mechanised field operations by allowing one person to supervise one or more machines, typically for repetitive tasks in well-mapped fields.
+    related_systems:
+    - GNSS auto-guidance
+    - Perception and obstacle-detection systems
+    - Telematics and remote supervision apps
+    - Farm management information systems
+    safety_considerations: Autonomous machines move heavy equipment around people, animals and property. Manufacturers' safety requirements, geofences, obstacle detection, emergency stops and supervision procedures must be followed, and machines must be designed to stop safely when sensing, positioning or communication is lost.
+    defensive_practices:
+    - Treat remote supervision accounts as high-privilege and protect them with multifactor authentication
+    - Use only manufacturer-approved software updates and configurations
+    - Verify that loss of communication or positioning leads to a safe stop
+    - Keep job plans and geofences under change control
+    - Train supervisors in safe intervention and incident reporting
+    standards_and_resources:
+    - ISO 18497 safety of highly automated agricultural machines
+    - NIST Cybersecurity Framework 2.0
+    - CISA positioning, navigation and timing resources
+  sources:
+  - nist-csf-2
+  - gnss-pnt
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - technology:gnss-auto-guidance
+  - technology:farm-telematics
+  - material:farm-machinery
+  - material:farm-labor
+  - ASSOCIATED_WITH threat:gnss-disruption
+  - ASSOCIATED_WITH threat:ot-disruption
+  - PROTECTED_BY control:secure-remote-access
+  - PROTECTED_BY control:secure-configuration
+  last_verified: *id001
+- slug: iot-field-sensors
+  name: IoT field and weather sensors
+  category: Precision agriculture
+  summary: Internet-connected field sensors measure soil moisture, temperature, rainfall, wind and other conditions and send readings to apps and cloud platforms. They help farmers time irrigation, spraying, planting and frost protection.
+  details:
+    layer: ot
+    what_it_does: Small, often battery- or solar-powered devices take readings at intervals and transmit them over cellular, radio or low-power wide-area networks to a gateway or cloud service.
+    why_it_matters: Timely local data reduces guesswork about irrigation and spray windows and supports decisions that save water and inputs. Many devices are deployed in remote places where they are hard to inspect.
+    role_in_manufacturing: Provides the measurements behind irrigation scheduling, disease risk models, frost alerts and spray decisions in crop and orchard production.
+    related_systems:
+    - Smart irrigation controllers
+    - Weather and disease-risk models
+    - Cloud agriculture platforms
+    - Farm management information systems
+    safety_considerations: Incorrect readings can lead to over- or under-irrigation or poorly timed applications. Important decisions should be cross-checked against other observations, especially where food safety, worker exposure or water rights are involved.
+    defensive_practices:
+    - Inventory deployed sensors and gateways, including location and owner
+    - Change default credentials and keep firmware current
+    - Use vendor platforms with multifactor authentication
+    - Flag readings that are implausible or suddenly change
+    - Retire and wipe devices at end of life
+    standards_and_resources:
+    - NIST Cybersecurity Framework 2.0
+    - CISA Cross-Sector Cybersecurity Performance Goals
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - technology:smart-irrigation-controllers
+  - technology:cloud-ag-platforms
+  - facility:greenhouse-cea
+  - PROTECTED_BY control:asset-inventory
+  - PROTECTED_BY control:secure-configuration
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  last_verified: *id001
+- slug: smart-irrigation-controllers
+  name: Smart irrigation controllers and pivot automation
+  category: Precision agriculture
+  summary: Smart irrigation controllers start, stop and adjust pumps, center pivots, drip zones and valves based on schedules, sensor data and remote commands from a phone or computer. They help growers apply water when and where it is needed.
+  details:
+    layer: ot
+    what_it_does: Controls irrigation equipment locally and through remote apps, reporting pressure, flow, position and faults, and can adjust watering in response to soil moisture or weather inputs.
+    why_it_matters: Water is a critical and often regulated input. Remote control saves travel and labour on large or scattered operations and allows faster response to weather, faults and frost events.
+    role_in_manufacturing: Manages the delivery of irrigation water and, where used, dissolved nutrients (fertigation) in crop, orchard and greenhouse production.
+    related_systems:
+    - Pumps, variable-frequency drives and well controls
+    - Center pivot and linear move panels
+    - Soil moisture and weather sensors
+    - Fertigation and chemigation injection equipment
+    - Mobile and cloud control apps
+    safety_considerations: Unintended starts or stops can damage crops, waste water, cause runoff, or in chemigation create exposure risks. Chemigation systems rely on required backflow and interlock devices that must never depend on software alone.
+    defensive_practices:
+    - Protect remote control apps with strong authentication
+    - Limit who can issue start and stop commands
+    - Keep physical safety devices such as backflow preventers and interlocks independent of remote control
+    - Log and review remote commands
+    - Be able to operate pumps and pivots locally if connectivity is lost
+    standards_and_resources:
+    - EPA chemigation label requirements
+    - NIST SP 800-82 Rev. 3 OT security guidance
+    - CISA Cross-Sector Cybersecurity Performance Goals
+  sources:
+  - nist-sp-800-82r3
+  - cisa-cpg
+  - epa-pesticides
+  related:
+  - USED_IN segment:crop-production
+  - material:irrigation-water
+  - material:electricity
+  - technology:iot-field-sensors
+  - PROTECTED_BY control:secure-remote-access
+  - PROTECTED_BY control:manual-operations-fallback
+  - ASSOCIATED_WITH threat:ot-disruption
+  - guidance:water-resilience
+  - sector:water-and-wastewater
+  - sector:energy
+  last_verified: *id001
+- slug: livestock-monitoring-sensors
+  name: Livestock monitoring sensors and wearables
+  category: Livestock technology
+  summary: Collars, ear tags, boluses and barn cameras track animal activity, rumination, temperature, feeding and location. They help producers spot illness, heat and welfare problems sooner.
+  details:
+    layer: ot
+    what_it_does: Collects behaviour and physiological signals from individual animals or groups and uses software to flag animals that differ from their normal pattern.
+    why_it_matters: Early detection supports animal health and welfare, reproduction management and judicious use of animal health products. Sensor data can also support biosecurity surveillance and record keeping.
+    role_in_manufacturing: Provides continuous observation of animals in dairy, beef, swine and poultry production, complementing daily checks by stockpeople and veterinarians.
+    related_systems:
+    - Herd management software
+    - Robotic milking systems
+    - Animal housing environmental controls
+    - Veterinary records and cloud platforms
+    safety_considerations: Alerts are aids to stockmanship, not substitutes for it. If sensors or software fail, animals must still be observed and cared for, and treatment decisions follow veterinary guidance and withdrawal-time rules.
+    defensive_practices:
+    - Keep a manual observation routine that does not depend on the system
+    - Secure herd software accounts and limit access
+    - Back up herd and treatment records
+    - Review vendor data-sharing and retention terms
+    standards_and_resources:
+    - USDA APHIS animal health resources
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - usda-aphis
+  - nist-csf-2
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:animal-production
+  - facility:dairy-farm
+  - facility:feedlot
+  - commodity:cattle
+  - commodity:dairy-milk
+  - technology:robotic-milking
+  - safety:on-farm-biosecurity
+  - safety:one-health
+  - PROTECTED_BY control:offline-backups
+  last_verified: *id001
+- slug: robotic-milking
+  name: Robotic milking systems
+  category: Livestock technology
+  summary: Robotic or automatic milking systems let cows choose when to be milked by a robot that cleans teats, attaches cups, milks, records data and sanitises equipment. They change daily routines on dairy farms.
+  details:
+    layer: ot
+    what_it_does: Identifies each cow, controls milking, cleaning and cooling sequences, measures milk yield and quality indicators, and diverts milk that must be kept out of the supply.
+    why_it_matters: Robots operate around the clock, so the dairy depends on them for milk harvest, cow comfort and milk-quality records. A prolonged outage requires an alternative way to milk cows.
+    role_in_manufacturing: Performs the milk harvest on the farm, linking animal identification, milk cooling and herd records before milk is collected for processing.
+    related_systems:
+    - Herd management software and animal ID
+    - Bulk tank cooling and cleaning systems
+    - Livestock monitoring sensors
+    - Vendor remote support connections
+    safety_considerations: Animal welfare depends on cows being milked regularly, and food safety depends on correct diversion of milk from treated animals and on cleaning cycles. Have a tested plan for milking if robots or software are unavailable.
+    defensive_practices:
+    - Document the contingency for milking during prolonged outages
+    - Control and log vendor remote support access
+    - Back up robot configurations and herd data
+    - Segment robot networks from office and guest networks
+    - Coordinate updates with the dealer and schedule them to avoid peak milking
+    standards_and_resources:
+    - Grade "A" Pasteurized Milk Ordinance (FDA and state regulatory programs)
+    - NIST SP 800-82 Rev. 3
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - fda
+  - nist-sp-800-82r3
+  - nist-csf-2
+  related:
+  - USED_IN segment:animal-production
+  - facility:dairy-farm
+  - commodity:dairy-milk
+  - journey:milk-farm-to-fridge
+  - technology:livestock-monitoring-sensors
+  - PROTECTED_BY control:vendor-access-control
+  - PROTECTED_BY control:manual-operations-fallback
+  - ASSOCIATED_WITH threat:ot-disruption
+  - ASSOCIATED_WITH threat:ransomware
+  last_verified: *id001
+- slug: animal-housing-environmental-controls
+  name: Animal housing environmental controls
+  category: Livestock technology
+  summary: Environmental controllers manage ventilation, heating, cooling, lighting, feed and water in poultry houses, swine barns and other animal housing. Animal welfare depends on them, especially in extreme weather.
+  details:
+    layer: ot
+    what_it_does: Reads temperature, humidity and sometimes ammonia or static pressure sensors and drives fans, inlets, heaters, cooling pads, lights, feed lines and alarms; many systems allow remote monitoring and adjustment.
+    why_it_matters: Housed animals rely on mechanical ventilation and climate control. A failure, power loss or wrong setting can harm animals quickly, so alarms and backup power are essential.
+    role_in_manufacturing: Keeps living conditions within the ranges set by producers and integrators for flock and herd health, welfare and performance.
+    related_systems:
+    - Standby generators and transfer switches
+    - Alarm dialers and mobile alerting
+    - Feed and water systems
+    - Integrator or vendor monitoring platforms
+    safety_considerations: Controllers protect animal welfare and worker safety (for example air quality). Independent alarms, fail-safe ventilation where designed, backup power and routine checks must not depend on remote access or cloud services.
+    defensive_practices:
+    - Test alarms and backup power on a schedule
+    - Protect remote monitoring apps with strong authentication
+    - Restrict who can change setpoints and keep a change log
+    - Keep controllers on networks separate from office and guest Wi-Fi
+    - Keep written settings so controllers can be restored or run manually
+    standards_and_resources:
+    - NIST SP 800-82 Rev. 3
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    - USDA APHIS animal health resources
+  sources:
+  - nist-sp-800-82r3
+  - cisa-cpg
+  - usda-aphis
+  related:
+  - USED_IN segment:animal-production
+  - facility:poultry-house
+  - facility:swine-operation
+  - commodity:broilers
+  - commodity:hogs
+  - commodity:turkeys
+  - material:electricity
+  - ASSOCIATED_WITH threat:ot-disruption
+  - PROTECTED_BY control:manual-operations-fallback
+  - guidance:power-outage-planning
+  - sector:energy
+  last_verified: *id001
+- slug: grain-bin-monitoring
+  name: Grain bin monitoring and aeration control
+  category: Precision agriculture
+  summary: Grain bin monitoring uses temperature and moisture cables and controllers to watch stored grain and run aeration fans and dryers. It protects grain quality and helps avoid the need for people to enter bins.
+  details:
+    layer: ot
+    what_it_does: Measures conditions inside stored grain and automatically or remotely controls aeration fans, heaters and dryers according to grain condition and outside air.
+    why_it_matters: Stored grain represents much of a farm or elevator's value. Spoilage, crusting and hot spots damage quality and can create hazardous conditions for workers who would otherwise need to enter bins.
+    role_in_manufacturing: Protects grain between harvest and sale at farms, country elevators and terminals, supporting marketing flexibility.
+    related_systems:
+    - Grain dryers and aeration fans
+    - Elevator automation and bin level sensors
+    - Cloud monitoring platforms
+    - Farm management and grain accounting software
+    safety_considerations: Grain bin entry is a well-known source of serious injuries; monitoring helps reduce the need for entry but never replaces OSHA grain handling requirements such as permits, lockout and rescue planning. Remote control must not start equipment while anyone is inside a bin.
+    defensive_practices:
+    - Integrate remote start capability with lockout procedures so equipment cannot start during entry
+    - Protect monitoring apps with strong authentication
+    - Keep controllers off guest and office networks
+    - Review readings and alarms daily during storage seasons
+    standards_and_resources:
+    - OSHA grain handling standard (29 CFR 1910.272) and resources
+    - NIST SP 800-82 Rev. 3
+  sources:
+  - osha-grain
+  - nist-sp-800-82r3
+  related:
+  - USED_IN segment:crop-production
+  - facility:grain-elevator
+  - facility:export-grain-terminal
+  - commodity:corn
+  - commodity:soybeans
+  - commodity:wheat
+  - safety:grain-handling-safety
+  - PROTECTED_BY control:secure-remote-access
+  - incident:imperial-sugar-dust-explosion-2008
+  last_verified: *id001
+- slug: food-plant-plc
+  name: Programmable logic controllers in food plants
+  category: Food processing automation
+  summary: Programmable logic controllers (PLCs) are rugged industrial computers that run machines and process steps in food and beverage plants, such as mixers, ovens, fillers, pasteurisers, conveyors and packaging lines.
+  details:
+    layer: ot
+    what_it_does: Reads sensors and switches, executes control logic and drives motors, valves and heaters in real time, coordinating sequences such as batching, cooking, cooling and packaging.
+    why_it_matters: PLCs carry out many of the process controls that keep food safe and on specification, such as time and temperature steps and allergen changeover sequences. Unauthorised or faulty changes can affect safety, quality and output.
+    role_in_manufacturing: Executes the step-by-step control of processing and packaging equipment, sitting between field devices and supervisory systems such as SCADA and HMIs.
+    related_systems:
+    - HMI operator stations
+    - SCADA and process historians
+    - Clean-in-place systems
+    - Packaging and labelling equipment
+    - Safety relays and machine guarding
+    safety_considerations: Critical food-safety limits (for example pasteurisation) and machine safety functions should be protected by independent devices, verified records and change control, not only by PLC logic. Logic changes need food-safety and engineering review.
+    defensive_practices:
+    - Keep an inventory of PLCs, firmware versions and programme files
+    - Back up programmes offline and verify them after changes
+    - Restrict programming access to authorised engineering workstations
+    - Enable controller security features recommended by the manufacturer where operationally suitable
+    - Route logic changes through management of change that includes food-safety review
+    standards_and_resources:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+    - CISA industrial control systems resources
+    - MITRE ATT&CK for ICS (defensive reference)
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  - cisa-ics
+  - mitre-attack-ics
+  related:
+  - USED_IN segment:food-manufacturing
+  - USED_IN segment:beverage-manufacturing
+  - facility:meat-poultry-processing-plant
+  - facility:dairy-processing-plant
+  - facility:beverage-plant
+  - technology:food-plant-scada
+  - technology:hmi-operator-stations
+  - ASSOCIATED_WITH threat:ot-disruption
+  - PROTECTED_BY control:ot-asset-inventory
+  - PROTECTED_BY control:it-ot-separation
+  - GUIDED_BY regulation:nist-sp-800-82
+  - GUIDED_BY regulation:isa-iec-62443
+  - safety:haccp
+  last_verified: *id001
+- slug: food-plant-scada
+  name: Supervisory control and data acquisition (SCADA) in food and beverage
+  category: Food processing automation
+  summary: SCADA systems give operators a plant-wide or multi-site view of processes, alarms and production data, and let them send setpoints and commands to controllers. They are common in dairies, breweries, mills and large processing plants.
+  details:
+    layer: ot
+    what_it_does: Collects data from PLCs and instruments, displays process status and alarms, stores events, and allows supervisory control of processes across lines, utilities and sometimes multiple sites.
+    why_it_matters: SCADA connects operations staff to the process and often to business systems. It is valuable for efficiency and food-safety records, and it is also a key boundary between plant networks and the enterprise.
+    role_in_manufacturing: Provides supervisory control and visibility over processing, utilities such as refrigeration, boilers and water treatment, and packaging.
+    related_systems:
+    - PLCs and remote terminal units
+    - HMI operator stations
+    - Process historians
+    - Manufacturing execution and ERP systems
+    - Ammonia refrigeration and utility controls
+    safety_considerations: Alarm handling and operator response are part of food safety and worker safety (for example refrigeration alarms). Changes to alarms and setpoints should be controlled and reviewed.
+    defensive_practices:
+    - Separate SCADA networks from business IT and the internet
+    - Require strong authentication and individual accounts for operators and engineers
+    - Log and review configuration and setpoint changes
+    - Monitor network traffic for unexpected communications
+    - Keep tested backups of servers and project files
+    standards_and_resources:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+    - CISA industrial control systems resources
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  - cisa-ics
+  related:
+  - USED_IN segment:food-manufacturing
+  - USED_IN segment:beverage-manufacturing
+  - facility:dairy-processing-plant
+  - facility:flour-mill
+  - facility:beverage-plant
+  - technology:food-plant-plc
+  - technology:process-historian
+  - ASSOCIATED_WITH threat:ot-disruption
+  - ASSOCIATED_WITH threat:ransomware
+  - PROTECTED_BY control:ot-network-monitoring
+  - PROTECTED_BY control:network-segmentation
+  - GUIDED_BY regulation:nist-sp-800-82
+  last_verified: *id001
+- slug: hmi-operator-stations
+  name: HMI operator stations
+  category: Food processing automation
+  summary: Human-machine interfaces (HMIs) are the screens and panels operators use to watch and run lines and processes. In food plants they are often found on the production floor and in washdown areas.
+  details:
+    layer: ot
+    what_it_does: Displays process values, alarms and recipes and accepts operator commands, such as starting a line, selecting a product recipe or acknowledging an alarm.
+    why_it_matters: HMIs are where people interact with automation. Shared logins, unattended sessions and unmanaged USB ports on HMIs are common weaknesses, and a lost HMI can stop a line.
+    role_in_manufacturing: Gives operators and maintenance staff day-to-day control of processing and packaging equipment and access to product recipes and alarm information.
+    related_systems:
+    - PLCs
+    - SCADA servers
+    - Recipe and batch management
+    - Label and date-code systems
+    safety_considerations: Recipe and setpoint selection on HMIs can affect allergen control, cook steps and labelling. Recipe changes should be authorised, and operator training should cover what to do if screens behave unexpectedly.
+    defensive_practices:
+    - Use individual or role-based logins where practical
+    - Lock or protect HMI USB ports and restrict removable media
+    - Apply hardened configurations and remove unneeded software
+    - Protect recipe changes with authorisation and audit trails
+    - Keep spare HMI images for fast restoration
+    standards_and_resources:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  related:
+  - USED_IN segment:food-manufacturing
+  - technology:food-plant-plc
+  - technology:food-plant-scada
+  - PROTECTED_BY control:removable-media-control
+  - PROTECTED_BY control:application-allowlisting
+  - safety:allergen-control
+  last_verified: *id001
+- slug: process-historian
+  name: Process historians
+  category: Food processing automation
+  summary: A process historian is a database that stores time-stamped process data, such as temperatures, pressures and flows, from plant control systems. In food plants it often supports food-safety records, quality investigations and efficiency analysis.
+  details:
+    layer: ot
+    what_it_does: Continuously collects data from controllers and SCADA, compresses and stores it, and makes it available to engineers, quality staff and business reporting tools.
+    why_it_matters: Historian records can provide evidence that critical limits were met and help investigate deviations. Because historians are often shared with business users, they are a frequent IT/OT bridge.
+    role_in_manufacturing: Provides the long-term memory of plant operations, used in verification records, troubleshooting and continuous improvement.
+    related_systems:
+    - SCADA and PLCs
+    - Manufacturing execution systems
+    - Quality and laboratory information systems
+    - Business intelligence and ERP
+    safety_considerations: Where historian data is used as a food-safety record, its integrity and availability matter; maintain independent primary records where regulations or the food-safety plan require them.
+    defensive_practices:
+    - Place historians or replicas in a demilitarised zone between OT and IT rather than giving business users direct access to OT
+    - Protect data integrity with access controls and audit trails
+    - Back up historian data
+    - Monitor for unusual queries or connections
+    standards_and_resources:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+    - FDA electronic records requirements (21 CFR Part 11) where applicable
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  - fda
+  related:
+  - USED_IN segment:food-manufacturing
+  - technology:food-plant-scada
+  - technology:laboratory-information-systems
+  - technology:erp-systems
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  - PROTECTED_BY control:it-ot-separation
+  - PROTECTED_BY control:logging-monitoring
+  last_verified: *id001
+- slug: clean-in-place-systems
+  name: Clean-in-place (CIP) systems
+  category: Food processing automation
+  summary: Clean-in-place systems automatically clean the inside of tanks, pipes and processing equipment with rinses, detergents and sanitisers without taking the equipment apart. They are central to sanitation in dairy, beverage and liquid food processing.
+  details:
+    layer: ot
+    what_it_does: Runs controlled cleaning cycles, managing chemical concentration, temperature, flow and time, and records each cycle for verification.
+    why_it_matters: Effective cleaning prevents contamination and allergen cross-contact. Cleaning failures or unsafe valve states can affect food safety and worker safety around cleaning chemicals.
+    role_in_manufacturing: Performs and documents sanitation between production runs and product changeovers in processing plants.
+    related_systems:
+    - PLCs and HMIs
+    - Chemical dosing systems
+    - Process valves and flow-path matrices
+    - Sanitation records and historians
+    safety_considerations: CIP involves hot water and hazardous cleaning chemicals; valve sequencing and interlocks prevent chemicals from contacting product. Changes to CIP logic and recipes require food-safety, chemical-safety and engineering review.
+    defensive_practices:
+    - Control and log changes to CIP recipes and parameters
+    - Verify cycle records as part of sanitation verification
+    - Protect controllers and HMIs as part of the OT network
+    - Keep backup copies of CIP programmes and settings
+    standards_and_resources:
+    - 3-A Sanitary Standards
+    - FDA preventive controls for human food (21 CFR Part 117)
+    - NIST SP 800-82 Rev. 3
+  sources:
+  - fda-fsma
+  - nist-sp-800-82r3
+  related:
+  - USED_IN segment:food-manufacturing
+  - USED_IN segment:beverage-manufacturing
+  - facility:dairy-processing-plant
+  - facility:beverage-plant
+  - safety:sanitation-ssops
+  - safety:allergen-control
+  - technology:food-plant-plc
+  - ASSOCIATED_WITH threat:ot-disruption
+  - REGULATED_BY regulation:fsma-pchf
+  last_verified: *id001
+- slug: traceability-systems
+  name: Food traceability systems
+  category: Supply chain and enterprise
+  summary: Traceability systems record where food and ingredients came from, what was done to them and where they went, using lot codes, labels and shared data. They let companies find affected product quickly during a recall or outbreak investigation.
+  details:
+    layer: enterprise_it
+    what_it_does: Captures key events such as harvesting, receiving, transformation and shipping together with lot identifiers, and links them so that product can be traced one step forward and one step back, or further.
+    why_it_matters: Fast, accurate tracing limits public health harm and the scope and cost of recalls. FDA's Food Traceability Rule under FSMA section 204 sets additional record-keeping requirements for foods on its Food Traceability List.
+    role_in_manufacturing: Connects farms, packers, processors, distributors and retailers through shared identifiers and records.
+    related_systems:
+    - Warehouse management and ERP systems
+    - Label printers and barcodes
+    - Supplier portals
+    - Digital traceability ledgers
+    safety_considerations: Traceability records are food-safety records. Their availability during a recall matters, so plan how to produce them if the system is down.
+    defensive_practices:
+    - Back up traceability data and test that records can be produced within required time frames
+    - Restrict and audit edits to lot records
+    - Validate data received from suppliers
+    - Include traceability systems in incident response and recovery priorities
+    standards_and_resources:
+    - FDA FSMA Food Traceability Rule (21 CFR Part 1, Subpart S)
+    - GS1 standards for identification and data sharing
+  sources:
+  - fda-fsma
+  - gs1-standards
+  related:
+  - USED_IN segment:food-manufacturing
+  - USED_IN segment:food-wholesale-distribution
+  - USED_IN segment:grocery-retail
+  - safety:food-traceability
+  - safety:recall-readiness
+  - REGULATED_BY regulation:fsma-food-traceability
+  - technology:digital-traceability-ledgers
+  - technology:warehouse-management-systems
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  - incident:romaine-ecoli-2018
+  last_verified: *id001
+- slug: warehouse-management-systems
+  name: Warehouse management systems (WMS)
+  category: Supply chain and enterprise
+  summary: Warehouse management systems direct how food is received, stored, picked and shipped in distribution centres and cold storage. They track lots, dates and locations in real time.
+  details:
+    layer: enterprise_it
+    what_it_does: Assigns storage locations, generates picking tasks, manages first-expired-first-out rotation and lot tracking, and integrates with scanners, conveyors and transport systems.
+    why_it_matters: Distribution centres serve many stores and restaurants. When a WMS is unavailable, operations may slow to manual processes, delaying deliveries of perishable food.
+    role_in_manufacturing: Coordinates the physical flow of food between manufacturers, distributors, retailers and food service.
+    related_systems:
+    - ERP and order management
+    - Transport management and telematics
+    - Cold chain monitoring
+    - Handheld scanners and warehouse automation
+    safety_considerations: Temperature zones, allergen segregation and lot holds are enforced through the WMS; manual fallback procedures must preserve these controls.
+    defensive_practices:
+    - Document manual receiving, picking and shipping procedures for outages
+    - Back up WMS data and configurations
+    - Control integration accounts and vendor access
+    - Monitor for unusual changes to orders, holds and inventory
+    standards_and_resources:
+    - NIST Cybersecurity Framework 2.0
+    - CISA StopRansomware Guide
+    - FDA sanitary transportation rule (21 CFR Part 1, Subpart O)
+  sources:
+  - nist-csf-2
+  - cisa-stopransomware
+  - fda-fsma
+  related:
+  - USED_IN segment:food-wholesale-distribution
+  - USED_IN segment:cold-chain-logistics
+  - facility:food-distribution-center
+  - facility:cold-storage-warehouse
+  - technology:erp-systems
+  - technology:cold-chain-monitoring
+  - ASSOCIATED_WITH threat:ransomware
+  - ASSOCIATED_WITH threat:cargo-theft
+  - PROTECTED_BY control:manual-operations-fallback
+  - PROTECTED_BY control:offline-backups
+  last_verified: *id001
+- slug: cold-chain-monitoring
+  name: Cold chain temperature monitoring
+  category: Supply chain and enterprise
+  summary: Cold chain monitoring uses temperature loggers and connected sensors in trucks, containers, warehouses and display cases to show whether perishable food stayed within safe temperatures. Alerts allow problems to be corrected before food is lost.
+  details:
+    layer: cross
+    what_it_does: Records temperature, and sometimes humidity and door openings, and transmits readings to dashboards that raise alerts and keep records for customers and auditors.
+    why_it_matters: Temperature control is a key preventive control for many foods. Monitoring reduces waste, protects consumers and provides evidence for the sanitary transportation rule and customer requirements.
+    role_in_manufacturing: Connects processors, carriers, warehouses and retailers in maintaining temperature control from production to the shelf.
+    related_systems:
+    - Refrigeration controls and building management systems
+    - Transport refrigeration units and telematics
+    - Warehouse management systems
+    - Retail store systems
+    safety_considerations: Monitoring data supports decisions on whether food is safe to sell. Gaps or false readings could lead to unsafe food being released or safe food being destroyed, so devices should be calibrated and data protected.
+    defensive_practices:
+    - Calibrate sensors and keep calibration records
+    - Protect monitoring platforms with strong authentication
+    - Set procedures for decisions when data is missing
+    - Review alerts and act on them promptly
+    - Keep refrigeration control separate from monitoring networks where possible
+    standards_and_resources:
+    - FDA sanitary transportation rule (21 CFR Part 1, Subpart O)
+    - FDA Food Code (retail)
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - fda-fsma
+  - nist-csf-2
+  related:
+  - USED_IN segment:cold-chain-logistics
+  - USED_IN segment:grocery-retail
+  - facility:cold-storage-warehouse
+  - facility:grocery-store
+  - material:refrigeration
+  - safety:cold-chain-temperature-control
+  - safety:sanitary-transportation
+  - REGULATED_BY regulation:fsma-sanitary-transportation
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  - guidance:cold-chain-redundancy
+  last_verified: *id001
+- slug: erp-systems
+  name: Enterprise resource planning (ERP) systems
+  category: Supply chain and enterprise
+  summary: ERP systems run core business processes such as ordering, purchasing, inventory, production planning, finance and payroll for food companies and agricultural cooperatives.
+  details:
+    layer: enterprise_it
+    what_it_does: Integrates business data across departments and sites and exchanges orders, invoices and shipping information with customers, suppliers and banks.
+    why_it_matters: When ERP is unavailable, companies may be unable to take orders, schedule production, ship product or pay growers and employees, even if plant equipment is intact.
+    role_in_manufacturing: Connects the business side of farming cooperatives, grain companies and food manufacturers with plant scheduling, warehouses and customers.
+    related_systems:
+    - Manufacturing execution systems and historians
+    - Warehouse management systems
+    - Electronic data interchange with trading partners
+    - Banking and payment systems
+    safety_considerations: ERP data such as recipes, specifications, supplier approvals and lot holds can affect food safety. Changes to these records should be controlled and audited.
+    defensive_practices:
+    - Use multifactor authentication for remote and privileged access
+    - Maintain offline, tested backups of ERP data and configurations
+    - Separate ERP connections to plant systems through controlled interfaces
+    - Verify changes to supplier bank details out of band
+    - Plan manual processes for critical business functions
+    standards_and_resources:
+    - NIST Cybersecurity Framework 2.0
+    - CISA StopRansomware Guide
+    - ISO/IEC 27001
+  sources:
+  - nist-csf-2
+  - cisa-stopransomware
+  - iso-27001
+  related:
+  - USED_IN segment:food-manufacturing
+  - USED_IN segment:agricultural-services
+  - technology:warehouse-management-systems
+  - technology:process-historian
+  - ASSOCIATED_WITH threat:ransomware
+  - ASSOCIATED_WITH threat:business-email-compromise
+  - PROTECTED_BY control:offline-backups
+  - PROTECTED_BY control:payment-verification
+  - incident:jbs-ransomware-2021
+  - incident:new-cooperative-ransomware-2021
+  last_verified: *id001
+- slug: pos-ecommerce
+  name: Point-of-sale and e-commerce systems
+  category: Supply chain and enterprise
+  summary: Point-of-sale (POS) and e-commerce systems process sales and payments in grocery stores, restaurants, farm stores and online ordering. They also feed inventory, loyalty and nutrition-assistance transactions.
+  details:
+    layer: enterprise_it
+    what_it_does: Records sales, processes card and electronic benefit payments, updates inventory and pricing, and connects with online ordering and delivery platforms.
+    why_it_matters: If POS or payment systems fail, stores and restaurants may be unable to sell food, including to customers using nutrition assistance benefits. Payment data is also a frequent target of criminals.
+    role_in_manufacturing: Serves as the point where food reaches consumers in retail and food service.
+    related_systems:
+    - Payment processors and electronic benefit transfer networks
+    - Inventory and ordering systems
+    - Loyalty and customer data platforms
+    - Online ordering and delivery partners
+    safety_considerations: Not directly safety critical, but recall notifications, age-restricted sales and allergen information may rely on store systems.
+    defensive_practices:
+    - Follow payment card industry security requirements
+    - Segment payment systems from other store networks
+    - Protect administrative and vendor access with multifactor authentication
+    - Plan offline sales procedures for outages
+    standards_and_resources:
+    - PCI Data Security Standard
+    - NIST Cybersecurity Framework 2.0
+    - USDA Food and Nutrition Service retailer resources
+  sources:
+  - pci-dss
+  - nist-csf-2
+  - usda-fns
+  related:
+  - USED_IN segment:grocery-retail
+  - USED_IN segment:food-service
+  - USED_IN segment:food-assistance
+  - facility:grocery-store
+  - facility:restaurant-kitchen
+  - sector:financial-services
+  - ASSOCIATED_WITH threat:ransomware
+  - ASSOCIATED_WITH threat:hacktivism-ddos
+  - PROTECTED_BY control:network-segmentation
+  last_verified: *id001
+- slug: laboratory-information-systems
+  name: Laboratory information management systems (LIMS)
+  category: Supply chain and enterprise
+  summary: Laboratory information management systems track samples, tests and results in food safety, quality, feed, soil and animal health laboratories. They support decisions on releasing product and on agronomic and veterinary actions.
+  details:
+    layer: enterprise_it
+    what_it_does: Registers samples, assigns tests, records instrument results, manages approvals and produces certificates of analysis and reports.
+    why_it_matters: Test results determine whether product is released, held or recalled and whether animals or fields need action. Their integrity and availability are therefore important to food safety.
+    role_in_manufacturing: Supports environmental monitoring, finished product testing, supplier verification and diagnostic work across the food and agriculture system.
+    related_systems:
+    - Laboratory instruments
+    - Process historians and ERP
+    - Customer and regulator reporting portals
+    safety_considerations: Altered or lost results could lead to unsafe product being released. Results that drive release decisions should have audit trails and review.
+    defensive_practices:
+    - Use audit trails and electronic signature controls for result approval
+    - Restrict and review administrative access
+    - Back up data and test restoration
+    - Validate data exchanged with ERP and customers
+    standards_and_resources:
+    - ISO/IEC 17025 laboratory competence
+    - FDA electronic records requirements (21 CFR Part 11) where applicable
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - fda
+  - nist-csf-2
+  related:
+  - USED_IN segment:food-manufacturing
+  - safety:environmental-monitoring-listeria
+  - safety:recall-readiness
+  - technology:process-historian
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  - PROTECTED_BY control:logging-monitoring
+  - org:usda-ars
+  last_verified: *id001
+- slug: cloud-ag-platforms
+  name: Cloud agriculture platforms
+  category: Supply chain and enterprise
+  summary: Cloud agriculture platforms are online services that store and analyse farm data from machines, sensors, imagery and records, and share it with advisers, dealers and buyers. Many precision agriculture tools depend on them.
+  details:
+    layer: enterprise_it
+    what_it_does: Hosts farm data, provides analytics and decision support, and exchanges data with machinery, input suppliers and other applications through accounts and connections the farmer authorises.
+    why_it_matters: Concentrating data in shared platforms brings convenience and insight, but also dependence on the provider's availability and security, and questions about data ownership and sharing.
+    role_in_manufacturing: Acts as the data hub connecting farms with the wider agricultural services ecosystem.
+    related_systems:
+    - Farm management information systems
+    - Machine telematics
+    - Satellite and drone imagery services
+    - Input dealer and agronomy portals
+    safety_considerations: Cloud outages can interrupt access to prescriptions, records and machine data in critical windows; have local copies of essential information.
+    defensive_practices:
+    - Use multifactor authentication and review connected apps
+    - Understand the provider's data use, retention and sharing terms
+    - Keep local copies of essential data
+    - Ask providers about their security practices and incident notification
+    standards_and_resources:
+    - Ag Data Transparent core principles for agricultural data
+    - NIST Cybersecurity Framework 2.0 (supply chain risk management)
+  sources:
+  - nist-csf-2
+  - applied-insight-editorial
+  related:
+  - USED_IN segment:crop-production
+  - USED_IN segment:agricultural-services
+  - technology:farm-management-information-systems
+  - technology:farm-telematics
+  - ASSOCIATED_WITH threat:third-party-cloud-outage
+  - PROTECTED_BY control:cloud-resilience
+  - PROTECTED_BY control:precision-ag-data-governance
+  - PROTECTED_BY control:third-party-risk
+  - sector:information-technology
+  last_verified: *id001
+- slug: controlled-environment-agriculture
+  name: Controlled environment agriculture (CEA)
+  category: Emerging technologies
+  summary: Controlled environment agriculture grows crops indoors, in greenhouses or vertical farms, with technology controlling light, temperature, humidity, carbon dioxide, water and nutrients. It allows production close to consumers and year-round.
+  details:
+    layer: ot
+    what_it_does: Uses environmental control systems, hydroponic or other soilless growing systems, LED lighting and sensors to manage growing conditions precisely.
+    why_it_matters: CEA can reduce exposure to weather and pests and use water efficiently, but it is energy-intensive and highly dependent on automation, power and connectivity.
+    role_in_manufacturing: Produces leafy greens, herbs, tomatoes, berries and other crops for nearby markets.
+    related_systems:
+    - Environmental controllers and building management systems
+    - Irrigation and nutrient dosing
+    - Lighting control
+    - IoT sensors and cloud platforms
+    safety_considerations: Loss of climate control can destroy a crop quickly; produce-safety requirements apply to water and growing practices, and food-grade CO2 and nutrient chemicals must be handled safely.
+    defensive_practices:
+    - Plan backup power and manual operation
+    - Secure remote access to climate controllers
+    - Segment growing systems from office networks
+    - Monitor for setpoint changes
+    standards_and_resources:
+    - USDA Agricultural Research Service resources
+    - FDA Produce Safety Rule
+    - NIST SP 800-82 Rev. 3
+  sources:
+  - usda-ars
+  - fda-fsma
+  - nist-sp-800-82r3
+  related:
+  - facility:greenhouse-cea
+  - commodity:lettuce
+  - commodity:tomatoes
+  - commodity:strawberries
+  - material:electricity
+  - material:food-grade-co2
+  - technology:iot-field-sensors
+  - safety:produce-safety
+  - ASSOCIATED_WITH threat:ot-disruption
+  - sector:energy
+  last_verified: *id001
+- slug: gene-editing-crops
+  name: Gene editing in crops
+  category: Emerging technologies
+  summary: Gene editing tools allow plant breeders to make targeted changes to a plant's own DNA to develop traits such as disease resistance, drought tolerance or improved quality. It is an active area of research and regulation.
+  details:
+    layer: cross
+    what_it_does: Uses molecular techniques to make specific changes to plant genomes, complementing conventional breeding.
+    why_it_matters: Could speed development of crop varieties better suited to changing climates, pests and market needs. Regulatory treatment and public acceptance vary between countries.
+    role_in_manufacturing: Feeds into seed development and breeding programmes that supply farmers with new varieties.
+    related_systems:
+    - Breeding and genomics laboratories
+    - Seed production and certification
+    - Laboratory information systems
+    safety_considerations: Regulatory oversight in the United States involves USDA, FDA and EPA under the Coordinated Framework for the Regulation of Biotechnology. Research data and germplasm are valuable intellectual property requiring protection.
+    defensive_practices:
+    - Protect research data and intellectual property with access controls
+    - Classify sensitive research data
+    - Manage collaborator and contractor access
+    standards_and_resources:
+    - USDA APHIS biotechnology regulation resources
+    - USDA Agricultural Research Service
+  sources:
+  - usda-aphis
+  - usda-ars
+  related:
+  - material:seed
+  - segment:crop-production
+  - org:usda-aphis
+  - org:fda
+  - org:epa
+  - PROTECTED_BY control:data-classification
+  - regulation:plant-protection-act
+  last_verified: *id001
+- slug: cultivated-meat
+  name: Cultivated (cell-cultured) meat
+  category: Emerging technologies
+  summary: Cultivated meat is produced by growing animal cells in controlled bioreactors rather than raising and slaughtering animals. It is an emerging area with joint oversight by FDA and USDA's Food Safety and Inspection Service.
+  details:
+    layer: ot
+    what_it_does: Grows animal cells in nutrient media within bioprocess equipment, then harvests and forms them into food products.
+    why_it_matters: Proponents see a potential alternative protein source; questions remain around scale, cost and consumer acceptance. Production relies heavily on process automation and sterile operations.
+    role_in_manufacturing: Represents a new form of food manufacturing that combines biotechnology with food processing.
+    related_systems:
+    - Bioreactor control systems
+    - Clean-in-place and sterilisation systems
+    - Laboratory information systems
+    safety_considerations: Process control, sterility and food-safety records are critical; FDA and USDA FSIS share oversight of cell-cultured food derived from livestock and poultry.
+    defensive_practices:
+    - Apply OT security practices to bioprocess control
+    - Protect proprietary process data
+    - Control vendor access to equipment
+    standards_and_resources:
+    - FDA human food made with cultured animal cells resources
+    - USDA FSIS resources
+  sources:
+  - fda
+  - usda-fsis
+  related:
+  - segment:food-manufacturing
+  - technology:alternative-proteins
+  - technology:clean-in-place-systems
+  - org:fda
+  - org:usda-fsis
+  - ASSOCIATED_WITH threat:ot-disruption
+  last_verified: *id001
+- slug: ai-crop-disease-detection
+  name: AI for crop pest and disease detection
+  category: Emerging technologies
+  summary: Artificial intelligence tools analyse images from phones, drones, satellites and field cameras to help identify crop diseases, pests, weeds and nutrient problems. They aim to give farmers earlier warnings.
+  details:
+    layer: cross
+    what_it_does: Uses machine learning models trained on labelled images and data to classify symptoms and map affected areas.
+    why_it_matters: Earlier detection can support targeted treatment and plant health surveillance. Model accuracy depends on training data, and suspected regulated pests should still be reported through official channels.
+    role_in_manufacturing: Supports scouting and decision-making in crop production and plant health programmes.
+    related_systems:
+    - Agricultural drones
+    - Satellite remote sensing
+    - Cloud agriculture platforms
+    - Extension and diagnostic laboratories
+    safety_considerations: AI outputs are advisory; confirm unusual findings with experts and diagnostic laboratories, especially suspected pests or diseases of regulatory concern.
+    defensive_practices:
+    - Validate model results against ground truth
+    - Protect training data and models from tampering
+    - Review vendor data-use terms
+    standards_and_resources:
+    - USDA APHIS plant health resources
+    - NIST Cybersecurity Framework 2.0
+  sources:
+  - usda-aphis
+  - nist-csf-2
+  related:
+  - technology:agricultural-drones
+  - technology:satellite-remote-sensing
+  - segment:crop-production
+  - ASSOCIATED_WITH threat:plant-pest-introduction
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  - org:usda-aphis
+  last_verified: *id001
+- slug: satellite-remote-sensing
+  name: Satellite remote sensing for agriculture
+  category: Emerging technologies
+  summary: Satellites capture images and measurements of fields, rangeland and water from space, revealing crop health, planted area, soil moisture and damage after storms or drought. Government and commercial programmes provide this data.
+  details:
+    layer: cross
+    what_it_does: Collects multispectral and other imagery that is processed into vegetation indices, crop maps and change detection products.
+    why_it_matters: Provides a consistent, wide-area view for farmers, insurers, lenders, analysts and agencies, including USDA statistical crop maps.
+    role_in_manufacturing: Supports crop monitoring, yield forecasting, conservation programmes and disaster assessment.
+    related_systems:
+    - Cloud agriculture platforms
+    - AI analytics
+    - Farm management information systems
+    - Government statistical programmes
+    safety_considerations: Imagery is an indirect measurement; decisions should be checked on the ground.
+    defensive_practices:
+    - Verify data provenance
+    - Secure accounts with imagery providers
+    - Keep copies of essential analyses
+    standards_and_resources:
+    - USDA National Agricultural Statistics Service geospatial resources
+    - NASA and USGS Earth observation programmes
+  sources:
+  - usda-nass
+  - applied-insight-editorial
+  related:
+  - technology:ai-crop-disease-detection
+  - technology:cloud-ag-platforms
+  - segment:crop-production
+  - org:usda-nass
+  - guidance:drought-and-severe-weather
+  last_verified: *id001
+- slug: biological-crop-inputs
+  name: Biological crop inputs (biologicals)
+  category: Emerging technologies
+  summary: Biological crop inputs include biopesticides derived from natural materials and biostimulants or microbial products intended to improve plant growth or nutrient uptake. They are a growing complement to conventional inputs.
+  details:
+    layer: cross
+    what_it_does: Uses microorganisms, natural substances or other biologically derived products to protect crops or support plant and soil health.
+    why_it_matters: Interest is driven by resistance management, sustainability goals and regulatory pressures. Biopesticides are regulated by EPA; product claims and performance vary.
+    role_in_manufacturing: Supplies crop production as part of the agricultural inputs sector.
+    related_systems:
+    - Crop protection products
+    - Seed treatments
+    - Agronomy advice and prescriptions
+    safety_considerations: Follow product labels and storage requirements; biological products can require specific handling such as temperature control.
+    defensive_practices:
+    - Verify product authenticity and suppliers
+    - Maintain records of applications
+    standards_and_resources:
+    - EPA biopesticide resources
+  sources:
+  - epa-pesticides
+  related:
+  - material:crop-protection-products
+  - segment:agricultural-inputs
+  - regulation:fifra
+  - org:epa
+  - ASSOCIATED_WITH threat:economically-motivated-adulteration
+  last_verified: *id001
+- slug: alternative-proteins
+  name: Alternative proteins
+  category: Emerging technologies
+  summary: Alternative proteins include plant-based products, foods made using fermentation, and cultivated meat, developed as alternatives or complements to conventional animal products.
+  details:
+    layer: cross
+    what_it_does: Uses plant ingredients, microbial fermentation or cell culture with food processing technology to create protein foods.
+    why_it_matters: These products are a developing part of the food system, with questions about scale, cost, nutrition, labelling and consumer acceptance.
+    role_in_manufacturing: Adds new product categories and ingredient supply chains to food manufacturing.
+    related_systems:
+    - Food processing automation
+    - Fermentation and bioprocess control
+    - Ingredient supply chains
+    safety_considerations: Allergen control and labelling are important, as many alternative proteins use common allergens; standard food-safety requirements apply.
+    defensive_practices:
+    - Protect formulations and process data
+    - Apply OT security practices to processing equipment
+    standards_and_resources:
+    - FDA food resources
+    - USDA Agricultural Research Service
+  sources:
+  - fda
+  - usda-ars
+  related:
+  - technology:cultivated-meat
+  - segment:food-manufacturing
+  - commodity:soybeans
+  - safety:allergen-control
+  last_verified: *id001
+- slug: digital-traceability-ledgers
+  name: Digital traceability ledgers
+  category: Emerging technologies
+  summary: Digital traceability ledgers, including distributed-ledger (blockchain) approaches, aim to let supply chain partners share tamper-evident records of where food came from and how it moved.
+  details:
+    layer: enterprise_it
+    what_it_does: Records traceability events in shared databases with cryptographic integrity features that make undetected changes harder.
+    why_it_matters: Can speed tracing in recalls and support provenance claims, but value depends on data quality at entry, participation across the chain and interoperability with standards.
+    role_in_manufacturing: Connects farms, processors, distributors and retailers in shared traceability records.
+    related_systems:
+    - Traceability systems
+    - ERP and WMS
+    - GS1 identifiers
+    safety_considerations: A ledger protects records after entry but cannot correct wrong data entered at the source.
+    defensive_practices:
+    - Validate data at entry
+    - Manage participant identities and access
+    - Plan for platform outages
+    standards_and_resources:
+    - GS1 standards
+    - FDA FSMA Food Traceability Rule
+  sources:
+  - gs1-standards
+  - fda-fsma
+  related:
+  - technology:traceability-systems
+  - safety:food-traceability
+  - regulation:fsma-food-traceability
+  - ASSOCIATED_WITH threat:economically-motivated-adulteration
+  - ASSOCIATED_WITH threat:data-integrity-manipulation
+  last_verified: *id001
+- slug: agrivoltaics
+  name: Agrivoltaics
+  category: Emerging technologies
+  summary: Agrivoltaics combines solar power generation with agriculture on the same land, such as grazing sheep or growing crops beneath or between solar panels.
+  details:
+    layer: cross
+    what_it_does: Places solar arrays so that land can also support crops, pollinator habitat or grazing.
+    why_it_matters: Could provide farmers with additional income and energy, with research continuing on crop yields, land use and system design.
+    role_in_manufacturing: Links farming with energy generation on working land.
+    related_systems:
+    - Solar inverters and monitoring systems
+    - Grid interconnection
+    - Farm energy systems
+    safety_considerations: Electrical safety around solar arrays for workers and livestock is essential.
+    defensive_practices:
+    - Secure inverter and solar monitoring connections
+    - Manage vendor remote access
+    standards_and_resources:
+    - U.S. Department of Energy solar research resources
+  sources:
+  - applied-insight-editorial
+  related:
+  - sector:energy
+  - material:electricity
+  - commodity:sheep-lambs
+  - segment:crop-production
+  - PROTECTED_BY control:vendor-access-control
+  last_verified: *id001

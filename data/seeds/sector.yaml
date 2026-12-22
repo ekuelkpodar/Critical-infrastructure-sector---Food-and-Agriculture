@@ -1,0 +1,83 @@
+# Sector profile: the deployment-specific choices the API and UI need that are not content or data.
+# A unified 16-sector platform can load one of these per sector; nothing in it is a statistic.
+# Every KPI references an observation (metric + entity [+ dataset]) loaded from a snapshot, and a
+# KPI whose observation is missing is simply omitted (the overview then lists it as not available).
+slug: food-and-agriculture
+title: Food and Agriculture Intelligence Atlas
+short_title: Food & Agriculture Atlas
+profile_sources: [cisa-food-ag-sector, cisa-sectors]
+srma_note: USDA and HHS (through FDA) are the co-Sector Risk Management Agencies.
+
+overview_kpis:
+  - {id: cash-receipts, label: Farm cash receipts, metric: farm-cash-receipts, entity: "commodity-group:all-commodities", dataset: ers-farm-income, group: Farm economy, note: "Sales of crops and livestock. The latest year is usually an ERS forecast; see the quality flag."}
+  - {id: net-farm-income, label: Net farm income, metric: net-farm-income, entity: "farm-sector:all", dataset: ers-farm-income, group: Farm economy, note: "Can be negative. Forecast years are flagged."}
+  - {id: production-expenses, label: Farm production expenses, metric: farm-production-expenses, entity: "expense:total", dataset: ers-farm-income, group: Farm economy}
+  - {id: gov-payments, label: Government payments to farmers, metric: farm-government-payments, entity: "farm-sector:all", dataset: ers-farm-income, group: Farm economy}
+  - {id: farm-share, label: Farm share of the food dollar, metric: food-dollar-farm-share, entity: "fd:Xf1000", dataset: ers-food-dollar, group: Food dollar, note: "Cents of each domestic food dollar paid to farms for raw commodities."}
+  - {id: food-service-share, label: Food services share of the food dollar, metric: food-dollar-industry-share, entity: "fd:Xf1000:ig10", dataset: ers-food-dollar, group: Food dollar}
+  - {id: food-total-spending, label: Total food spending (Food Dollar base), metric: food-dollar-spending, entity: "fd:Xf1000:total", dataset: ers-food-dollar, group: Food dollar}
+  - {id: fah, label: Food-at-home spending, metric: food-expenditure, entity: "channel:food-at-home", dataset: ers-food-expenditure, group: Consumers}
+  - {id: fafh, label: Food-away-from-home spending, metric: food-expenditure, entity: "channel:food-away-from-home", dataset: ers-food-expenditure, group: Consumers}
+  - {id: cpi-food, label: Consumer price index, food, metric: consumer-price-index, entity: "cpi:food", dataset: bls-food-series, group: Consumers, note: "Index level (1982-84=100). Compare changes over time, not levels across categories."}
+  - {id: food-insecurity, label: Households with food insecurity, metric: food-insecurity-prevalence, entity: "households:all", dataset: ers-food-security, group: Food security}
+  - {id: vlfs, label: Households with very low food security, metric: very-low-food-security-prevalence, entity: "households:all", dataset: ers-food-security, group: Food security}
+  - {id: snap-people, label: SNAP participants (monthly average), metric: snap-participation, entity: "program:snap", dataset: fns-snap-national, group: Food security}
+  - {id: snap-benefits, label: SNAP benefits, metric: snap-benefits, entity: "program:snap", dataset: fns-snap-national, group: Food security}
+  - {id: fm-estab, label: Food manufacturing establishments, metric: establishments, entity: "naics:311", dataset: census-cbp-food-agriculture, group: Industry, note: "County Business Patterns, establishments with paid employees."}
+  - {id: fm-emp, label: Food manufacturing employment (mid-March), metric: employment, entity: "naics:311", dataset: census-cbp-food-agriculture, group: Industry}
+  - {id: fm-ces, label: Food manufacturing employment (monthly estimate), metric: employment, entity: "naics:311", dataset: bls-food-series, group: Industry, note: "BLS Current Employment Statistics. A different programme from CBP, so the two counts differ."}
+  - {id: rest-estab, label: Food services and drinking places establishments, metric: establishments, entity: "naics:722", dataset: census-cbp-food-agriculture, group: Industry}
+  - {id: corn, label: Corn production, metric: agricultural-production, entity: "commodity:corn", dataset: faostat-crops-livestock, group: Production and trade}
+  - {id: food-exports, label: Food exports (excluding fish), metric: agricultural-export-value, entity: "commodity-group:food-excluding-fish", dataset: faostat-trade-crops-livestock, group: Production and trade}
+  - {id: food-imports, label: Food imports (excluding fish), metric: agricultural-import-value, entity: "commodity-group:food-excluding-fish", dataset: faostat-trade-crops-livestock, group: Production and trade}
+  - {id: n-use, label: Nitrogen fertilizer use in agriculture, metric: fertilizer-agricultural-use, entity: "nutrient:N", dataset: faostat-fertilizers-nutrient, group: Production and trade}
+
+not_available:
+  - {label: "Number of farms, land in farms and market value of products sold by state (Census of Agriculture)", reason: "Adapter implemented (nass-census) but USDA NASS Quick Stats requires a free API key (ATLAS_NASS_API_KEY); it has not been run.", source: nass-census-ag}
+  - {label: Farm-level and county-level statistics, reason: "Out of scope by design: the Atlas does not publish statistics below state level.", source: applied-insight-editorial}
+  - {label: "Food price forecasts", reason: "Not ingested. Published monthly in the ERS Food Price Outlook.", source: ers-food-price-outlook}
+  - {label: "Detailed U.S. agricultural trade by HS code and partner", reason: "Not ingested. Available from USDA FAS GATS and Census trade data (API key required for Census). FAOSTAT trade is shown instead.", source: census-trade}
+  - {label: "Foodborne illness and recall counts", reason: "Not ingested as statistics. CDC and FDA publish outbreak and recall lists; the Atlas documents selected incidents qualitatively.", source: cdc-outbreaks}
+
+industries:
+  default_entity: "naics:311"
+  establishments_dataset: census-cbp-food-agriculture
+  note: "The core NAICS codes are crop and animal production (111-112), agricultural support (115), food manufacturing (311) and beverage manufacturing (312). County Business Patterns does not cover farms (111-112), so they show no establishment counts here; farm economics come from USDA ERS and FAOSTAT. Distribution, retail and food service are classified elsewhere and appear in the Ecosystem module."
+
+atlas:
+  default_metric: farm-cash-receipts
+  default_entity: "commodity-group:all-commodities"
+  change_dataset: census-cbp-food-agriculture
+  change_default_entity: "naics:311"
+  headline_entities: ["commodity-group:all-commodities", "farm-sector:all", "expense:total", "households:all", "naics:311", "naics:722", "naics:445"]
+  composition: {metric: farm-cash-receipts, prefix: "commodity-group:", exclude: ["commodity-group:all-commodities", "commodity-group:crops", "commodity-group:livestock-products"]}
+  planned_layers: ["Number of farms and land in farms (Census of Agriculture, needs a NASS key)", "Agricultural trade by state of export", "Regional food price indexes"]
+
+guided_paths:
+  - slug: from-gas-to-grain
+    title: From natural gas to the dinner table
+    description: How natural gas becomes nitrogen fertilizer, grows corn and wheat, and ends up in bread and meat.
+    keys: ["material:natural-gas", "material:nitrogen-fertilizer", "sector:chemical", "commodity:corn", "commodity:wheat", "journey:bread-wheat-to-loaf", "facility:flour-mill"]
+  - slug: defending-the-food-plant
+    title: Defending the food plant
+    description: Follow ransomware to the controls that address it, the standards behind them and incidents that taught the lessons.
+    keys: ["threat:ransomware", "control:offline-backups", "control:network-segmentation", "control:it-ot-separation", "regulation:nist-csf-2", "technology:food-plant-scada", "incident:jbs-ransomware-2021"]
+  - slug: biosecurity-chain
+    title: Keeping animal disease out
+    description: How on-farm biosecurity, surveillance and response connect, and what avian influenza showed.
+    keys: ["threat:animal-disease-introduction", "safety:on-farm-biosecurity", "guidance:foreign-animal-disease-response", "org:usda-aphis", "incident:hpai-2022-present", "commodity:eggs"]
+  - slug: produce-safety
+    title: From field to recall
+    description: Produce safety on the farm, traceability through the chain and what outbreak investigations found.
+    keys: ["commodity:lettuce", "safety:produce-safety", "regulation:fsma-produce-safety", "safety:food-traceability", "regulation:fsma-food-traceability", "incident:romaine-ecoli-2018"]
+
+assistant_examples:
+  - What does the farm share of the food dollar measure?
+  - How does a hamburger get from pasture to plate?
+  - What controls address ransomware in food processing plants?
+  - Which regulations implement FSMA preventive controls?
+  - What did the 2022 avian influenza outbreak teach about biosecurity?
+  - Which datasets describe food insecurity?
+
+integrations:
+  graph_namespace: food-and-agriculture

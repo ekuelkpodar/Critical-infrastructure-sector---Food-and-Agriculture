@@ -1,0 +1,411 @@
+# Interactive farm-to-table journeys. Each journey is a simplified, educational path of generic
+# stages. It describes no real company, facility or route. Stages carry no numbers. `data` entries
+# point at observations (metric + entity key) that the journey page fetches live, so every value
+# shown keeps its own source, period and dataset version. When a series is missing, the page shows
+# "not available". It never shows 0.
+# Stage `kind` is one of: inputs, farm, first_handler, processing, distribution, retail, consumer.
+table: food_journeys
+items:
+  - slug: bread-wheat-to-loaf
+    name: "Bread: from wheat field to loaf"
+    category: Grains
+    summary: Follow wheat from a Great Plains field through an elevator, a flour mill and a bakery to a loaf on a grocery shelf, and see why the farmer's share of a loaf is small.
+    details:
+      what_it_shows: How a bulk commodity becomes a branded, perishable product, and how milling, baking, packaging, transport and retail add cost and value along the way.
+      key_lessons: [Grain is stored and traded long before it becomes food, Flour milling is a specialised step with combustible dust hazards, "Most of the retail price pays for processing, packaging, transport and retailing", Bread prices are tracked in the CPI cereals and bakery products index]
+      food_dollar_note: The ERS Food Dollar shows the farm share for all domestic food spending; the farm share of a single product such as bread is typically lower than that average.
+    stages:
+      - key: inputs
+        kind: inputs
+        title: Seed, fertilizer and fuel
+        description: Farmers buy seed, nitrogen fertilizer, crop protection products and diesel fuel before planting winter wheat in autumn.
+        links: ["material:seed", "material:nitrogen-fertilizer", "material:diesel-fuel"]
+        data: [{metric: farm-production-expenses, entity: "expense:fertilizer", label: "U.S. farm fertilizer expenses"}]
+      - key: farm
+        kind: farm
+        title: Wheat farm
+        description: Winter wheat overwinters as a young plant, resumes growth in spring and is harvested by combine in early summer.
+        links: ["commodity:wheat", "industry:1111"]
+        data: [{metric: agricultural-production, entity: "commodity:wheat", label: "U.S. wheat production (FAOSTAT)"}, {metric: farm-cash-receipts, entity: "commodity:wheat", label: "Wheat cash receipts (ERS)"}]
+      - key: elevator
+        kind: first_handler
+        title: Country and terminal elevators
+        description: Grain is weighed, graded by class and quality, stored and shipped by truck, rail or barge to mills and export terminals.
+        links: ["facility:grain-elevator", "facility:export-grain-terminal", "safety:grain-handling-safety"]
+        data: [{metric: agricultural-export-value, entity: "commodity:wheat", label: "U.S. wheat export value (FAOSTAT)"}]
+      - key: mill
+        kind: processing
+        title: Flour mill
+        description: Mills clean and temper the wheat, grind it between rollers and sift it into flour of specified protein and ash content.
+        links: ["facility:flour-mill", "industry:3112"]
+        data: [{metric: establishments, entity: "naics:3112", label: "Grain and oilseed milling establishments (CBP)"}]
+      - key: bakery
+        kind: processing
+        title: Commercial bakery
+        description: Bakeries mix, ferment, bake, cool, slice and package bread on continuous lines, under FDA preventive controls.
+        links: ["industry:3118", "safety:preventive-controls-human-food", "safety:allergen-control"]
+        data: [{metric: establishments, entity: "naics:3118", label: "Bakery and tortilla establishments (CBP)"}, {metric: employment, entity: "naics:3118", label: "Bakery and tortilla employment (CBP)"}]
+      - key: distribution
+        kind: distribution
+        title: Direct store delivery
+        description: Bread is perishable, so many bakeries deliver directly to stores several times a week rather than through warehouses.
+        links: ["segment:food-wholesale-distribution"]
+        data: []
+      - key: retail
+        kind: retail
+        title: Grocery shelf
+        description: The loaf is sold in a supermarket, convenience store or club store.
+        links: ["segment:grocery-retail", "facility:grocery-store"]
+        data: [{metric: consumer-price-index, entity: "cpi:cereals-bakery", label: "CPI: cereals and bakery products"}]
+      - key: consumer
+        kind: consumer
+        title: Your table
+        description: Each dollar spent on food is split among farms, processors, transporters, retailers and others. The Food Dollar Explorer shows that split for all food.
+        links: ["journey:corn-field-to-everything"]
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1102", label: "Farm share of spending on bakery products (ERS)"}, {metric: food-dollar-farm-share, entity: "fd:Xf1000", label: "Farm share of all food spending (ERS)"}]
+    sources: [ers-food-dollar, ers-farm-income, faostat, census-cbp, bls-ppi, applied-insight-editorial]
+    related: ["commodity:wheat", "facility:flour-mill", "facility:grain-elevator", "industry:3118", "course:how-food-reaches-your-table", "course:understanding-the-food-dollar"]
+    last_verified: 2026-12-20
+
+  - slug: milk-farm-to-fridge
+    name: "Milk: from dairy farm to fridge"
+    category: Dairy
+    summary: Milk is produced every day, travels in insulated tankers within hours, is pasteurised and packaged, and must stay cold all the way to your refrigerator.
+    details:
+      what_it_shows: Why dairy is a continuous, time-critical supply chain, where a disruption at any step quickly means spoiled milk.
+      key_lessons: [Cows are milked every day, so farms cannot pause production, Pasteurisation is the critical food safety step, Power and refrigeration failures are a major risk, Milk prices are tracked in the CPI dairy index]
+      food_dollar_note: Processing, packaging and refrigerated distribution account for much of the retail price.
+    stages:
+      - key: inputs
+        kind: inputs
+        title: Feed, forage and animal health
+        description: Dairy rations combine forage such as hay and silage with grain, protein meal and minerals.
+        links: ["material:animal-feed", "commodity:hay", "material:animal-health-products"]
+        data: [{metric: farm-production-expenses, entity: "expense:feed", label: "U.S. farm feed expenses"}]
+      - key: farm
+        kind: farm
+        title: Dairy farm
+        description: Cows are milked two or three times a day, sometimes by robots. Milk is cooled in bulk tanks.
+        links: ["facility:dairy-farm", "commodity:dairy-milk", "technology:robotic-milking"]
+        data: [{metric: agricultural-production, entity: "commodity:dairy-milk", label: "U.S. raw cow milk production (FAOSTAT)"}, {metric: farm-cash-receipts, entity: "commodity:dairy-milk", label: "Dairy cash receipts (ERS)"}]
+      - key: hauling
+        kind: first_handler
+        title: Milk tanker
+        description: Insulated tankers collect milk from farms, often daily, sampling each load for quality and antibiotic residues.
+        links: ["safety:sanitary-transportation", "safety:cold-chain-temperature-control"]
+        data: []
+      - key: plant
+        kind: processing
+        title: Dairy processing plant
+        description: Milk is separated, standardised, pasteurised, homogenised and filled into cartons and jugs, with clean-in-place systems sanitising equipment between runs.
+        links: ["facility:dairy-processing-plant", "industry:3115", "technology:clean-in-place-systems"]
+        data: [{metric: establishments, entity: "naics:3115", label: "Dairy product manufacturing establishments (CBP)"}]
+      - key: distribution
+        kind: distribution
+        title: Refrigerated distribution
+        description: Refrigerated trucks deliver to distribution centres and stores.
+        links: ["segment:cold-chain-logistics", "facility:cold-storage-warehouse"]
+        data: [{metric: establishments, entity: "naics:49312", label: "Refrigerated warehousing establishments (CBP)"}]
+      - key: retail
+        kind: retail
+        title: Dairy case
+        description: Milk is displayed in refrigerated cases and rotated by date.
+        links: ["facility:grocery-store"]
+        data: [{metric: consumer-price-index, entity: "cpi:dairy", label: "CPI: dairy and related products"}]
+      - key: consumer
+        kind: consumer
+        title: Your fridge
+        description: Keep milk cold and use it by its date.
+        links: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1108", label: "Farm share of spending on fresh milk (ERS)"}]
+    sources: [ers-farm-income, faostat, census-cbp, fda, usda-ams, applied-insight-editorial]
+    related: ["commodity:dairy-milk", "facility:dairy-farm", "facility:dairy-processing-plant", "guidance:power-outage-planning", "course:livestock-101"]
+    last_verified: 2026-12-20
+
+  - slug: burger-pasture-to-plate
+    name: "Hamburger: from pasture to plate"
+    category: Meat
+    summary: A beef cattle journey through cow-calf ranches, feedlots, a packing plant and a restaurant kitchen, with feed, animal health and food safety at every step.
+    details:
+      what_it_shows: The long, multi-year beef supply chain, the concentration of packing capacity, and the restaurant's large share of a burger's price.
+      key_lessons: [Beef cattle often change hands several times before slaughter, USDA FSIS inspectors are present at every slaughter plant, Cooking ground beef thoroughly reduces pathogen risk, The 2021 JBS ransomware attack briefly disrupted beef processing]
+      food_dollar_note: For a restaurant burger, the food service industry group takes the largest share of each food dollar.
+    stages:
+      - key: ranch
+        kind: farm
+        title: Cow-calf ranch
+        description: Calves are born and raised on pasture with their mothers.
+        links: ["commodity:cattle", "industry:1121"]
+        data: [{metric: livestock-inventory, entity: "commodity:cattle", label: "U.S. cattle inventory (FAOSTAT)"}]
+      - key: feedlot
+        kind: farm
+        title: Feedlot
+        description: Cattle are finished on rations of grain, forage and by-products.
+        links: ["facility:feedlot", "material:animal-feed", "commodity:corn"]
+        data: [{metric: farm-cash-receipts, entity: "commodity:cattle", label: "Cattle and calves cash receipts (ERS)"}]
+      - key: packing
+        kind: processing
+        title: Packing plant
+        description: Cattle are humanely slaughtered and carcasses chilled, inspected, fabricated into cuts and ground beef under FSIS inspection.
+        links: ["facility:meat-poultry-processing-plant", "industry:3116", "REGULATED_BY regulation:fmia", "safety:pathogen-reduction-meat-poultry"]
+        data: [{metric: agricultural-production, entity: "commodity:cattle", label: "U.S. beef production (FAOSTAT)"}, {metric: establishments, entity: "naics:3116", label: "Animal slaughtering and processing establishments (CBP)"}]
+      - key: distribution
+        kind: distribution
+        title: Food service distributor
+        description: Broadline distributors deliver frozen and fresh patties to restaurants.
+        links: ["segment:food-wholesale-distribution", "facility:food-distribution-center"]
+        data: []
+      - key: restaurant
+        kind: retail
+        title: Restaurant kitchen
+        description: Patties are cooked to a safe internal temperature and served.
+        links: ["facility:restaurant-kitchen", "segment:food-service"]
+        data: [{metric: consumer-price-index, entity: "cpi:food-away-from-home", label: "CPI: food away from home"}, {metric: consumer-price-index, entity: "cpi:beef-veal", label: "CPI: beef and veal (retail)"}]
+      - key: consumer
+        kind: consumer
+        title: Your plate
+        description: Food away from home is a large share of U.S. food spending.
+        links: []
+        data: [{metric: food-expenditure, entity: "channel:food-away-from-home", label: "Food-away-from-home spending (ERS)"}, {metric: food-dollar-farm-share, entity: "fd:Xf1202", label: "Farm share of food at limited-service restaurants (ERS)"}]
+    sources: [ers-farm-income, faostat, census-cbp, usda-fsis, ers-food-expenditure, applied-insight-editorial]
+    related: ["commodity:cattle", "facility:feedlot", "facility:meat-poultry-processing-plant", "incident:jbs-ransomware-2021", "course:livestock-101"]
+    last_verified: 2026-12-20
+
+  - slug: salad-field-to-bowl
+    name: "Salad: from field to bowl"
+    category: Fresh produce
+    summary: Leafy greens are harvested, cooled within hours, washed, bagged and kept cold, and because salad is eaten raw, every step focuses on preventing contamination.
+    details:
+      what_it_shows: Why fresh produce safety relies on prevention on the farm, a fast cold chain and traceability for quick recalls.
+      key_lessons: [Leafy greens are eaten raw, so there is no cooking step to kill pathogens, Water quality and nearby animal operations matter on the farm, Rapid cooling extends shelf life, Traceability records speed up outbreak investigations]
+      food_dollar_note: Packaged salads carry significant processing, packaging and cold-chain costs.
+    stages:
+      - key: farm
+        kind: farm
+        title: Leafy greens farm
+        description: Lettuce is grown in coastal California in summer and the desert Southwest in winter.
+        links: ["commodity:lettuce", "safety:produce-safety", "material:irrigation-water", "material:farm-labor"]
+        data: [{metric: farm-cash-receipts, entity: "commodity:lettuce", label: "Lettuce cash receipts (ERS)"}, {metric: agricultural-production, entity: "commodity:lettuce", label: "Lettuce and chicory production (FAOSTAT)"}]
+      - key: cooling
+        kind: first_handler
+        title: Cooling and packing
+        description: Harvested greens are vacuum-cooled or hydro-cooled quickly to remove field heat.
+        links: ["facility:produce-packinghouse", "safety:cold-chain-temperature-control"]
+        data: []
+      - key: processing
+        kind: processing
+        title: Fresh-cut processor
+        description: Greens are washed in sanitised water, dried, mixed and bagged in modified atmosphere.
+        links: ["industry:3114", "safety:environmental-monitoring-listeria", "safety:food-traceability"]
+        data: []
+      - key: distribution
+        kind: distribution
+        title: Cold chain
+        description: Refrigerated trucks and distribution centres keep products cold.
+        links: ["segment:cold-chain-logistics", "technology:cold-chain-monitoring"]
+        data: []
+      - key: retail
+        kind: retail
+        title: Produce section
+        description: Bagged salads are displayed in refrigerated cases.
+        links: ["facility:grocery-store"]
+        data: [{metric: consumer-price-index, entity: "cpi:fruits-vegetables", label: "CPI: fruits and vegetables"}]
+      - key: consumer
+        kind: consumer
+        title: Your bowl
+        description: Keep salads refrigerated and follow recall notices.
+        links: ["safety:recall-readiness"]
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1123", label: "Farm share of fresh-cut produce and grab-and-go foods (ERS)"}, {metric: food-dollar-farm-share, entity: "fd:Xf1114", label: "Farm share of fresh vegetables (ERS)"}]
+    sources: [ers-farm-income, faostat, fda-fsma, cdc-foodsafety, applied-insight-editorial]
+    related: ["commodity:lettuce", "incident:romaine-ecoli-2018", "safety:produce-safety", "REGULATED_BY regulation:fsma-produce-safety", "course:food-safety-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: chicken-egg-to-entree
+    name: "Chicken: from egg to entree"
+    category: Poultry
+    summary: The integrated broiler system, with breeder flocks, hatcheries, contract farms, feed mills and processing plants, and the biosecurity that protects it.
+    details:
+      what_it_shows: Vertical integration in poultry and why avian influenza and power failures are such important risks.
+      key_lessons: [Integrators coordinate genetics, feed, grow-out and processing, Contract growers raise birds in climate-controlled houses, Biosecurity keeps disease out of flocks, Poultry processing is inspected by USDA FSIS]
+      food_dollar_note: Much chicken is sold further processed or in restaurants, where those industries take most of the food dollar.
+    stages:
+      - key: hatchery
+        kind: farm
+        title: Breeder flock and hatchery
+        description: Breeder hens lay fertile eggs that hatch in incubators.
+        links: ["industry:1123"]
+        data: []
+      - key: feed
+        kind: inputs
+        title: Feed mill
+        description: Integrator feed mills blend corn and soybean meal into rations.
+        links: ["material:animal-feed", "commodity:corn", "commodity:soybeans"]
+        data: []
+      - key: growout
+        kind: farm
+        title: Contract grow-out farm
+        description: Chicks are raised in ventilated houses with automated feed and water.
+        links: ["facility:poultry-house", "commodity:broilers", "technology:animal-housing-environmental-controls", "safety:on-farm-biosecurity"]
+        data: [{metric: farm-cash-receipts, entity: "commodity:broilers", label: "Broiler cash receipts (ERS)"}, {metric: agricultural-production, entity: "commodity:broilers", label: "U.S. chicken meat production (FAOSTAT)"}]
+      - key: processing
+        kind: processing
+        title: Poultry processing plant
+        description: Birds are processed, chilled, inspected and cut into parts or further processed.
+        links: ["facility:meat-poultry-processing-plant", "REGULATED_BY regulation:ppia", "safety:pathogen-reduction-meat-poultry"]
+        data: [{metric: agricultural-export-value, entity: "commodity:broilers", label: "U.S. chicken meat export value (FAOSTAT)"}]
+      - key: distribution
+        kind: distribution
+        title: Distribution
+        description: Fresh and frozen chicken moves through refrigerated distribution.
+        links: ["segment:cold-chain-logistics"]
+        data: []
+      - key: retail
+        kind: retail
+        title: Store or restaurant
+        description: Chicken is sold fresh, frozen or prepared.
+        links: ["facility:grocery-store", "facility:restaurant-kitchen"]
+        data: [{metric: consumer-price-index, entity: "cpi:meats-poultry-fish-eggs", label: "CPI: meats, poultry, fish and eggs"}]
+      - key: consumer
+        kind: consumer
+        title: Your entree
+        description: Cook poultry thoroughly and avoid cross-contamination.
+        links: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1106", label: "Farm share of spending on poultry (ERS)"}]
+    sources: [ers-farm-income, faostat, usda-aphis, usda-fsis, applied-insight-editorial]
+    related: ["commodity:broilers", "commodity:eggs", "incident:hpai-2022-present", "threat:animal-disease-introduction", "course:animal-and-plant-health"]
+    last_verified: 2026-12-20
+
+  - slug: orange-juice-grove-to-glass
+    name: "Orange juice: from grove to glass"
+    category: Fruit
+    summary: Florida oranges are squeezed, pasteurised and stored as juice or concentrate, and citrus greening disease is reshaping the whole chain.
+    details:
+      what_it_shows: How plant disease and hurricanes affect a perennial crop, and how imports fill the gap.
+      key_lessons: [Orange trees take years to reach full production, Citrus greening (huanglongbing) has sharply reduced Florida production, Juice processing follows the FDA juice HACCP regulation, Imports supply a growing share of juice]
+      food_dollar_note: Juice processing, packaging and distribution account for much of the price.
+    stages:
+      - key: grove
+        kind: farm
+        title: Citrus grove
+        description: Growers manage tree health, irrigation and pests, including the psyllid that spreads citrus greening.
+        links: ["commodity:oranges", "threat:plant-pest-introduction", "industry:1113"]
+        data: [{metric: agricultural-production, entity: "commodity:oranges", label: "U.S. orange production (FAOSTAT)"}, {metric: farm-cash-receipts, entity: "commodity:oranges", label: "Orange cash receipts (ERS)"}]
+      - key: juice
+        kind: processing
+        title: Juice plant
+        description: Oranges are washed, extracted, pasteurised and either packaged or concentrated and stored.
+        links: ["industry:3114", "safety:haccp"]
+        data: [{metric: agricultural-import-value, entity: "commodity:oranges", label: "U.S. orange import value (FAOSTAT, fresh fruit)"}]
+      - key: distribution
+        kind: distribution
+        title: Distribution
+        description: Chilled juice moves through the cold chain; concentrate is shelf-stable or frozen.
+        links: ["segment:cold-chain-logistics"]
+        data: []
+      - key: retail
+        kind: retail
+        title: Store
+        description: Juice is sold chilled, frozen or shelf-stable.
+        links: ["facility:grocery-store"]
+        data: [{metric: consumer-price-index, entity: "cpi:nonalcoholic-beverages", label: "CPI: nonalcoholic beverages"}]
+      - key: consumer
+        kind: consumer
+        title: Your glass
+        description: Pasteurised juice reduces the risk of foodborne illness.
+        links: []
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1125", label: "Farm share of fruit and vegetable juices (ERS)"}]
+    sources: [ers-farm-income, faostat, usda-aphis, fda, applied-insight-editorial]
+    related: ["commodity:oranges", "threat:plant-pest-introduction", "course:animal-and-plant-health"]
+    last_verified: 2026-12-20
+
+  - slug: corn-field-to-everything
+    name: "Corn: from field to (almost) everything"
+    category: Grains
+    summary: One bushel of corn can branch into animal feed, ethanol, sweeteners, starch and exports. This journey shows how a single commodity spreads across the economy.
+    details:
+      what_it_shows: Why the corn market links food, energy and trade, and why corn reaches consumers mostly indirectly.
+      key_lessons: [Most corn feeds animals or makes ethanol, Corn processors make sweeteners, starch and oil, Exports depend on rail, barge and port logistics, Corn prices ripple into meat, dairy and egg costs]
+      food_dollar_note: Corn's value is embedded in many foods; no single product shows its farm share.
+    stages:
+      - key: inputs
+        kind: inputs
+        title: Inputs
+        description: Seed, nitrogen fertilizer, crop protection, fuel and machinery.
+        links: ["material:seed", "material:nitrogen-fertilizer", "material:farm-machinery"]
+        data: [{metric: fertilizer-agricultural-use, entity: "nutrient:N", label: "U.S. nitrogen fertilizer use in agriculture (FAOSTAT)"}]
+      - key: farm
+        kind: farm
+        title: Corn farm
+        description: Corn is planted in spring, harvested in autumn and dried and stored.
+        links: ["commodity:corn", "technology:gnss-auto-guidance", "technology:yield-monitoring"]
+        data: [{metric: agricultural-production, entity: "commodity:corn", label: "U.S. corn production (FAOSTAT)"}, {metric: farm-cash-receipts, entity: "commodity:corn", label: "Corn cash receipts (ERS)"}]
+      - key: elevator
+        kind: first_handler
+        title: Elevator
+        description: Grain is aggregated for feed mills, processors, ethanol plants and exporters.
+        links: ["facility:grain-elevator", "facility:export-grain-terminal"]
+        data: [{metric: agricultural-export-value, entity: "commodity:corn", label: "U.S. corn export value (FAOSTAT)"}]
+      - key: feed
+        kind: processing
+        title: Feed, ethanol and processing
+        description: Feed mills, ethanol plants and wet and dry mills turn corn into feed, fuel, sweeteners and starch.
+        links: ["industry:3111", "industry:3112", "material:animal-feed", "sector:energy"]
+        data: [{metric: establishments, entity: "naics:3111", label: "Animal food manufacturing establishments (CBP)"}]
+      - key: animals
+        kind: farm
+        title: Livestock and poultry
+        description: Corn-based feed becomes meat, milk and eggs.
+        links: ["commodity:cattle", "commodity:hogs", "commodity:broilers"]
+        data: []
+      - key: consumer
+        kind: consumer
+        title: Everything
+        description: Corn shows up in meat, dairy, sweeteners, snacks and the fuel in many cars.
+        links: ["journey:burger-pasture-to-plate", "journey:chicken-egg-to-entree"]
+        data: []
+    sources: [ers-farm-income, faostat, census-cbp, applied-insight-editorial]
+    related: ["commodity:corn", "commodity:soybeans", "sector:energy", "sector:transportation-systems", "course:crops-101"]
+    last_verified: 2026-12-20
+
+  - slug: catfish-pond-to-plate
+    name: "Catfish: from pond to plate"
+    category: Aquaculture
+    summary: Farm-raised catfish grow in Southern ponds on feed made from corn and soybeans, then go live to processing plants inspected by USDA FSIS.
+    details:
+      what_it_shows: How aquaculture links crops, water, energy and food safety, and the unusual case of a fish inspected by USDA.
+      key_lessons: [Catfish feed is largely made from crops, Ponds need aeration and water quality management, Siluriformes fish are inspected by USDA FSIS, Imports compete with domestic catfish]
+      food_dollar_note: Processing and restaurant preparation account for much of the price.
+    stages:
+      - key: hatchery
+        kind: farm
+        title: Hatchery
+        description: Broodstock spawn and fry are raised to fingerlings.
+        links: ["commodity:catfish", "industry:1125"]
+        data: []
+      - key: pond
+        kind: farm
+        title: Pond farm
+        description: Fish grow in aerated ponds and are harvested by seine.
+        links: ["commodity:catfish", "material:animal-feed", "material:electricity"]
+        data: [{metric: farm-cash-receipts, entity: "commodity:catfish", label: "Catfish cash receipts (ERS)"}, {metric: farm-cash-receipts, entity: "commodity:aquaculture", label: "Aquaculture cash receipts (ERS)"}]
+      - key: processing
+        kind: processing
+        title: Processing plant
+        description: Live fish are processed into fresh and frozen fillets under FSIS inspection.
+        links: ["industry:3117", "REGULATED_BY regulation:fmia"]
+        data: [{metric: establishments, entity: "naics:3117", label: "Seafood preparation establishments (CBP)"}]
+      - key: distribution
+        kind: distribution
+        title: Distribution
+        description: Products move frozen or chilled to retailers and restaurants.
+        links: ["segment:cold-chain-logistics"]
+        data: []
+      - key: consumer
+        kind: consumer
+        title: Your plate
+        description: Catfish is popular fried, grilled or blackened.
+        links: ["segment:food-service"]
+        data: [{metric: food-dollar-farm-share, entity: "fd:Xf1107", label: "Farm share of fish and seafood (ERS)"}]
+    sources: [ers-farm-income, census-cbp, usda-fsis, applied-insight-editorial]
+    related: ["commodity:catfish", "commodity:aquaculture", "segment:aquaculture-fisheries", "course:livestock-101"]
+    last_verified: 2026-12-20

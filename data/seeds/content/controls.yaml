@@ -1,0 +1,1980 @@
+# Food and Agriculture Intelligence Atlas (Sector 10) — security_controls.
+# Defensive, educational content. No statistics, incident specifics or facility names are asserted here.
+table: security_controls
+items:
+- slug: asset-inventory
+  name: Asset inventory
+  category: Asset management
+  summary: A maintained list of the hardware, software, accounts, data and cloud services an operation depends on, from office PCs and phones to farm management software and telematics.
+  details:
+    csf_function: Identify
+    objective: Know what needs protecting, who owns it and what it depends on.
+    threats_addressed:
+    - ransomware
+    - supply-chain-software-compromise
+    - third-party-cloud-outage
+    - insider-threat
+    description: For a farm or small cooperative this may be a simple spreadsheet; for a processor or distributor it is usually a managed inventory. It should include connected machinery, sensors, cloud accounts and vendor connections, not only computers.
+    implementation_considerations:
+    - Start with what is critical to planting, harvest, processing, shipping and payroll
+    - Include cloud services, mobile apps and accounts, not just devices
+    - Assign an owner to each asset
+    - Update the inventory when equipment is bought, replaced or retired
+    roles:
+    - Owner or general manager
+    - IT lead or managed service provider
+    - Operations and maintenance staff
+    evidence:
+    - Current inventory with owners and review dates
+    - Records of additions and retirements
+    verification:
+    - Spot-check physical assets against the inventory
+    - Compare inventory with network discovery or vendor account lists
+    standards:
+    - 'NIST Cybersecurity Framework 2.0 (Identify: asset management)'
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: An inventory is only useful if kept current; unmanaged devices brought in by staff or vendors are easy to miss.
+    ot_safety_note: Discovery tools must not be run against barn, plant or irrigation controllers without operations approval; passive or manual methods are often safer for OT.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  related:
+  - control:ot-asset-inventory
+  - control:risk-assessment
+  - GUIDED_BY regulation:nist-csf-2
+  - GUIDED_BY regulation:cisa-cpg
+  - threat:ransomware
+  - threat:supply-chain-software-compromise
+  - threat:third-party-cloud-outage
+  last_verified: &id001 2026-12-20
+- slug: ot-asset-inventory
+  name: OT asset inventory
+  category: Asset management
+  summary: A specific inventory of operational technology such as PLCs, HMIs, SCADA servers, refrigeration and CIP controls, barn controllers, grain systems and irrigation panels, including firmware and communications.
+  details:
+    csf_function: Identify
+    objective: Give engineers and responders an accurate picture of control systems so they can be protected, maintained and restored.
+    threats_addressed:
+    - ot-disruption
+    - ransomware
+    - supply-chain-software-compromise
+    description: Records make, model, firmware, location, network connections, vendor support arrangements and the process each device controls, including whether it affects a food-safety critical control point, animal welfare or worker safety.
+    implementation_considerations:
+    - Build the inventory with plant engineers and maintenance technicians
+    - Prefer passive network monitoring or physical walkdowns over active scanning
+    - Record which assets support critical control points and animal welfare systems
+    - Store backups of programmes alongside the inventory
+    roles:
+    - Plant engineering and maintenance
+    - OT or controls specialists
+    - Integrators and equipment vendors
+    evidence:
+    - OT inventory with firmware versions and network diagrams
+    - Links to configuration backups
+    verification:
+    - Walkdown sampling of assets
+    - Check that firmware records match devices
+    standards:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Older equipment may not reveal its details easily; inventories need ongoing maintenance as lines are modified.
+    ot_safety_note: Active scanning can disrupt some legacy controllers; gather data in coordination with operations and during planned windows if needed.
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  - cisa-cpg
+  related:
+  - control:asset-inventory
+  - technology:food-plant-plc
+  - technology:food-plant-scada
+  - GUIDED_BY regulation:nist-sp-800-82
+  - threat:ot-disruption
+  - threat:ransomware
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: risk-assessment
+  name: Cybersecurity risk assessment
+  category: Risk management
+  summary: A structured look at what could go wrong with the operation's systems and data, how likely it is and how bad it would be, so that effort goes where it matters most.
+  details:
+    csf_function: Identify
+    objective: Prioritise protection according to consequences for food safety, animal welfare, worker safety, customers and the business.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - business-email-compromise
+    - data-integrity-manipulation
+    description: Considers critical seasons and processes, such as harvest receiving at an elevator or kill-floor and cooling operations at a meat plant, and how long each could tolerate an outage.
+    implementation_considerations:
+    - Involve operations, food-safety and finance staff
+    - Consider seasonal peaks and perishability
+    - Use free tools such as CISA assessments where appropriate
+    - Repeat after major changes
+    roles:
+    - Leadership
+    - IT and OT leads
+    - Food-safety and operations managers
+    evidence:
+    - Risk register with owners and treatment decisions
+    verification:
+    - Check that high risks have treatment plans and owners
+    - Confirm assessments are reviewed on schedule
+    standards:
+    - 'NIST Cybersecurity Framework 2.0 (Identify: risk assessment)'
+    - NIST SP 800-82 Rev. 3
+    limitations: Assessments are snapshots; risk changes with technology, suppliers and threats.
+    ot_safety_note: Include consequences for food safety, animal welfare and worker safety alongside business impact when rating OT risks.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  related:
+  - control:asset-inventory
+  - control:governance-roles
+  - GUIDED_BY regulation:nist-csf-2
+  - course:simulation-and-risk-thinking
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:business-email-compromise
+  last_verified: *id001
+- slug: data-classification
+  name: Data classification
+  category: Data protection
+  summary: Sorting information by sensitivity, such as public, internal, confidential and regulated, so that it can be handled appropriately.
+  details:
+    csf_function: Identify
+    objective: Ensure that sensitive farm, member, employee, recipe and research data receives suitable protection.
+    threats_addressed:
+    - data-integrity-manipulation
+    - insider-threat
+    - ransomware
+    description: Food and agriculture organisations hold agronomic and yield data, member and grower financial records, formulations, supplier lists, food-safety records and personal data.
+    implementation_considerations:
+    - Keep categories simple
+    - Label or tag the most sensitive repositories
+    - Link classification to access and encryption rules
+    roles:
+    - Data owners
+    - IT
+    - Legal and compliance
+    evidence:
+    - Classification policy
+    - Inventory of sensitive data stores
+    verification:
+    - Sample repositories for correct handling
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - ISO/IEC 27001
+    limitations: Classification depends on people applying it consistently.
+    ot_safety_note: Food-safety records produced by OT systems may need integrity and retention protections set by regulation or the food-safety plan.
+  sources:
+  - nist-csf-2
+  - iso-27001
+  related:
+  - control:data-encryption
+  - control:precision-ag-data-governance
+  - threat:data-integrity-manipulation
+  - threat:insider-threat
+  - threat:ransomware
+  last_verified: *id001
+- slug: supply-chain-risk-management
+  name: Supply chain risk management
+  category: Supply chain
+  summary: Managing cybersecurity and integrity risks that come from suppliers of technology, ingredients, services and logistics.
+  details:
+    csf_function: Govern
+    objective: Reduce the chance that a supplier problem becomes your incident.
+    threats_addressed:
+    - supply-chain-software-compromise
+    - economically-motivated-adulteration
+    - third-party-cloud-outage
+    - intentional-adulteration
+    description: Covers technology vendors such as machinery manufacturers, integrators and software providers, and connects with food-safety supplier programmes for ingredients and packaging.
+    implementation_considerations:
+    - Identify critical suppliers
+    - Include security and resilience requirements in contracts
+    - Align with FSMA supplier verification programmes
+    - Plan for supplier failure
+    roles:
+    - Procurement
+    - IT and OT leads
+    - Food-safety and quality
+    evidence:
+    - Critical supplier list
+    - Contract clauses
+    - Supplier assessments
+    verification:
+    - Review supplier assessments for critical vendors
+    - Test contingency plans for key suppliers
+    standards:
+    - 'NIST Cybersecurity Framework 2.0 (Govern: cybersecurity supply chain risk management)'
+    - ISA/IEC 62443 series
+    limitations: Visibility into suppliers' own suppliers is limited.
+    ot_safety_note: Changes to OT vendors or integrators should be coordinated with engineering and food-safety staff.
+  sources:
+  - nist-csf-2
+  - isa-62443
+  related:
+  - control:third-party-risk
+  - control:vendor-access-control
+  - safety:foreign-supplier-verification
+  - guidance:supplier-diversification
+  - threat:supply-chain-software-compromise
+  - threat:economically-motivated-adulteration
+  - threat:third-party-cloud-outage
+  last_verified: *id001
+- slug: governance-roles
+  name: Governance, roles and accountability
+  category: Governance
+  summary: Clear assignment of who is responsible for cybersecurity decisions, from the board or farm owner to site managers and vendors.
+  details:
+    csf_function: Govern
+    objective: Make sure cybersecurity has an owner, resources and executive attention.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - insider-threat
+    description: In a family farm this may be the owner and a trusted adviser; in a cooperative or processor it includes executives, board oversight, IT and OT leaders and site managers.
+    implementation_considerations:
+    - Name an accountable executive
+    - Define IT and OT responsibilities
+    - Report risk to leadership regularly
+    roles:
+    - Board or owner
+    - Executive leadership
+    - IT and OT leads
+    evidence:
+    - Documented roles
+    - Leadership reporting records
+    verification:
+    - Confirm roles are filled and understood
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Govern)
+    limitations: Roles alone do not ensure action without resources.
+    ot_safety_note: Responsibility for OT security should be shared with operations leaders who own safe production.
+  sources:
+  - nist-csf-2
+  related:
+  - control:cybersecurity-policy
+  - control:security-metrics
+  - GUIDED_BY regulation:nist-csf-2
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:insider-threat
+  last_verified: *id001
+- slug: cybersecurity-policy
+  name: Cybersecurity policy
+  category: Governance
+  summary: Written, approved rules stating how the organisation protects its systems and data and what is expected of employees, seasonal workers and contractors.
+  details:
+    csf_function: Govern
+    objective: Provide consistent expectations across business, plant and farm environments.
+    threats_addressed:
+    - insider-threat
+    - business-email-compromise
+    - ransomware
+    description: Covers acceptable use, passwords and multifactor authentication, remote access, removable media, vendor access, incident reporting and OT changes.
+    implementation_considerations:
+    - Keep policies short and practical
+    - Write OT rules with operations staff
+    - Make policies available in languages workers use
+    roles:
+    - Leadership
+    - HR
+    - IT and OT leads
+    evidence:
+    - Approved policies
+    - Acknowledgement records
+    verification:
+    - Check practices match policy
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Govern)
+    - ISO/IEC 27001
+    limitations: Policies need training and follow-up to have effect.
+    ot_safety_note: Any change that touches plant, barn or field control systems must be assessed with operations, food-safety and maintenance staff first, because availability and safe operation come before security convenience.
+  sources:
+  - nist-csf-2
+  - iso-27001
+  related:
+  - control:governance-roles
+  - control:security-awareness-training
+  - threat:insider-threat
+  - threat:business-email-compromise
+  - threat:ransomware
+  last_verified: *id001
+- slug: third-party-risk
+  name: Third-party risk management
+  category: Supply chain
+  summary: Assessing and monitoring the security of vendors and service providers that have access to systems or data, including cloud platforms, telematics providers, integrators and managed service providers.
+  details:
+    csf_function: Govern
+    objective: Ensure third parties do not introduce unacceptable risk.
+    threats_addressed:
+    - supply-chain-software-compromise
+    - third-party-cloud-outage
+    - ransomware
+    description: Applies due diligence at selection, contract requirements and ongoing review proportionate to the vendor's access and criticality.
+    implementation_considerations:
+    - Tier vendors by criticality
+    - Ask about security practices and incident notification
+    - Review access periodically
+    roles:
+    - Procurement
+    - IT
+    - Legal
+    evidence:
+    - Vendor assessments
+    - Contracts with security terms
+    verification:
+    - Review critical vendors annually
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - ISO/IEC 27001
+    limitations: Assessments rely partly on vendor self-reporting.
+    ot_safety_note: Vendors supporting OT should follow site safety and change procedures.
+  sources:
+  - nist-csf-2
+  - iso-27001
+  related:
+  - control:supply-chain-risk-management
+  - control:vendor-access-control
+  - control:cloud-resilience
+  - threat:supply-chain-software-compromise
+  - threat:third-party-cloud-outage
+  - threat:ransomware
+  last_verified: *id001
+- slug: mfa
+  name: Multifactor authentication
+  category: Identity and access
+  summary: Requiring a second proof of identity, such as an app prompt or security key, in addition to a password.
+  details:
+    csf_function: Protect
+    objective: Prevent stolen passwords from giving attackers access.
+    threats_addressed:
+    - ransomware
+    - business-email-compromise
+    - supply-chain-software-compromise
+    - insider-threat
+    description: Priorities include email, remote access, administrative accounts, banking, farm management and telematics portals and cloud services.
+    implementation_considerations:
+    - Start with email, remote access and admin accounts
+    - Prefer phishing-resistant methods where possible
+    - Plan for shared devices and seasonal staff
+    roles:
+    - IT
+    - Account owners
+    evidence:
+    - MFA coverage reports
+    verification:
+    - Check coverage of priority accounts
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Some methods can be bypassed through user fatigue or social engineering.
+    ot_safety_note: Design MFA for OT so that operators can still act quickly in emergencies.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  related:
+  - control:privileged-access-management
+  - control:secure-remote-access
+  - GUIDED_BY regulation:cisa-cpg
+  - threat:ransomware
+  - threat:business-email-compromise
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: privileged-access-management
+  name: Privileged access management
+  category: Identity and access
+  summary: Controlling and monitoring administrator and engineering accounts that can change systems.
+  details:
+    csf_function: Protect
+    objective: Limit damage from misuse or theft of powerful accounts.
+    threats_addressed:
+    - ransomware
+    - insider-threat
+    - ot-disruption
+    description: Covers domain admins, cloud admins, PLC programming access and vendor support accounts.
+    implementation_considerations:
+    - Separate admin accounts from daily use
+    - Limit and review privileged accounts
+    - Log privileged activity
+    roles:
+    - IT
+    - OT engineering
+    evidence:
+    - Privileged account list
+    - Access logs
+    verification:
+    - Review privileged accounts quarterly
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - ISA/IEC 62443 series
+    limitations: Requires ongoing discipline.
+    ot_safety_note: Engineering access to control systems should be available to authorised staff in emergencies through a documented process.
+  sources:
+  - nist-csf-2
+  - isa-62443
+  related:
+  - control:least-privilege
+  - control:mfa
+  - threat:ransomware
+  - threat:insider-threat
+  - threat:ot-disruption
+  last_verified: *id001
+- slug: least-privilege
+  name: Least privilege
+  category: Identity and access
+  summary: Giving people and systems only the access they need for their job.
+  details:
+    csf_function: Protect
+    objective: Reduce the impact of mistakes, misuse and compromised accounts.
+    threats_addressed:
+    - insider-threat
+    - ransomware
+    - data-integrity-manipulation
+    description: Applies to file shares, farm records, recipes, prescriptions, payment systems and control systems.
+    implementation_considerations:
+    - Use role-based access
+    - Review access when roles change
+    - Limit who can edit food-safety and agronomic records
+    roles:
+    - Managers
+    - IT
+    evidence:
+    - Access reviews
+    verification:
+    - Sample user rights
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Overly restrictive access can disrupt work.
+    ot_safety_note: Ensure operators retain the access needed to respond to process upsets.
+  sources:
+  - nist-csf-2
+  related:
+  - control:account-lifecycle
+  - control:privileged-access-management
+  - threat:insider-threat
+  - threat:ransomware
+  - threat:data-integrity-manipulation
+  last_verified: *id001
+- slug: account-lifecycle
+  name: Account lifecycle management
+  category: Identity and access
+  summary: Creating, changing and removing accounts promptly as people join, move or leave, including seasonal workers, contractors and advisers.
+  details:
+    csf_function: Protect
+    objective: Prevent leftover accounts from becoming a path for misuse.
+    threats_addressed:
+    - insider-threat
+    - ransomware
+    - business-email-compromise
+    description: Agriculture's seasonal workforce and use of outside advisers make timely changes particularly important.
+    implementation_considerations:
+    - Link account changes to HR processes
+    - Set expiry dates for temporary accounts
+    - Remove shared passwords when staff leave
+    roles:
+    - HR
+    - IT
+    - Supervisors
+    evidence:
+    - Joiner/mover/leaver records
+    verification:
+    - Compare active accounts with staff lists
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Depends on timely notification from HR and managers.
+    ot_safety_note: Shared operator accounts on HMIs need special attention when staff leave.
+  sources:
+  - nist-csf-2
+  related:
+  - control:least-privilege
+  - threat:insider-threat
+  - threat:ransomware
+  - threat:business-email-compromise
+  last_verified: *id001
+- slug: network-segmentation
+  name: Network segmentation
+  category: Network protection
+  summary: Dividing networks into zones, such as office, guest Wi-Fi, payment, barn controls and plant controls, with controlled connections between them.
+  details:
+    csf_function: Protect
+    objective: Limit how far an intrusion or malfunction can spread.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - hacktivism-ddos
+    description: On a farm this might separate guest Wi-Fi from office and barn controllers; in a plant it separates business IT, OT and safety systems.
+    implementation_considerations:
+    - Start with separating guest and OT networks
+    - Use firewalls with documented rules
+    - Review rules periodically
+    roles:
+    - IT
+    - OT engineering
+    - Integrators
+    evidence:
+    - Network diagrams
+    - Firewall rule reviews
+    verification:
+    - Test that only approved traffic crosses zones
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - ISA/IEC 62443 series (zones and conduits)
+    - NIST SP 800-82 Rev. 3
+    limitations: Segmentation erodes if exceptions accumulate.
+    ot_safety_note: Changes to OT network paths must be tested so they do not interrupt controls or alarms.
+  sources:
+  - nist-csf-2
+  - isa-62443
+  - nist-sp-800-82r3
+  related:
+  - control:it-ot-separation
+  - GUIDED_BY regulation:isa-iec-62443
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:hacktivism-ddos
+  last_verified: *id001
+- slug: it-ot-separation
+  name: IT/OT separation
+  category: Network protection
+  summary: Keeping operational technology networks separate from business IT, with tightly controlled data exchange, often through a demilitarised zone.
+  details:
+    csf_function: Protect
+    objective: Allow plants, elevators and farms to keep operating safely if business IT is compromised.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - supply-chain-software-compromise
+    description: Many food companies have found that dependencies between business systems and production cause plant shutdowns even when OT is not directly affected; designing for independence improves resilience.
+    implementation_considerations:
+    - Identify which production functions depend on IT systems
+    - Place shared services such as historian replicas in a DMZ
+    - Ensure OT can operate if IT is lost
+    roles:
+    - OT engineering
+    - IT
+    - Operations leadership
+    evidence:
+    - Architecture diagrams
+    - Dependency analysis
+    verification:
+    - Exercise operating OT with IT disconnected
+    standards:
+    - NIST SP 800-82 Rev. 3
+    - ISA/IEC 62443 series
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Complete independence may not be feasible; dependencies must be managed.
+    ot_safety_note: Plan how food-safety records and labelling will continue during IT isolation.
+  sources:
+  - nist-sp-800-82r3
+  - isa-62443
+  - cisa-cpg
+  related:
+  - control:network-segmentation
+  - control:manual-operations-fallback
+  - GUIDED_BY regulation:nist-sp-800-82
+  - incident:jbs-ransomware-2021
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: secure-remote-access
+  name: Secure remote access
+  category: Network protection
+  summary: Controlling how staff and vendors connect from outside, for example to barn controllers, irrigation panels, plant SCADA or office systems.
+  details:
+    csf_function: Protect
+    objective: Prevent remote connections from becoming an easy entry point.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - supply-chain-software-compromise
+    description: Uses approved remote access methods with multifactor authentication, logging and time-limited vendor sessions instead of exposed devices or unmanaged remote-desktop tools.
+    implementation_considerations:
+    - Inventory remote access paths
+    - Remove direct internet exposure
+    - Require MFA and logging
+    - Enable vendor sessions only when needed
+    roles:
+    - IT
+    - OT engineering
+    - Vendors
+    evidence:
+    - Remote access inventory
+    - Session logs
+    verification:
+    - Scan for exposed services from outside
+    - Review session logs
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - NIST SP 800-82 Rev. 3
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Users may adopt unapproved tools if approved ones are cumbersome.
+    ot_safety_note: Remote commands to OT should not bypass local safety interlocks or start equipment where people may be working.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  - cisa-cpg
+  related:
+  - control:vendor-access-control
+  - control:mfa
+  - technology:smart-irrigation-controllers
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: patch-management
+  name: Patch management
+  category: Platform security
+  summary: Applying software and firmware updates in a timely, tested way.
+  details:
+    csf_function: Protect
+    objective: Close known weaknesses before they are exploited.
+    threats_addressed:
+    - ransomware
+    - supply-chain-software-compromise
+    - hacktivism-ddos
+    description: Prioritises internet-facing systems and known exploited vulnerabilities; OT updates are scheduled around production and vendor approval.
+    implementation_considerations:
+    - Prioritise known exploited vulnerabilities
+    - Test OT patches with vendors
+    - Schedule around planting, harvest and production peaks
+    roles:
+    - IT
+    - OT engineering
+    - Vendors
+    evidence:
+    - Patch status reports
+    verification:
+    - Check patch levels on sample systems
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA Known Exploited Vulnerabilities catalog
+    - NIST SP 800-82 Rev. 3
+    limitations: Some OT cannot be patched quickly; compensating controls are then needed.
+    ot_safety_note: OT patches can change system behaviour; test and validate before deployment.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  - nist-sp-800-82r3
+  related:
+  - control:vulnerability-management
+  - threat:ransomware
+  - threat:supply-chain-software-compromise
+  - threat:hacktivism-ddos
+  last_verified: *id001
+- slug: vulnerability-management
+  name: Vulnerability management
+  category: Platform security
+  summary: Identifying, prioritising and tracking weaknesses in systems.
+  details:
+    csf_function: Identify
+    objective: Understand and reduce exposure systematically.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - supply-chain-software-compromise
+    description: Combines scanning of IT, vendor advisories for OT and machinery, and CISA alerts, prioritised by consequence.
+    implementation_considerations:
+    - Subscribe to vendor and CISA advisories
+    - Use passive methods for OT
+    - Track remediation
+    roles:
+    - IT
+    - OT engineering
+    evidence:
+    - Vulnerability register
+    verification:
+    - Review overdue items
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA industrial control systems advisories
+    limitations: Scanning does not find everything.
+    ot_safety_note: Avoid active scanning of fragile OT without coordination.
+  sources:
+  - nist-csf-2
+  - cisa-ics
+  related:
+  - control:patch-management
+  - control:asset-inventory
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: secure-configuration
+  name: Secure configuration
+  category: Platform security
+  summary: Setting up systems and devices with hardened settings, such as changed default passwords and disabled unneeded services.
+  details:
+    csf_function: Protect
+    objective: Reduce weaknesses created by default or insecure settings.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - insider-threat
+    description: Applies to routers, Wi-Fi, IoT sensors, barn controllers, HMIs and servers.
+    implementation_considerations:
+    - Change default credentials
+    - Disable unused services
+    - Maintain configuration baselines
+    roles:
+    - IT
+    - OT engineering
+    evidence:
+    - Configuration baselines
+    verification:
+    - Compare systems with baselines
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Configurations drift over time.
+    ot_safety_note: Any change that touches plant, barn or field control systems must be assessed with operations, food-safety and maintenance staff first, because availability and safe operation come before security convenience.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  related:
+  - control:application-allowlisting
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:insider-threat
+  last_verified: *id001
+- slug: application-allowlisting
+  name: Application allowlisting
+  category: Platform security
+  summary: Allowing only approved software to run on a system.
+  details:
+    csf_function: Protect
+    objective: Block unauthorised or malicious programs on critical systems.
+    threats_addressed:
+    - ransomware
+    - insider-threat
+    - ot-disruption
+    description: Particularly suitable for HMIs and engineering workstations with stable software.
+    implementation_considerations:
+    - Start with stable OT workstations
+    - Test with vendors
+    roles:
+    - OT engineering
+    - IT
+    evidence:
+    - Allowlist policies
+    verification:
+    - Test that unapproved software is blocked
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - NIST SP 800-82 Rev. 3
+    limitations: Requires maintenance as software changes.
+    ot_safety_note: Test allowlisting carefully so it cannot block operator software during production.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  related:
+  - control:endpoint-protection
+  - technology:hmi-operator-stations
+  - threat:ransomware
+  - threat:insider-threat
+  - threat:ot-disruption
+  last_verified: *id001
+- slug: endpoint-protection
+  name: Endpoint protection
+  category: Platform security
+  summary: Security software on computers and servers that detects and blocks malicious activity.
+  details:
+    csf_function: Protect
+    objective: Stop or flag malware and suspicious behaviour on endpoints.
+    threats_addressed:
+    - ransomware
+    - business-email-compromise
+    - insider-threat
+    description: Includes modern endpoint detection and response for office systems; OT endpoints need vendor-compatible configurations.
+    implementation_considerations:
+    - Deploy on all supported IT endpoints
+    - Confirm OT compatibility with vendors
+    - Monitor alerts
+    roles:
+    - IT
+    - Managed service provider
+    evidence:
+    - Coverage reports
+    verification:
+    - Check coverage and alert response
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Can be evaded; not a replacement for other controls.
+    ot_safety_note: Confirm with vendors before installing on OT systems.
+  sources:
+  - nist-csf-2
+  related:
+  - control:application-allowlisting
+  - threat:ransomware
+  - threat:business-email-compromise
+  - threat:insider-threat
+  last_verified: *id001
+- slug: email-security
+  name: Email security
+  category: Platform security
+  summary: Technical protections that reduce malicious email, impersonation and account takeover.
+  details:
+    csf_function: Protect
+    objective: Reduce phishing and fraud that start through email.
+    threats_addressed:
+    - business-email-compromise
+    - ransomware
+    description: Includes filtering, sender authentication (SPF, DKIM, DMARC), external-sender tags and MFA on mailboxes.
+    implementation_considerations:
+    - Enable SPF, DKIM and DMARC
+    - Tag external email
+    - Alert on forwarding rules
+    roles:
+    - IT
+    evidence:
+    - Email security configuration
+    verification:
+    - Review DMARC reports
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Some malicious messages will still arrive.
+    ot_safety_note: Not directly applicable to OT.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  related:
+  - control:phishing-simulation
+  - control:payment-verification
+  - threat:business-email-compromise
+  - threat:ransomware
+  last_verified: *id001
+- slug: security-awareness-training
+  name: Security awareness training
+  category: People
+  summary: Teaching employees, seasonal staff, members and contractors to recognise and report cyber risks.
+  details:
+    csf_function: Protect
+    objective: Make people an effective line of defence.
+    threats_addressed:
+    - business-email-compromise
+    - ransomware
+    - insider-threat
+    - cargo-theft
+    description: Short, relevant training in languages workers use, covering phishing, payment fraud, passwords, USB devices and reporting.
+    implementation_considerations:
+    - Keep training short and role-specific
+    - Include farm and plant examples
+    - Provide in relevant languages
+    roles:
+    - HR
+    - IT
+    - Supervisors
+    evidence:
+    - Training records
+    verification:
+    - Track completion and reporting rates
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Awareness alone will not stop every incident.
+    ot_safety_note: Include OT staff and reinforce safe responses to unusual process behaviour.
+  sources:
+  - nist-csf-2
+  related:
+  - control:phishing-simulation
+  - course:cybersecurity-for-agriculture
+  - threat:business-email-compromise
+  - threat:ransomware
+  - threat:insider-threat
+  last_verified: *id001
+- slug: phishing-simulation
+  name: Phishing simulation
+  category: People
+  summary: Sending safe, simulated phishing messages to help staff practise recognising and reporting them.
+  details:
+    csf_function: Protect
+    objective: Measure and improve phishing resilience.
+    threats_addressed:
+    - business-email-compromise
+    - ransomware
+    description: Simulations should be educational and supportive rather than punitive.
+    implementation_considerations:
+    - Use realistic but respectful scenarios
+    - Provide immediate feedback
+    roles:
+    - IT
+    - HR
+    evidence:
+    - Simulation results
+    verification:
+    - Track reporting rates over time
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Simulations can harm trust if handled poorly.
+    ot_safety_note: Not directly applicable to OT.
+  sources:
+  - nist-csf-2
+  related:
+  - control:security-awareness-training
+  - threat:business-email-compromise
+  - threat:ransomware
+  last_verified: *id001
+- slug: offline-backups
+  name: Offline and immutable backups
+  category: Data protection
+  summary: Copies of critical data and configurations kept where ransomware or intruders cannot alter them.
+  details:
+    csf_function: Protect
+    objective: Make recovery possible after destructive incidents.
+    threats_addressed:
+    - ransomware
+    - data-integrity-manipulation
+    - third-party-cloud-outage
+    description: Covers ERP, grain accounting, farm records, food-safety records, PLC programmes and HMI images.
+    implementation_considerations:
+    - Keep at least one offline or immutable copy
+    - Back up OT configurations
+    - Protect backup credentials
+    roles:
+    - IT
+    - OT engineering
+    evidence:
+    - Backup schedules and logs
+    verification:
+    - Confirm backups complete and are isolated
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA StopRansomware Guide
+    limitations: Backups are only useful if restoration works.
+    ot_safety_note: Store verified copies of controller logic so food-safety controls can be restored correctly.
+  sources:
+  - nist-csf-2
+  - cisa-stopransomware
+  related:
+  - control:backup-testing
+  - control:recovery-plan
+  - threat:ransomware
+  - threat:data-integrity-manipulation
+  - threat:third-party-cloud-outage
+  last_verified: *id001
+- slug: backup-testing
+  name: Backup restoration testing
+  category: Data protection
+  summary: Regularly restoring from backups to prove that systems and data can actually be recovered in time.
+  details:
+    csf_function: Recover
+    objective: Ensure recovery works when needed.
+    threats_addressed:
+    - ransomware
+    - data-integrity-manipulation
+    description: Tests should include critical business systems and OT configurations, and measure restoration time against business needs.
+    implementation_considerations:
+    - Test priority systems on a schedule
+    - Record restoration times
+    roles:
+    - IT
+    - OT engineering
+    evidence:
+    - Restoration test reports
+    verification:
+    - Review test outcomes
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - CISA StopRansomware Guide
+    limitations: Tests may not reflect full-scale incidents.
+    ot_safety_note: Test OT restorations in test environments or planned downtime.
+  sources:
+  - nist-csf-2
+  - cisa-stopransomware
+  related:
+  - control:offline-backups
+  - threat:ransomware
+  - threat:data-integrity-manipulation
+  last_verified: *id001
+- slug: data-encryption
+  name: Data encryption
+  category: Data protection
+  summary: Encoding data so that it can only be read by authorised parties, both when stored and when transmitted.
+  details:
+    csf_function: Protect
+    objective: Protect confidentiality of sensitive data.
+    threats_addressed:
+    - data-integrity-manipulation
+    - insider-threat
+    description: Applies to laptops, phones, backups, cloud storage and data exchanges with partners.
+    implementation_considerations:
+    - Encrypt laptops and mobile devices
+    - Use encrypted connections
+    roles:
+    - IT
+    evidence:
+    - Encryption configuration
+    verification:
+    - Check device encryption status
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Encryption does not protect against authorised users misusing data.
+    ot_safety_note: Some OT protocols lack encryption; use network protections instead.
+  sources:
+  - nist-csf-2
+  related:
+  - control:data-classification
+  - threat:data-integrity-manipulation
+  - threat:insider-threat
+  last_verified: *id001
+- slug: secure-software-development
+  name: Secure software development
+  category: Supply chain
+  summary: Building security into software developed or customised for the organisation, including integrations and apps.
+  details:
+    csf_function: Protect
+    objective: Reduce vulnerabilities in in-house and customised software.
+    threats_addressed:
+    - supply-chain-software-compromise
+    - data-integrity-manipulation
+    description: Applies to internal applications, integrations between ERP, WMS and plant systems, and vendor requirements.
+    implementation_considerations:
+    - Use secure coding practices
+    - Review code and dependencies
+    - Require vendors to follow secure development
+    roles:
+    - Developers
+    - Vendors
+    evidence:
+    - Development standards
+    verification:
+    - Review testing results
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - NIST Secure Software Development Framework
+    limitations: Requires skills and resources.
+    ot_safety_note: Changes to software interfacing with OT must follow management of change.
+  sources:
+  - nist-csf-2
+  related:
+  - control:supply-chain-risk-management
+  - threat:supply-chain-software-compromise
+  - threat:data-integrity-manipulation
+  last_verified: *id001
+- slug: removable-media-control
+  name: Removable media control
+  category: Platform security
+  summary: Managing USB drives and other removable media, which are often used to move files to plant and machine systems.
+  details:
+    csf_function: Protect
+    objective: Prevent malware introduction through removable media.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - insider-threat
+    description: Includes scanning stations, approved devices and procedures for transferring prescriptions or PLC programmes.
+    implementation_considerations:
+    - Provide scanning stations
+    - Restrict USB ports on HMIs
+    roles:
+    - OT engineering
+    - IT
+    evidence:
+    - Media policies and scanning logs
+    verification:
+    - Check ports and logs
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - NIST SP 800-82 Rev. 3
+    limitations: Users may bypass controls if inconvenient.
+    ot_safety_note: Provide practical alternatives so operators are not blocked from needed files.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  related:
+  - technology:hmi-operator-stations
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:insider-threat
+  last_verified: *id001
+- slug: logging-monitoring
+  name: Logging and monitoring
+  category: Detection
+  summary: Collecting and reviewing logs from systems to detect suspicious activity.
+  details:
+    csf_function: Detect
+    objective: Detect incidents early.
+    threats_addressed:
+    - ransomware
+    - business-email-compromise
+    - insider-threat
+    - data-integrity-manipulation
+    description: Centralises logs from email, identity, servers and key applications; smaller organisations may use managed services.
+    implementation_considerations:
+    - Prioritise identity and email logs
+    - Retain logs sufficiently
+    - Define alert responses
+    roles:
+    - IT
+    - Managed service provider
+    evidence:
+    - Log sources and retention
+    verification:
+    - Test alerting
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Requires people to act on alerts.
+    ot_safety_note: Collect OT logs in ways that do not burden controllers.
+  sources:
+  - nist-csf-2
+  related:
+  - control:anomaly-detection
+  - threat:ransomware
+  - threat:business-email-compromise
+  - threat:insider-threat
+  last_verified: *id001
+- slug: ot-network-monitoring
+  name: OT network monitoring
+  category: Detection
+  summary: Passive monitoring of control system networks to understand normal traffic and detect anomalies.
+  details:
+    csf_function: Detect
+    objective: Detect unauthorised or abnormal activity in OT.
+    threats_addressed:
+    - ot-disruption
+    - ransomware
+    - supply-chain-software-compromise
+    description: Passive tools learn normal communications among PLCs, HMIs and SCADA servers and alert on deviations.
+    implementation_considerations:
+    - Use passive monitoring
+    - Tune with operations staff
+    roles:
+    - OT engineering
+    - Security operations
+    evidence:
+    - Monitoring coverage
+    verification:
+    - Review alerts
+    standards:
+    - NIST SP 800-82 Rev. 3
+    - CISA industrial control systems resources
+    - MITRE ATT&CK for ICS (defensive reference)
+    limitations: Needs expertise to interpret alerts.
+    ot_safety_note: Monitoring should be passive to avoid affecting control traffic.
+  sources:
+  - nist-sp-800-82r3
+  - cisa-ics
+  - mitre-attack-ics
+  related:
+  - control:ot-asset-inventory
+  - threat:ot-disruption
+  - threat:ransomware
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: threat-intelligence-sharing
+  name: Threat intelligence sharing
+  category: Detection
+  summary: Receiving, using and sharing information about current threats with industry peers and government partners such as the Food and Ag-ISAC, CISA and the FBI.
+  details:
+    csf_function: Detect
+    objective: Learn about relevant threats early enough to act, and help peers do the same.
+    threats_addressed:
+    - ransomware
+    - hacktivism-ddos
+    - supply-chain-software-compromise
+    - business-email-compromise
+    description: Sector information sharing turns one organisation's experience into warning for others. Useful inputs include ISAC bulletins, CISA alerts and advisories, FBI private industry notifications and vendor security advisories for machinery and plant equipment.
+    implementation_considerations:
+    - Join the Food and Ag-ISAC or a relevant state or cooperative network where appropriate
+    - Subscribe to CISA alerts and industrial control system advisories
+    - Assign someone to triage incoming intelligence and decide on actions
+    - Share indicators and lessons in line with legal advice and sharing agreements
+    roles:
+    - Security lead or IT manager
+    - OT engineering for equipment advisories
+    - Legal or compliance for sharing decisions
+    evidence:
+    - Memberships and subscriptions
+    - Log of advisories reviewed and actions taken
+    verification:
+    - Sample recent advisories and confirm they were assessed
+    - Review whether shared information led to concrete changes
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Identify and Detect)
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Intelligence is only valuable when someone reads it and acts; smaller operations may need a cooperative, association or managed provider to filter it.
+    ot_safety_note: Equipment advisories for plant and barn controllers should be assessed with vendors before mitigations are applied, and OT details should be shared carefully.
+  sources:
+  - food-ag-isac
+  - cisa-cpg
+  - cisa-ics
+  - fbi-ic3-ag-pin
+  related:
+  - org:food-ag-isac
+  - org:cisa
+  - org:fbi
+  - control:vulnerability-management
+  - regulation:food-ag-ssp-2015
+  - threat:ransomware
+  - threat:hacktivism-ddos
+  - threat:supply-chain-software-compromise
+  last_verified: *id001
+- slug: anomaly-detection
+  name: Anomaly detection
+  category: Detection
+  summary: Identifying unusual patterns in data, process values, transactions or user behaviour that may indicate a cyber incident, error or tampering.
+  details:
+    csf_function: Detect
+    objective: Catch subtle problems such as altered records or setpoints that signature-based tools miss.
+    threats_addressed:
+    - data-integrity-manipulation
+    - ot-disruption
+    - insider-threat
+    - economically-motivated-adulteration
+    description: Ranges from simple plausibility checks on prescriptions, recipes and sensor readings to analytics on process data and user behaviour. In food and agriculture, reconciling records against independent evidence, such as scale tickets, as-applied maps and laboratory results, is a powerful and low-cost form of anomaly detection.
+    implementation_considerations:
+    - Define normal ranges and plausibility limits with agronomists, operators and food-safety staff
+    - Alert on changes outside expected ranges or at unusual times
+    - Reconcile digital records with independent evidence
+    - Route alerts to people who can judge whether they matter
+    roles:
+    - Operations and food-safety staff
+    - Agronomists and farm managers
+    - Data analysts or security operations
+    evidence:
+    - Documented rules and thresholds
+    - Alert history and dispositions
+    verification:
+    - Test detection with planted, harmless anomalies
+    - Review false-positive and missed-detection rates
+    standards:
+    - 'NIST Cybersecurity Framework 2.0 (Detect: continuous monitoring and adverse event analysis)'
+    - NIST SP 800-82 Rev. 3
+    limitations: Too many false alarms cause fatigue; thresholds need tuning as operations change.
+    ot_safety_note: Process anomalies should first be treated as potential safety or food-safety events and handled by operators under normal procedures, with cyber investigation in parallel.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  related:
+  - control:logging-monitoring
+  - control:ot-network-monitoring
+  - technology:process-historian
+  - threat:data-integrity-manipulation
+  - threat:ot-disruption
+  - threat:insider-threat
+  last_verified: *id001
+- slug: incident-response-plan
+  name: Incident response plan
+  category: Response
+  summary: A written, practised plan that says who does what when a cyber incident happens, including who can isolate systems or pause production and whom to call.
+  details:
+    csf_function: Respond
+    objective: Respond quickly, safely and consistently, limiting harm to people, animals, food and the business.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - business-email-compromise
+    - data-integrity-manipulation
+    description: A good plan covers detection and triage, decision authority, containment that involves operations and food-safety leaders, evidence preservation, communications, reporting and recovery hand-off. For farms and cooperatives it should consider critical seasons; for processors, perishable product and animals awaiting processing.
+    implementation_considerations:
+    - Name decision makers and alternates, including for nights, weekends and harvest
+    - Include OT, food-safety, animal-care and communications leads
+    - Keep offline and printed copies with contact lists
+    - Pre-arrange outside help such as insurers, legal counsel and response firms
+    - Align with recall and food defense plans
+    roles:
+    - Executive leadership
+    - IT and OT leads
+    - Operations and food-safety managers
+    - Legal and communications
+    evidence:
+    - Approved plan with review date
+    - Contact lists
+    - Exercise records
+    verification:
+    - Exercise the plan at least annually
+    - Check that contact details are current
+    - Confirm staff know how to report incidents
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Respond)
+    - NIST SP 800-61
+    - CISA StopRansomware Guide
+    limitations: A plan that is not practised tends to fail under pressure.
+    ot_safety_note: Containment actions that affect plant, barn or field systems must be decided with operations staff so that isolation does not itself create food-safety, animal-welfare or worker-safety hazards.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-61
+  - cisa-stopransomware
+  related:
+  - control:tabletop-exercises
+  - control:communications-plan
+  - control:incident-reporting
+  - safety:recall-readiness
+  - GUIDED_BY regulation:nist-csf-2
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:business-email-compromise
+  last_verified: *id001
+- slug: tabletop-exercises
+  name: Tabletop exercises
+  category: Response
+  summary: Discussion-based exercises in which leaders and staff walk through a realistic scenario, such as ransomware at harvest or a refrigeration control outage, to test plans and decisions.
+  details:
+    csf_function: Respond
+    objective: Find gaps in plans, roles and dependencies before a real incident does.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - animal-disease-introduction
+    - third-party-cloud-outage
+    description: Exercises bring together business, operations, food-safety and communications staff and, where useful, key partners such as vendors, members or local emergency managers. CISA provides free tabletop exercise packages that organisations can adapt.
+    implementation_considerations:
+    - Choose scenarios that reflect real dependencies and seasons
+    - Include decisions about product holds, animal care and grower payments
+    - Invite key vendors or partners where appropriate
+    - Record issues and assign owners to fix them
+    roles:
+    - Executive sponsor
+    - Exercise facilitator
+    - Response team members
+    evidence:
+    - Exercise plans and after-action reports
+    - Improvement action tracker
+    verification:
+    - Confirm actions from previous exercises were completed
+    - Vary scenarios over time
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Respond and Recover)
+    - NIST SP 800-61
+    limitations: Tabletop discussions cannot reproduce the time pressure and fatigue of a real incident.
+    ot_safety_note: Include animal-care, food-safety and worker-safety decision points so that participants practise putting safety first.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-61
+  related:
+  - control:incident-response-plan
+  - control:lessons-learned
+  - course:simulation-and-risk-thinking
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:animal-disease-introduction
+  last_verified: *id001
+- slug: incident-reporting
+  name: Incident reporting
+  category: Response
+  summary: Knowing when, how and to whom incidents must or should be reported, both inside the organisation and to authorities, insurers, partners and regulators.
+  details:
+    csf_function: Respond
+    objective: Meet legal and contractual obligations and get help from government and peers.
+    threats_addressed:
+    - ransomware
+    - business-email-compromise
+    - intentional-adulteration
+    - ot-disruption
+    description: External reporting may include CISA, the FBI and its Internet Crime Complaint Center, sector partners, insurers and, where food safety may be affected, FDA or USDA FSIS. Federal incident reporting requirements for critical infrastructure under CIRCIA are established through CISA rulemaking; organisations should track their current status and applicability.
+    implementation_considerations:
+    - Make internal reporting simple and blame-free
+    - Keep an up-to-date list of external reporting contacts
+    - Define thresholds and timelines with legal counsel
+    - Link cyber reporting with food-safety reporting where product may be affected
+    roles:
+    - Incident lead
+    - Legal and compliance
+    - Food-safety lead
+    evidence:
+    - Reporting procedure
+    - Records of reports made
+    verification:
+    - Review reporting steps during exercises
+    - Check contacts periodically
+    standards:
+    - 'NIST Cybersecurity Framework 2.0 (Respond: incident reporting and communication)'
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Reporting obligations vary by organisation and are changing; legal advice may be needed.
+    ot_safety_note: A cyber incident that may have affected product safety can trigger separate food-safety reporting and recall duties.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  related:
+  - regulation:circia
+  - org:cisa
+  - org:fbi
+  - control:communications-plan
+  - threat:ransomware
+  - threat:business-email-compromise
+  - threat:intentional-adulteration
+  last_verified: *id001
+- slug: forensics-readiness
+  name: Forensics readiness
+  category: Response
+  summary: Preparing in advance to collect and preserve evidence so that incidents can be understood, scoped and, where appropriate, pursued.
+  details:
+    csf_function: Respond
+    objective: Know what happened, what was affected and whether it is safe to restore.
+    threats_addressed:
+    - ransomware
+    - insider-threat
+    - data-integrity-manipulation
+    description: Readiness means having useful logs retained long enough, knowing how to preserve evidence without destroying it, and having arrangements with responders and insurers before an incident.
+    implementation_considerations:
+    - Retain key logs long enough to investigate
+    - Pre-arrange incident response support
+    - Document evidence-handling steps
+    - Synchronise time sources across systems
+    roles:
+    - IT lead
+    - Legal counsel
+    - External responders
+    evidence:
+    - Log retention settings
+    - Retainer or insurer panel details
+    verification:
+    - Test collection of logs and images
+    - Confirm retention meets needs
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - NIST SP 800-61
+    limitations: Evidence can be lost quickly if systems are wiped or restored before preservation.
+    ot_safety_note: Evidence collection from OT must not interfere with safe operation; coordinate with engineers and vendors.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-61
+  related:
+  - control:logging-monitoring
+  - control:incident-response-plan
+  - threat:ransomware
+  - threat:insider-threat
+  - threat:data-integrity-manipulation
+  last_verified: *id001
+- slug: communications-plan
+  name: Crisis communications plan
+  category: Response
+  summary: Prepared approaches, messages and channels for communicating with employees, members, growers, customers, regulators and the public during a cyber or food-safety crisis.
+  details:
+    csf_function: Respond
+    objective: Maintain trust and coordinate stakeholders with accurate, timely information.
+    threats_addressed:
+    - ransomware
+    - hacktivism-ddos
+    - intentional-adulteration
+    - third-party-cloud-outage
+    description: Covers spokespeople, approval steps, holding statements, alternative channels if email and phones are unavailable, and coordination with regulators and law enforcement.
+    implementation_considerations:
+    - Prepare templates for common scenarios
+    - Keep contact lists offline
+    - Plan alternative channels such as text messaging
+    - Coordinate food-safety messages with regulators
+    roles:
+    - Communications lead
+    - Executive leadership
+    - Legal
+    evidence:
+    - Communications plan and templates
+    - Offline contact lists
+    verification:
+    - Exercise communications in tabletop exercises
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Respond)
+    - ISO 22301
+    limitations: Messages must be accurate; early statements may need correction as facts emerge.
+    ot_safety_note: Public communications about product safety must be coordinated with food-safety staff and regulators.
+  sources:
+  - nist-csf-2
+  - iso-22301
+  related:
+  - guidance:recall-crisis-communication
+  - control:incident-response-plan
+  - threat:ransomware
+  - threat:hacktivism-ddos
+  - threat:intentional-adulteration
+  last_verified: *id001
+- slug: recovery-plan
+  name: Recovery plan
+  category: Recovery
+  summary: A plan for restoring systems and operations in an agreed priority order after an incident, with verification before reconnecting.
+  details:
+    csf_function: Recover
+    objective: Restore critical functions quickly and safely without reintroducing the problem.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - third-party-cloud-outage
+    - data-integrity-manipulation
+    description: Priorities are set in advance with business and operations leaders, for example systems needed for animal care, food-safety records, grain receiving, shipping and payroll.
+    implementation_considerations:
+    - Set recovery priorities and target times in advance
+    - Align priorities with backups and restoration tests
+    - Include steps to verify integrity before reconnecting
+    - Plan how manually recorded data will be reconciled
+    roles:
+    - IT and OT leads
+    - Operations management
+    - Food-safety lead
+    evidence:
+    - Recovery plan with priorities
+    - Restoration test results
+    verification:
+    - Exercise recovery of priority systems
+    - Compare actual and target times
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Recover)
+    - CISA StopRansomware Guide
+    limitations: Plans may not cover every scenario; flexibility is needed.
+    ot_safety_note: Verify that food-safety controls, alarms and interlocks work correctly before restarting production.
+  sources:
+  - nist-csf-2
+  - cisa-stopransomware
+  related:
+  - control:offline-backups
+  - control:backup-testing
+  - guidance:cyber-resilience-recovery
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:third-party-cloud-outage
+  last_verified: *id001
+- slug: business-continuity
+  name: Business continuity
+  category: Recovery
+  summary: Planning to keep essential functions running during disruptions of any cause, including cyber incidents, outages, disease events and severe weather.
+  details:
+    csf_function: Recover
+    objective: Maintain delivery of food and care of animals through disruption.
+    threats_addressed:
+    - third-party-cloud-outage
+    - ransomware
+    - animal-disease-introduction
+    - gnss-disruption
+    description: Business impact analysis identifies critical functions and tolerable downtime; continuity strategies include alternative processes, suppliers, facilities and staffing.
+    implementation_considerations:
+    - Conduct a business impact analysis
+    - Identify alternatives for critical functions
+    - Coordinate with suppliers and customers
+    - Exercise plans regularly
+    roles:
+    - Executive leadership
+    - Operations
+    - Supply chain
+    evidence:
+    - Business impact analysis
+    - Continuity plans
+    verification:
+    - Exercise continuity plans
+    - Review after changes
+    standards:
+    - ISO 22301
+    - NIST Cybersecurity Framework 2.0 (Recover)
+    limitations: Continuity plans require ongoing maintenance.
+    ot_safety_note: Continuity strategies must preserve food safety and animal welfare.
+  sources:
+  - iso-22301
+  - nist-csf-2
+  related:
+  - guidance:continuity-of-operations
+  - guidance:supplier-diversification
+  - control:manual-operations-fallback
+  - threat:third-party-cloud-outage
+  - threat:ransomware
+  - threat:animal-disease-introduction
+  last_verified: *id001
+- slug: manual-operations-fallback
+  name: Manual operations fallback
+  category: Recovery
+  summary: Documented, practised procedures to run key processes by hand or with reduced automation when systems are unavailable, such as paper grain tickets, manual ventilation control or manual steering.
+  details:
+    csf_function: Recover
+    objective: Keep food moving, animals cared for and people safe during outages.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - gnss-disruption
+    - third-party-cloud-outage
+    description: Losing business systems can stop work that does not itself depend on computers unless a manual alternative is ready. Procedures should state what can continue, at what capacity, and which records must be captured for later reconciliation.
+    implementation_considerations:
+    - Identify processes that must continue during outages
+    - Write simple procedures and keep paper forms on site
+    - Train staff and practise before peak seasons
+    - Plan data reconciliation after restoration
+    roles:
+    - Operations managers
+    - Supervisors
+    - Food-safety lead
+    evidence:
+    - Manual procedures
+    - Training and exercise records
+    verification:
+    - Exercise manual operation
+    - Confirm forms and supplies are available
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - NIST SP 800-82 Rev. 3
+    limitations: Manual operation usually reduces capacity and increases error risk.
+    ot_safety_note: Manual procedures must preserve critical food-safety limits, animal welfare and worker safety controls.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  - fbi-ic3-ag-pin
+  related:
+  - control:it-ot-separation
+  - control:business-continuity
+  - technology:animal-housing-environmental-controls
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:gnss-disruption
+  last_verified: *id001
+- slug: physical-access-control
+  name: Physical access control
+  category: Physical protection
+  summary: Controlling who can enter farms, plants, warehouses, control rooms and other sensitive areas, and recording visits.
+  details:
+    csf_function: Protect
+    objective: Protect people, animals, product and systems from unauthorised access.
+    threats_addressed:
+    - intentional-adulteration
+    - insider-threat
+    - cargo-theft
+    - animal-disease-introduction
+    description: Combines perimeter controls, locks, badges, visitor management, escorts and biosecurity lines of separation. Also protects server rooms, control panels and network equipment.
+    implementation_considerations:
+    - Restrict access to sensitive areas
+    - Manage visitors and contractors
+    - Protect network equipment and control panels
+    - Align with biosecurity and food defense plans
+    roles:
+    - Security or facility manager
+    - Operations
+    evidence:
+    - Access records
+    - Visitor logs
+    verification:
+    - Audit access rights
+    - Test controls
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - FDA food defense resources
+    limitations: Physical controls can be bypassed by tailgating or misuse of credentials.
+    ot_safety_note: Access controls must not obstruct emergency egress or emergency response.
+  sources:
+  - nist-csf-2
+  - fda-food-defense
+  related:
+  - guidance:perimeter-access-control
+  - guidance:visitor-and-contractor-management
+  - safety:on-farm-biosecurity
+  - threat:intentional-adulteration
+  - threat:insider-threat
+  - threat:cargo-theft
+  last_verified: *id001
+- slug: vendor-access-control
+  name: Vendor access control
+  category: Identity and access
+  summary: Managing remote and on-site access by equipment dealers, integrators, software vendors and service providers.
+  details:
+    csf_function: Protect
+    objective: Prevent vendor access from becoming an uncontrolled entry point.
+    threats_addressed:
+    - supply-chain-software-compromise
+    - ransomware
+    - ot-disruption
+    description: Covers telematics dealer access, robotic milking vendor support, integrator connections and managed service providers.
+    implementation_considerations:
+    - Inventory vendor access
+    - Enable access only when needed
+    - Use individual vendor accounts
+    - Log and review sessions
+    roles:
+    - IT
+    - OT engineering
+    - Procurement
+    evidence:
+    - Vendor access inventory
+    - Session logs
+    verification:
+    - Review vendor accounts periodically
+    - Check that sessions were authorised
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - ISA/IEC 62443 series
+    limitations: Vendors may resist restrictions; contracts help.
+    ot_safety_note: Vendors working on OT should follow site safety and management-of-change procedures.
+  sources:
+  - nist-csf-2
+  - isa-62443
+  related:
+  - control:secure-remote-access
+  - control:third-party-risk
+  - technology:robotic-milking
+  - technology:farm-telematics
+  - threat:supply-chain-software-compromise
+  - threat:ransomware
+  - threat:ot-disruption
+  last_verified: *id001
+- slug: gnss-resilience
+  name: GNSS and PNT resilience
+  category: Resilience
+  summary: Measures that reduce dependence on, and the impact of disruption to, satellite positioning, navigation and timing.
+  details:
+    csf_function: Protect
+    objective: Keep field operations, logistics and timing-dependent systems working safely when GNSS is degraded.
+    threats_addressed:
+    - gnss-disruption
+    description: Includes understanding which operations depend on GNSS, choosing resilient receivers, maintaining manual capabilities and planning for degraded operations.
+    implementation_considerations:
+    - Assess GNSS dependencies across machinery, drones, logistics and timing
+    - Prefer receivers with resilience features
+    - Train operators for manual operation
+    - Report suspected interference
+    roles:
+    - Operations managers
+    - Equipment dealers
+    - IT for timing dependencies
+    evidence:
+    - Dependency assessment
+    - Training records
+    verification:
+    - Exercise degraded-positioning operations
+    standards:
+    - CISA PNT resilience resources
+    - NIST Cybersecurity Framework 2.0
+    limitations: Cannot eliminate dependence; resilience reduces impact.
+    ot_safety_note: Ensure autonomous and guided machines stop or hand control to an operator safely when positioning is lost.
+  sources:
+  - gnss-pnt
+  - nist-csf-2
+  related:
+  - technology:gnss-auto-guidance
+  - technology:autonomous-farm-equipment
+  - control:manual-operations-fallback
+  - threat:gnss-disruption
+  last_verified: *id001
+- slug: payment-verification
+  name: Payment verification
+  category: Fraud prevention
+  summary: Verifying changes to payment details and unusual payment requests through an independent, known channel before money moves.
+  details:
+    csf_function: Protect
+    objective: Prevent fraudulent redirection of payments for grain, livestock, inputs, freight and wages.
+    threats_addressed:
+    - business-email-compromise
+    - cargo-theft
+    description: Call-back verification to known numbers, dual approval and controls on vendor master-data changes are simple, effective defences.
+    implementation_considerations:
+    - Verify bank detail changes by calling known contacts
+    - Require dual approval for large payments
+    - Restrict who can change vendor records
+    roles:
+    - Finance and accounts payable
+    - Grain or livestock settlement staff
+    evidence:
+    - Verification records
+    - Change logs
+    verification:
+    - Audit payment detail changes
+    - Test procedures
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    limitations: Requires discipline under time pressure.
+    ot_safety_note: Not directly applicable to OT.
+  sources:
+  - nist-csf-2
+  related:
+  - control:email-security
+  - sector:financial-services
+  - threat:business-email-compromise
+  - threat:cargo-theft
+  last_verified: *id001
+- slug: precision-ag-data-governance
+  name: Precision agriculture data governance
+  category: Data protection
+  summary: Rules and practices for how farm data from machines, sensors and records is collected, shared, accessed, retained and protected across platforms and partners.
+  details:
+    csf_function: Govern
+    objective: Protect farmers' control over their data and the integrity of data that drives agronomic decisions.
+    threats_addressed:
+    - data-integrity-manipulation
+    - third-party-cloud-outage
+    - insider-threat
+    - supply-chain-software-compromise
+    description: Covers data-sharing agreements, review of connected apps and advisers, data portability, validation of prescriptions and local copies of essential records.
+    implementation_considerations:
+    - Read and review data-sharing terms
+    - Review connected apps and adviser access each season
+    - Validate prescriptions before application
+    - Keep local copies of essential data
+    roles:
+    - Farm owner or manager
+    - Agronomists and advisers
+    - Technology providers
+    evidence:
+    - Data-sharing agreements
+    - Access reviews
+    verification:
+    - Review connected apps and accounts
+    - Check data exports work
+    standards:
+    - Ag Data Transparent core principles for agricultural data
+    - NIST Cybersecurity Framework 2.0
+    limitations: Depends on vendor terms and capabilities.
+    ot_safety_note: Prescriptions must be validated against product labels before application.
+  sources:
+  - nist-csf-2
+  - applied-insight-editorial
+  related:
+  - technology:farm-management-information-systems
+  - technology:variable-rate-application
+  - technology:cloud-ag-platforms
+  - threat:data-integrity-manipulation
+  - threat:third-party-cloud-outage
+  - threat:insider-threat
+  last_verified: *id001
+- slug: cloud-resilience
+  name: Cloud service resilience
+  category: Resilience
+  summary: Planning for the availability and recoverability of cloud and software-as-a-service applications.
+  details:
+    csf_function: Recover
+    objective: Maintain operations during cloud and provider outages.
+    threats_addressed:
+    - third-party-cloud-outage
+    - hacktivism-ddos
+    - ransomware
+    description: Includes understanding provider resilience commitments, keeping local copies of essential data, backing up cloud data independently and planning alternative workflows.
+    implementation_considerations:
+    - Identify cloud dependencies
+    - Review service commitments
+    - Back up cloud data independently
+    - Plan alternatives
+    roles:
+    - IT
+    - Business owners
+    evidence:
+    - Cloud dependency list
+    - Backup records
+    verification:
+    - Test restoration of cloud data
+    - Exercise outage scenarios
+    standards:
+    - NIST Cybersecurity Framework 2.0
+    - ISO 22301
+    limitations: Ultimately dependent on providers.
+    ot_safety_note: Ensure OT and animal-care systems do not depend solely on cloud services for safe operation.
+  sources:
+  - nist-csf-2
+  - iso-22301
+  related:
+  - technology:cloud-ag-platforms
+  - control:third-party-risk
+  - threat:third-party-cloud-outage
+  - threat:hacktivism-ddos
+  - threat:ransomware
+  last_verified: *id001
+- slug: security-metrics
+  name: Security metrics
+  category: Governance
+  summary: A small set of measures that show leaders how well cybersecurity is working and where to invest.
+  details:
+    csf_function: Govern
+    objective: Inform decisions with evidence rather than impressions.
+    threats_addressed:
+    - ransomware
+    - business-email-compromise
+    - ot-disruption
+    description: Examples include multifactor authentication coverage, patching of known exploited vulnerabilities, backup restoration success and training completion.
+    implementation_considerations:
+    - Choose a few meaningful metrics
+    - Report trends to leadership
+    - Include OT measures
+    roles:
+    - Security lead
+    - Leadership
+    evidence:
+    - Metric reports
+    verification:
+    - Validate data sources
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Govern)
+    - CISA Cross-Sector Cybersecurity Performance Goals
+    limitations: Metrics can be gamed or misread.
+    ot_safety_note: OT metrics should be developed with operations staff so they reflect safe operation.
+  sources:
+  - nist-csf-2
+  - cisa-cpg
+  related:
+  - control:governance-roles
+  - threat:ransomware
+  - threat:business-email-compromise
+  - threat:ot-disruption
+  last_verified: *id001
+- slug: food-defense-integration
+  name: Food defense and cybersecurity integration
+  category: Food defense
+  summary: Aligning cybersecurity with food defense plans so that cyber-physical risks to food are considered together.
+  details:
+    csf_function: Govern
+    objective: Address the ways a cyber compromise could affect process steps that food defense plans protect.
+    threats_addressed:
+    - intentional-adulteration
+    - insider-threat
+    - ot-disruption
+    - data-integrity-manipulation
+    description: Food defense vulnerability assessments focus on actionable process steps; considering the automation, recipes and records behind those steps helps identify cyber-related mitigation needs.
+    implementation_considerations:
+    - Include IT and OT staff in food defense planning
+    - Consider automation and data in vulnerability assessments
+    - Coordinate monitoring and response
+    roles:
+    - Food defense coordinator
+    - IT and OT leads
+    - Quality and food-safety
+    evidence:
+    - Food defense plan
+    - Joint review records
+    verification:
+    - Review plans jointly
+    standards:
+    - FDA intentional adulteration rule (21 CFR Part 121)
+    - NIST Cybersecurity Framework 2.0
+    limitations: Requires collaboration across disciplines.
+    ot_safety_note: Coordinate with food-safety teams on any change.
+  sources:
+  - fda-food-defense
+  - nist-csf-2
+  related:
+  - safety:food-defense-plans
+  - regulation:fsma-intentional-adulteration
+  - guidance:food-defense-vulnerability-thinking
+  - threat:intentional-adulteration
+  - threat:insider-threat
+  - threat:ot-disruption
+  last_verified: *id001
+- slug: lessons-learned
+  name: Lessons learned
+  category: Improvement
+  summary: Reviewing incidents, near misses and exercises to identify and carry out improvements.
+  details:
+    csf_function: Recover
+    objective: Continuously improve plans, controls and training.
+    threats_addressed:
+    - ransomware
+    - ot-disruption
+    - business-email-compromise
+    description: Blameless reviews capture what worked, what did not, and actions with owners and deadlines.
+    implementation_considerations:
+    - Hold reviews soon after events
+    - Track actions to completion
+    - Share lessons with peers where appropriate
+    roles:
+    - Response team
+    - Leadership
+    evidence:
+    - After-action reports
+    - Action tracker
+    verification:
+    - Track completion of actions
+    standards:
+    - NIST Cybersecurity Framework 2.0 (Improvement)
+    - NIST SP 800-61
+    limitations: Needs follow-through.
+    ot_safety_note: Include safety and food-safety lessons.
+  sources:
+  - nist-csf-2
+  - nist-sp-800-61
+  related:
+  - control:incident-response-plan
+  - control:tabletop-exercises
+  - threat:ransomware
+  - threat:ot-disruption
+  - threat:business-email-compromise
+  last_verified: *id001

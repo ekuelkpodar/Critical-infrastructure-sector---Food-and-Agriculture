@@ -1,0 +1,964 @@
+table: learning_courses
+# Food and Agriculture Intelligence Atlas (Sector 10) - security, safety, resilience and policy courses.
+# Defensive and educational content only. Incidents are referenced at the level of public facts.
+items:
+  # ------------------------------------------------------------------ FSMA
+  - slug: fsma-overview
+    name: The FDA Food Safety Modernization Act (FSMA)
+    category: Food safety
+    level: intermediate
+    summary: How FSMA shifted U.S. food safety from responding to contamination toward preventing it, and how its foundational rules fit together for farms, food facilities, importers and transporters.
+    details:
+      objectives:
+        - Explain the prevention-oriented philosophy behind FSMA and how it differs from earlier approaches
+        - Identify the main FSMA rules and the part of the supply chain each one addresses
+        - Describe how preventive controls, supplier verification and traceability reinforce each other
+        - Explain the division of food oversight between FDA and USDA FSIS
+        - Locate authoritative FDA sources for current compliance dates and guidance
+      further_reading:
+        - "FDA: Food Safety Modernization Act (FSMA) overview"
+        - "FDA: Current Good Manufacturing Practice, Hazard Analysis, and Risk-Based Preventive Controls for Human Food (21 CFR Part 117)"
+        - "FDA: Requirements for Additional Traceability Records for Certain Foods (Food Traceability Rule)"
+        - "FDA: Foreign Supplier Verification Programs (FSVP) for Importers of Food for Humans and Animals"
+    sources: [fda-fsma, ecfr, federal-register, usda-fsis]
+    related: ["regulation:fsma", "regulation:fsma-pchf", "regulation:fsma-food-traceability", "regulation:fdca", "org:fda", "safety:preventive-controls-human-food", "course:food-safety-fundamentals", "course:regulatory-landscape"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: from-reaction-to-prevention
+        title: From reaction to prevention
+        body:
+          - "The FDA Food Safety Modernization Act, signed into law in January 2011, is the most significant update to U.S. food safety law since the Federal Food, Drug, and Cosmetic Act. Its central idea is that it is better to prevent contamination than to respond after people become ill. FSMA gave FDA new authorities and directed it to write a set of rules that build prevention into each stage of the supply chain."
+          - "Before FSMA, much of the system relied on inspection and on removing unsafe food from the market after a problem was detected. Inspection still matters, but FSMA asks food businesses to think systematically about the hazards that could reasonably occur in their own operations and to put controls in place before those hazards cause harm."
+          - "FSMA applies to food regulated by FDA, which covers most of the food supply. Meat, poultry and certain egg products are regulated by USDA's Food Safety and Inspection Service under separate laws, the Federal Meat Inspection Act, the Poultry Products Inspection Act and the Egg Products Inspection Act. Understanding which agency oversees a product is the first step in understanding which requirements apply."
+          - "The act also strengthened FDA's response tools, including mandatory recall authority and expanded access to records, and it placed new emphasis on imported food, which must meet the same safety standards as food produced domestically."
+        key_terms:
+          - {term: FSMA, definition: "The FDA Food Safety Modernization Act, a 2011 law that refocused U.S. food safety on preventing contamination."}
+          - {term: Preventive control, definition: "A risk-based procedure or practice used to significantly minimize or prevent a hazard identified in a food safety plan."}
+          - {term: FSIS, definition: "USDA's Food Safety and Inspection Service, which oversees meat, poultry and certain egg products."}
+          - {term: Mandatory recall authority, definition: "FDA's power under FSMA to order a recall when a firm does not voluntarily recall a food that presents a serious health risk."}
+        see_also: [/regulations/fsma, /food-safety, /regulations/fdca, /organizations/usda-fsis]
+      - slug: the-foundational-rules
+        title: The foundational rules and how they connect
+        body:
+          - "FSMA is implemented through several rules. The Preventive Controls for Human Food rule requires covered facilities to have a written food safety plan based on a hazard analysis. A companion rule covers animal food. The Produce Safety rule sets science-based standards for growing, harvesting, packing and holding produce on farms, covering areas such as agricultural water, soil amendments, worker hygiene and equipment sanitation."
+          - "Other rules extend prevention beyond a single facility. The Foreign Supplier Verification Programs rule makes importers responsible for verifying that their foreign suppliers produce food with the same level of public health protection. The Sanitary Transportation rule addresses practices such as temperature control and preventing cross-contact during transport. The Intentional Adulteration rule asks certain facilities to protect vulnerable points against deliberate acts intended to cause wide-scale harm."
+          - "The Food Traceability Rule requires firms that manufacture, process, pack or hold foods on FDA's Food Traceability List to keep specific records, called Key Data Elements, linked to Critical Tracking Events. FDA extended the compliance date for this rule to July 20, 2028. Compliance dates can change, so always verify the current date with FDA before relying on it."
+          - "The rules reinforce each other. Preventive controls reduce the chance of contamination, supplier verification extends that discipline across borders, transportation rules protect food between steps, and traceability shortens the time needed to find and remove a problem product if something still goes wrong."
+        key_terms:
+          - {term: Food safety plan, definition: "A written set of documents, based on a hazard analysis, that describes the preventive controls, monitoring, corrective actions and verification a facility uses."}
+          - {term: Food Traceability List, definition: "FDA's list of foods subject to the additional recordkeeping requirements of the Food Traceability Rule."}
+          - {term: Critical Tracking Event, definition: "A point in the supply chain, such as harvesting, shipping or receiving, at which traceability records must be kept."}
+          - {term: Key Data Element, definition: "A specific piece of information that must be recorded for a Critical Tracking Event."}
+        see_also: [/regulations/fsma-pchf, /regulations/fsma-food-traceability, /food-safety/food-traceability, /regulations/fsma-fsvp]
+      - slug: living-with-fsma
+        title: Putting FSMA into practice
+        body:
+          - "For a food business, FSMA compliance is not a one-time project. A food safety plan must be reanalyzed when processes, ingredients or equipment change, and records must show that controls are monitored, deviations are corrected and the whole system is verified. A Preventive Controls Qualified Individual is responsible for preparing or overseeing key parts of the plan."
+          - "Small and very small businesses face modified requirements under several rules, and some farms are exempt from parts of the Produce Safety rule. These provisions are detailed and change over time through guidance, so businesses rely on FDA's published rules, guidance documents and technical assistance resources rather than on summaries."
+          - "FSMA also connects to the broader security picture covered elsewhere in this Academy. Digital systems now hold food safety plans, monitoring records and traceability data. Protecting the integrity and availability of those records is part of keeping a preventive system working, which is why food safety and cybersecurity teams increasingly plan together."
+        key_terms:
+          - {term: Preventive Controls Qualified Individual, definition: "A person qualified through training or experience to prepare or oversee a food safety plan under the preventive controls rules."}
+          - {term: Reanalysis, definition: "A required review of a food safety plan when something changes or at least on a periodic basis set by the rule."}
+          - {term: Verification, definition: "Activities, such as record review and testing, that confirm preventive controls are working as intended."}
+        see_also: [/food-safety/preventive-controls-human-food, /food-safety/food-safety-culture, /assessment]
+    quiz:
+      - q: What is the central idea of FSMA?
+        options: [Replacing all inspections with self-certification, Preventing contamination rather than mainly reacting to it, Regulating only imported food, Transferring meat oversight to FDA]
+        answer: 1
+        explain: FSMA refocused U.S. food safety on prevention, asking businesses to identify hazards and control them before harm occurs.
+      - q: Which agency oversees meat and poultry products?
+        options: [FDA, EPA, USDA Food Safety and Inspection Service, CISA]
+        answer: 2
+        explain: FSIS regulates meat, poultry and certain egg products under the FMIA, PPIA and EPIA; FDA oversees most other foods.
+      - q: Which FSMA rule makes importers responsible for verifying foreign suppliers?
+        options: [Produce Safety rule, Sanitary Transportation rule, Foreign Supplier Verification Programs rule, Intentional Adulteration rule]
+        answer: 2
+        explain: The FSVP rule requires importers to verify that foreign suppliers provide the same level of public health protection.
+      - q: Under the Food Traceability Rule, what are Key Data Elements linked to?
+        options: [Critical Tracking Events, Retail prices, Tax filings, Inspection scores]
+        answer: 0
+        explain: Firms record Key Data Elements at Critical Tracking Events such as harvesting, shipping and receiving.
+      - q: What should you do before relying on a FSMA compliance date?
+        options: [Assume it never changes, Verify the current date with FDA, Use the date in any trade article, Ask a competitor]
+        answer: 1
+        explain: Compliance dates can be extended, as FDA did for the Food Traceability Rule (to July 20, 2028), so always confirm with FDA.
+
+  # ------------------------------------------------------------------ FOOD DEFENSE
+  - slug: food-defense
+    name: Food defense
+    category: Food defense
+    level: intermediate
+    summary: How food businesses protect the food supply against intentional harm through vulnerability assessment, mitigation strategies, an alert workforce and practiced response, as framed by FDA's Intentional Adulteration rule.
+    details:
+      objectives:
+        - Distinguish food defense from food safety and food fraud
+        - Describe the elements of a food defense plan under FDA's Intentional Adulteration rule
+        - Explain how vulnerability assessment and mitigation strategies are used to protect actionable process steps
+        - Describe the role of workforce awareness, monitoring and corrective actions in a food defense program
+      further_reading:
+        - "FDA: Mitigation Strategies to Protect Food Against Intentional Adulteration (21 CFR Part 121)"
+        - "FDA: Food Defense Plan Builder"
+        - "FDA: Food Defense training and awareness resources"
+        - "FDA: Mitigation Strategies Database"
+    sources: [fda-food-defense, fda-fsma, ecfr]
+    related: ["regulation:fsma-intentional-adulteration", "safety:food-defense-plans", "threat:intentional-adulteration", "threat:insider-threat", "threat:economically-motivated-adulteration", "guidance:food-defense-vulnerability-thinking", "control:food-defense-integration", "course:fsma-overview"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: safety-defense-and-fraud
+        title: Food safety, food defense and food fraud
+        body:
+          - "Food safety deals with unintentional contamination, such as pathogens that enter through poor sanitation or hazards that arise naturally in raw materials. Food defense deals with intentional acts meant to cause harm. Food fraud, also called economically motivated adulteration, is intentional but driven by profit, such as substituting a cheaper ingredient. Each requires a different way of thinking, although the programs share people, records and culture."
+          - "Food defense starts from the recognition that a person with access and intent could try to harm the food supply. Because the motive is deliberate, defenses focus on reducing opportunity: controlling access to sensitive points in a process, making tampering harder to carry out and easier to detect, and building a workforce that notices and reports what looks wrong."
+          - "In the United States, FDA's Intentional Adulteration rule, part of FSMA, requires covered facilities to prepare and implement a written food defense plan aimed at preventing acts intended to cause wide-scale public health harm. USDA FSIS encourages, and supports with guidance, food defense plans in meat and poultry establishments."
+          - "Food defense is taught here strictly from a protective point of view. The goal is to understand how organizations identify where they need protection and how they verify that their protections work, not to study how harm could be done."
+        key_terms:
+          - {term: Food defense, definition: "Efforts to protect food from intentional acts of adulteration intended to cause harm."}
+          - {term: Economically motivated adulteration, definition: "Intentional substitution or addition of a substance in food for financial gain."}
+          - {term: Intentional Adulteration rule, definition: "The FSMA rule (21 CFR Part 121) requiring covered facilities to have a food defense plan addressing vulnerable process steps."}
+        see_also: [/food-safety/food-defense-plans, /regulations/fsma-intentional-adulteration, /cyber/intentional-adulteration, /cyber/economically-motivated-adulteration]
+      - slug: building-a-food-defense-plan
+        title: Building a food defense plan
+        body:
+          - "A food defense plan under the Intentional Adulteration rule has several required parts: a vulnerability assessment, mitigation strategies, food defense monitoring, corrective actions, verification, and supporting records. Together they create a cycle in which weaknesses are identified, protected, watched and checked."
+          - "The vulnerability assessment looks at each point, step or procedure in a process and asks how significant a vulnerability it represents. FDA describes three fundamental elements to consider: the potential public health impact, the degree of physical access to the product, and the ability to successfully contaminate the product. Points that are judged significantly vulnerable and that need mitigation are called actionable process steps."
+          - "Mitigation strategies are measures that significantly minimize or prevent the vulnerability at an actionable process step. In practice they often reduce access, for example by restricting who can enter an area, by adding locks or seals, or by assigning a second person to observe a task. FDA's Mitigation Strategies Database and Food Defense Plan Builder are free resources that help facilities organize this work."
+          - "Monitoring confirms that mitigation strategies are in place and operating. Corrective actions describe what happens when they are not. Verification, including record review and reanalysis, confirms that the overall plan is effective. A plan that is written but never checked gives a false sense of security."
+        key_terms:
+          - {term: Vulnerability assessment, definition: "A structured evaluation of each process step to identify significant vulnerabilities to intentional adulteration."}
+          - {term: Actionable process step, definition: "A point in a food process that requires a mitigation strategy because of a significant vulnerability."}
+          - {term: Mitigation strategy, definition: "A risk-based measure that significantly minimizes or prevents a vulnerability at an actionable process step."}
+          - {term: Food defense monitoring, definition: "Procedures that confirm mitigation strategies are being properly implemented."}
+        see_also: [/food-safety/food-defense-plans, /physical-security/food-defense-vulnerability-thinking, /assessment]
+      - slug: people-and-response
+        title: People, insiders and response
+        body:
+          - "Many food defense measures depend on people. Workers who understand why certain areas are restricted, who know how to recognize something out of place and who feel safe reporting a concern are among the most effective protections a facility has. FDA requires food defense awareness training for personnel at actionable process steps, and many companies extend awareness training to everyone."
+          - "Insider risk is part of food defense because employees, contractors and visitors legitimately have access. Good programs address it without treating staff as suspects: they use clear roles, least-access principles, supervision appropriate to sensitivity, a positive workplace culture and confidential reporting channels."
+          - "Response planning matters as much as prevention. A facility should know how it will isolate suspect product, notify regulators and law enforcement, communicate with customers and the public, and support a recall if needed. Exercising these plans with tabletop scenarios reveals gaps before a real event."
+          - "Digital systems increasingly support food defense, from access control logs to recipe management and batch records. Coordinating food defense with cybersecurity ensures that the integrity of those systems is protected, which is the purpose of the food defense integration control described in the Cyber Defense module."
+        key_terms:
+          - {term: Insider risk, definition: "The potential for harm from people who have authorized access to an organization's facilities, systems or information."}
+          - {term: Food defense awareness training, definition: "Training that helps personnel recognize and report potential intentional adulteration concerns."}
+          - {term: Tabletop exercise, definition: "A discussion-based exercise in which participants walk through their response to a scenario."}
+        see_also: [/physical-security/insider-risk-awareness, /cyber/insider-threat, /cyber-defense/food-defense-integration, /cyber-defense/tabletop-exercises]
+    quiz:
+      - q: What distinguishes food defense from food safety?
+        options: [Food defense addresses intentional acts meant to cause harm, Food defense covers only imported food, Food defense is about nutrition labels, There is no difference]
+        answer: 0
+        explain: Food safety addresses unintentional contamination; food defense addresses deliberate acts intended to cause harm.
+      - q: Which is NOT one of the three fundamental elements FDA describes for vulnerability assessment?
+        options: [Potential public health impact, Degree of physical access to the product, Ability to successfully contaminate the product, Retail price of the product]
+        answer: 3
+        explain: FDA's vulnerability assessment considers public health impact, physical access and ability to contaminate, not price.
+      - q: What is an actionable process step?
+        options: [Any step that uses electricity, A step with a significant vulnerability that requires a mitigation strategy, The final packaging step only, A step performed by a contractor]
+        answer: 1
+        explain: Actionable process steps are the vulnerable points that must be protected with mitigation strategies.
+      - q: What is the purpose of food defense monitoring?
+        options: [Tracking competitor prices, Confirming mitigation strategies are properly implemented, Measuring product taste, Counting visitors for marketing]
+        answer: 1
+        explain: Monitoring checks that mitigation strategies are in place and working; corrective actions follow when they are not.
+      - q: Which approach to insider risk is most consistent with good practice?
+        options: ["Treating all employees as suspects", "Ignoring it because employees are trusted", "Clear roles, least access, positive culture and confidential reporting", "Removing all supervision"]
+        answer: 2
+        explain: Effective insider risk programs rely on clear roles, appropriate access, culture and safe reporting rather than suspicion.
+
+  # ------------------------------------------------------------------ ANIMAL AND PLANT HEALTH
+  - slug: animal-and-plant-health
+    name: Animal and plant health and biosecurity
+    category: Biosecurity
+    level: intermediate
+    summary: How the United States protects livestock, poultry and crops from foreign animal diseases and plant pests through prevention, surveillance, rapid response and recovery, and what on-farm biosecurity looks like.
+    details:
+      objectives:
+        - Describe the role of USDA APHIS in protecting animal and plant health
+        - Explain the layers of biosecurity from the border to the farm gate
+        - Describe how surveillance and laboratory networks support early detection
+        - Explain the phases of foreign animal disease response and the purpose of continuity-of-business planning
+        - Connect animal, plant and human health through the One Health concept
+      further_reading:
+        - "USDA APHIS: Animal Health and Livestock and Poultry Disease resources"
+        - "USDA APHIS: Highly Pathogenic Avian Influenza detections and response"
+        - "USDA APHIS: Plant Health and plant pest programs"
+        - "USDA APHIS: Foreign Animal Disease Preparedness and Response Plan (FAD PReP) materials"
+        - "World Organisation for Animal Health (WOAH): animal health standards"
+    sources: [usda-aphis, usda-aphis-hpai, woah, cdc-foodsafety]
+    related: ["org:usda-aphis", "safety:on-farm-biosecurity", "safety:one-health", "threat:animal-disease-introduction", "threat:plant-pest-introduction", "guidance:foreign-animal-disease-response", "regulation:animal-health-protection-act", "regulation:plant-protection-act", "incident:hpai-2022-present", "course:livestock-101"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-animal-and-plant-health-matter
+        title: Why animal and plant health are critical infrastructure
+        body:
+          - "Healthy animals and plants are the foundation of the food supply. A disease outbreak in livestock or poultry, or the arrival of a damaging plant pest, can force the loss of animals or crops, interrupt trade and raise prices for consumers. Some animal diseases can also affect people, which is why animal health is closely tied to public health."
+          - "USDA's Animal and Plant Health Inspection Service, known as APHIS, leads federal efforts to protect U.S. agriculture from animal diseases and plant pests. It works under laws including the Animal Health Protection Act and the Plant Protection Act, in partnership with state animal health officials, state departments of agriculture, universities, industry and veterinarians."
+          - "Recent experience shows what is at stake. Highly pathogenic avian influenza caused major poultry losses in 2014 and 2015, and a new wave that began in 2022 has affected commercial and backyard flocks and, since 2024, dairy cattle as well. These events demonstrate how a single pathogen can ripple across farms, processors, retailers and households."
+          - "Internationally, the World Organisation for Animal Health sets standards for animal disease reporting and control, and the International Plant Protection Convention does the same for plant health. These standards shape trade rules, which is why disease status matters to export markets."
+        key_terms:
+          - {term: APHIS, definition: "USDA's Animal and Plant Health Inspection Service, which protects U.S. agriculture from animal diseases and plant pests."}
+          - {term: Foreign animal disease, definition: "An important transmissible livestock or poultry disease not currently present in the United States, or present only in limited areas."}
+          - {term: Plant pest, definition: "An organism, such as an insect, pathogen or weed, that can injure or damage plants or plant products."}
+          - {term: One Health, definition: "An approach that recognizes the health of people, animals, plants and the environment are interconnected."}
+        see_also: [/organizations/usda-aphis, /incidents/hpai-2022-present, /incidents/hpai-2014-2015, /food-safety/one-health]
+      - slug: layers-of-biosecurity
+        title: Layers of biosecurity
+        body:
+          - "Biosecurity means the practices that keep disease agents and pests out of places where they are not present and keep them from spreading if they arrive. It operates in layers. At the national level, import requirements, border inspection and quarantine reduce the chance that a disease or pest enters the country. At the regional level, surveillance and movement controls limit spread. At the farm level, daily practices protect individual herds, flocks and fields."
+          - "On-farm biosecurity is often summarized as keeping disease out and keeping it in. Common elements include a clearly defined line of separation between clean and potentially contaminated areas, controlling and recording visitor and vehicle access, cleaning and disinfecting equipment, using dedicated clothing and footwear, sourcing animals and inputs from known suppliers, managing wildlife contact and promptly reporting sick animals to a veterinarian."
+          - "For crops, biosecurity includes using certified clean seed and planting material, cleaning equipment that moves between fields, scouting regularly for unusual symptoms and reporting suspected new pests to state or federal plant health officials. Early reports give officials the best chance to contain a pest before it becomes established."
+          - "Biosecurity is only as strong as its weakest link. A plan that exists on paper but is not followed by every worker, visitor and service provider offers little protection. Training, simple procedures and a culture in which people feel responsible for herd and crop health make the difference."
+        key_terms:
+          - {term: Biosecurity, definition: "Measures that prevent the introduction and spread of disease agents and pests."}
+          - {term: Line of separation, definition: "A physical or procedural boundary that separates clean animal areas from potentially contaminated areas."}
+          - {term: Surveillance, definition: "Ongoing, systematic collection and analysis of health data to detect disease early."}
+        see_also: [/food-safety/on-farm-biosecurity, /cyber/animal-disease-introduction, /cyber/plant-pest-introduction, /facilities/poultry-house]
+      - slug: detection-response-and-recovery
+        title: Detection, response and recovery
+        body:
+          - "Early detection depends on people who notice unusual signs and report them, and on laboratories that can confirm a diagnosis quickly. The National Animal Health Laboratory Network and the National Plant Diagnostic Network link federal, state and university laboratories so that suspected cases can be tested close to where they occur, with confirmation by national reference laboratories."
+          - "When a foreign animal disease is confirmed, response follows established plans. APHIS's Foreign Animal Disease Preparedness and Response Plan materials describe goals such as detecting, controlling and containing the disease as quickly as possible, eradicating it, and supporting the recovery of affected producers. Typical tools include quarantine, movement controls, depopulation where required, cleaning and disinfection, and surveillance to prove that the disease has been eliminated."
+          - "Continuity-of-business planning aims to let unaffected farms keep moving healthy animals and products during an outbreak. Industry, state and federal partners have developed Secure Food Supply plans for several commodities, which describe biosecurity and testing steps that can support permitted movements under official control."
+          - "Recovery includes indemnity and compensation programs, restocking under appropriate conditions, restoring export market access and capturing lessons learned. Each outbreak tends to improve plans for the next one, which is why after-action review is a formal part of response."
+        key_terms:
+          - {term: National Animal Health Laboratory Network, definition: "A network of federal, state and university laboratories that supports animal disease surveillance and response."}
+          - {term: Movement control, definition: "Official restrictions on moving animals, products or equipment to limit disease spread."}
+          - {term: Continuity of business, definition: "Planning that allows unaffected operations to continue moving healthy animals and products during an outbreak."}
+          - {term: Indemnity, definition: "Government payment to producers for animals or materials destroyed as part of a disease response."}
+        see_also: [/emergency/foreign-animal-disease-response, /emergency/public-private-coordination, /livestock, /regulations/animal-health-protection-act]
+    quiz:
+      - q: Which agency leads federal efforts to protect U.S. agriculture from animal diseases and plant pests?
+        options: [USDA APHIS, FDA, CISA, Bureau of Labor Statistics]
+        answer: 0
+        explain: APHIS leads federal animal and plant health protection in partnership with states, industry and veterinarians.
+      - q: What does the phrase keep disease out and keep it in describe?
+        options: [Food packaging design, On-farm biosecurity, Commodity price controls, Export documentation]
+        answer: 1
+        explain: On-farm biosecurity aims to prevent disease from entering an operation and from leaving it if present.
+      - q: Which is an example of a farm-level biosecurity practice?
+        options: [Setting retail prices, Controlling and recording visitor and vehicle access, Filing tax returns early, Advertising products online]
+        answer: 1
+        explain: Controlling and recording who and what enters an operation is a core biosecurity practice.
+      - q: What is the purpose of continuity-of-business planning during an outbreak?
+        options: [To hide the outbreak from officials, To let unaffected farms keep moving healthy animals and products under official control, To end all disease testing, To close every farm in the country]
+        answer: 1
+        explain: Continuity-of-business plans, such as Secure Food Supply plans, help unaffected operations continue permitted movements.
+      - q: What does One Health recognize?
+        options: ["Only human health matters", "The health of people, animals, plants and the environment is interconnected", "Animal diseases never affect people", "Plants and animals are regulated by the same law"]
+        answer: 1
+        explain: One Health links human, animal, plant and environmental health, which is why animal disease response involves public health partners.
+
+  # ------------------------------------------------------------------ CYBERSECURITY FOR AGRICULTURE
+  - slug: cybersecurity-for-agriculture
+    name: Cybersecurity for food and agriculture
+    category: Cybersecurity
+    level: beginner
+    summary: Why farms, cooperatives, processors and distributors have become cybersecurity concerns, and how the NIST Cybersecurity Framework 2.0 and CISA's Cross-Sector Cybersecurity Performance Goals help organizations of any size build a defensive program.
+    details:
+      objectives:
+        - Explain why digital systems now matter to the continuity of food production and distribution
+        - Describe the six functions of the NIST Cybersecurity Framework 2.0
+        - Identify a starter set of high-value defensive practices drawn from the CISA Cross-Sector CPGs
+        - Explain the value of information sharing through the Food and Ag-ISAC and reporting to government partners
+      further_reading:
+        - "NIST Cybersecurity Framework (CSF) 2.0"
+        - "CISA Cross-Sector Cybersecurity Performance Goals (CPGs)"
+        - "CISA Food and Agriculture Sector resources"
+        - "FBI Private Industry Notification on ransomware attacks against agricultural cooperatives (2022)"
+        - "Food and Ag-ISAC member resources"
+    sources: [nist-csf-2, cisa-cpg, cisa-food-ag-sector, food-ag-isac, fbi-ic3-ag-pin]
+    related: ["regulation:nist-csf-2", "regulation:cisa-cpg", "threat:ransomware", "threat:business-email-compromise", "control:mfa", "control:asset-inventory", "control:threat-intelligence-sharing", "org:food-ag-isac", "org:cisa", "course:ransomware-preparedness", "course:ot-security-in-food-processing"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: the-digital-farm-to-table-chain
+        title: The digital farm-to-table chain
+        body:
+          - "Modern food and agriculture runs on data. Farmers use farm management software, telematics and GPS-guided equipment. Grain elevators and cooperatives run scale-house, accounting and agronomy systems. Processing plants rely on industrial control systems. Distributors and retailers depend on warehouse management, cold chain monitoring, ordering and point-of-sale systems. Each of these is a place where a cyber incident can interrupt the flow of food."
+          - "Public events show the sector is a target. The 2021 ransomware attack on JBS disrupted U.S. beef processing operations, and the same year ransomware affected agricultural cooperatives including NEW Cooperative and Crystal Valley. In 2022 the FBI issued a Private Industry Notification warning that ransomware actors may target agricultural cooperatives during critical planting and harvest seasons, when disruption is most costly."
+          - "Food and agriculture has features that make cybersecurity challenging: many small and mid-sized businesses with limited IT staff, seasonal time pressure, long-lived equipment, heavy reliance on vendors and cloud platforms, and operations spread across remote locations. These are reasons to focus on a small number of high-value practices rather than reasons to give up."
+          - "Cybersecurity in this sector is ultimately about continuity and safety: keeping animals fed and housed, keeping food safe and cold, and keeping product moving to stores and food banks. Framing security in those operational terms helps leaders see why it deserves attention."
+        key_terms:
+          - {term: Cyber incident, definition: "An event that actually or potentially jeopardizes the confidentiality, integrity or availability of information or systems."}
+          - {term: Ransomware, definition: "Malicious software that encrypts or steals data and is used to demand payment."}
+          - {term: Private Industry Notification, definition: "An FBI product that shares threat information with private-sector partners."}
+        see_also: [/cyber, /incidents/jbs-ransomware-2021, /incidents/new-cooperative-ransomware-2021, /technology]
+      - slug: frameworks-csf-and-cpgs
+        title: "A framework to organize the work: NIST CSF 2.0 and CISA CPGs"
+        body:
+          - "The NIST Cybersecurity Framework 2.0 organizes cybersecurity outcomes into six functions. Govern sets strategy, roles, policy and oversight. Identify builds understanding of assets, risks and suppliers. Protect covers safeguards such as access control, training and data security. Detect covers finding anomalies and attacks. Respond covers acting on a detected incident. Recover covers restoring operations and learning from the event."
+          - "The framework is voluntary and outcome-based. It does not prescribe specific products. A family farm, a cooperative and a multinational processor can all use it, choosing the outcomes that matter most for their risks and describing their current and target profiles to plan improvements."
+          - "CISA's Cross-Sector Cybersecurity Performance Goals are a shorter, prioritized set of practices with high impact for their cost. Examples include multifactor authentication, an inventory of hardware and software assets, changing default passwords, separating IT and OT networks, keeping tested backups, logging, basic cybersecurity training and having an incident response plan. For small organizations the CPGs are a practical starting checklist."
+          - "The Atlas Cyber Defense module maps each control to a CSF function, so learners can see how individual practices add up to a complete program and use the Self-Assessment tool to find gaps."
+        key_terms:
+          - {term: NIST CSF 2.0, definition: "Version 2.0 of NIST's Cybersecurity Framework, organized into the functions Govern, Identify, Protect, Detect, Respond and Recover."}
+          - {term: Profile, definition: "A description of an organization's current or target cybersecurity outcomes using the CSF."}
+          - {term: Cross-Sector CPGs, definition: "CISA's prioritized baseline of cybersecurity practices for critical infrastructure owners and operators."}
+          - {term: Multifactor authentication, definition: "Sign-in that requires two or more independent proofs of identity."}
+        see_also: [/cyber-defense, /regulations/nist-csf-2, /regulations/cisa-cpg, /assessment]
+      - slug: sharing-and-reporting
+        title: Sharing information and asking for help
+        body:
+          - "No organization can see the whole threat picture alone. The Food and Agriculture Information Sharing and Analysis Center, known as the Food and Ag-ISAC, helps member companies share threat information, alerts and good practices. Industry associations, state agencies and extension programs also provide awareness resources for smaller operations."
+          - "Government partners include CISA, which provides free services and guidance for critical infrastructure, and the FBI, which investigates cybercrime and accepts reports through the Internet Crime Complaint Center. USDA and FDA, as the sector's risk management agencies, coordinate with these partners on sector-wide risks."
+          - "Knowing whom to call before an incident shortens response time. A simple contact list that includes the organization's IT provider, insurer, legal counsel, the local FBI field office and CISA, kept somewhere that would still be accessible if systems were down, is one of the most useful preparations a small business can make."
+          - "Federal incident reporting requirements for critical infrastructure are developing through CISA's rulemaking under the Cyber Incident Reporting for Critical Infrastructure Act of 2022. Organizations should check CISA's current guidance to understand what applies to them."
+        key_terms:
+          - {term: ISAC, definition: "An Information Sharing and Analysis Center, a member organization that helps a sector share threat information."}
+          - {term: IC3, definition: "The FBI's Internet Crime Complaint Center, which accepts reports of cybercrime."}
+          - {term: CIRCIA, definition: "The Cyber Incident Reporting for Critical Infrastructure Act of 2022, which directs CISA to establish incident reporting requirements."}
+        see_also: [/cyber-defense/threat-intelligence-sharing, /cyber-defense/incident-reporting, /organizations/food-ag-isac, /regulations/circia]
+    quiz:
+      - q: Which of these is one of the six NIST CSF 2.0 functions?
+        options: [Monetize, Govern, Advertise, Outsource]
+        answer: 1
+        explain: The six functions are Govern, Identify, Protect, Detect, Respond and Recover.
+      - q: What did the FBI's 2022 Private Industry Notification warn about?
+        options: [Rising fertilizer prices, Ransomware actors possibly targeting agricultural cooperatives during critical seasons, New food labeling rules, Drought conditions]
+        answer: 1
+        explain: The PIN warned that ransomware actors may target agricultural cooperatives during planting and harvest, when disruption is most costly.
+      - q: What are CISA's Cross-Sector CPGs?
+        options: [A mandatory federal licensing exam, A prioritized baseline of high-impact cybersecurity practices, A list of approved software vendors, A crop insurance program]
+        answer: 1
+        explain: The CPGs are a prioritized set of practices with high impact for their cost, useful as a starting checklist.
+      - q: What does the Food and Ag-ISAC do?
+        options: [Sets commodity prices, Helps members share threat information and good practices, Inspects meat plants, Issues pesticide registrations]
+        answer: 1
+        explain: The Food and Ag-ISAC supports information sharing about threats and defensive practices across the sector.
+      - q: Why should an incident contact list be kept somewhere accessible offline?
+        options: [Because email is always fastest, Because systems may be unavailable during an incident, Because it is a legal requirement for all farms, Because it must be published online]
+        answer: 1
+        explain: During an incident, normal systems may be down, so contacts must be reachable without them.
+
+  # ------------------------------------------------------------------ OT SECURITY
+  - slug: ot-security-in-food-processing
+    name: Operational technology security in food processing
+    category: Cybersecurity
+    level: advanced
+    summary: How the industrial control systems that run food and beverage plants differ from office IT, why safety and food quality come first, and how NIST SP 800-82r3 and ISA/IEC 62443 concepts guide defensive architecture, monitoring and recovery.
+    details:
+      objectives:
+        - Describe the main components of operational technology in a food or beverage plant
+        - Explain why availability, safety and product integrity drive OT security priorities
+        - Apply zone-and-conduit thinking and IT/OT separation at a conceptual level
+        - Describe safe approaches to OT asset inventory, monitoring, remote access and patching
+        - Explain how manual fallback procedures and food safety records support recovery
+      further_reading:
+        - "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+        - "ISA/IEC 62443 series of standards (overview)"
+        - "CISA Industrial Control Systems resources"
+        - "CISA Cross-Sector Cybersecurity Performance Goals (CPGs)"
+    sources: [nist-sp-800-82r3, isa-62443, cisa-ics, cisa-cpg]
+    related: ["regulation:nist-sp-800-82", "regulation:isa-iec-62443", "technology:food-plant-plc", "technology:food-plant-scada", "technology:hmi-operator-stations", "technology:clean-in-place-systems", "control:it-ot-separation", "control:ot-asset-inventory", "control:ot-network-monitoring", "control:manual-operations-fallback", "threat:ot-disruption", "facility:meat-poultry-processing-plant"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: inside-the-plant
+        title: "Inside the plant: what OT does"
+        body:
+          - "Operational technology is the hardware and software that monitors and controls physical processes. In a food or beverage plant this includes programmable logic controllers that run mixers, ovens, fillers and conveyors; supervisory control and data acquisition or distributed control systems that coordinate lines; human-machine interfaces where operators watch and adjust the process; historians that record process data; and clean-in-place systems that sanitize equipment."
+          - "These systems directly influence food safety. Pasteurization temperatures, cooking times, refrigeration set points and sanitation cycles are often controlled and recorded by OT. A malfunction or unauthorized change can therefore create a food safety problem, not just a production delay, and records produced by OT may form part of a facility's food safety documentation."
+          - "OT differs from office IT in important ways. Equipment may run for decades, vendors may restrict updates, systems often must run continuously, and an unexpected restart can spoil product or create a worker safety hazard. Security measures that are routine in IT, such as aggressive scanning or automatic patching, can disrupt control systems if applied without planning."
+          - "For these reasons NIST SP 800-82 Revision 3 advises that OT security be tailored to the performance, reliability and safety requirements of the process. In food plants, the priorities are usually the safety of people, the safety and integrity of food, and the availability of the process."
+        key_terms:
+          - {term: Operational technology (OT), definition: "Systems that detect or cause changes in physical processes through direct monitoring or control of equipment."}
+          - {term: PLC, definition: "A programmable logic controller, a rugged industrial computer that controls machinery."}
+          - {term: HMI, definition: "A human-machine interface, the screen or panel operators use to monitor and control a process."}
+          - {term: Historian, definition: "A database that collects and stores time-series process data from control systems."}
+        see_also: [/technology/food-plant-plc, /technology/food-plant-scada, /technology/clean-in-place-systems, /facilities/dairy-processing-plant]
+      - slug: defensive-architecture
+        title: Defensive architecture for food plants
+        body:
+          - "A core OT security principle is separating networks according to risk and function. ISA/IEC 62443 describes grouping assets into zones with similar security requirements and controlling communication between them through defined conduits. In practice this means the business network, the plant supervisory network and the control network are separated, and only necessary, documented traffic is allowed between them, often through a demilitarized zone."
+          - "Knowing what is on the network comes first. An OT asset inventory lists controllers, HMIs, servers, network devices and their firmware versions, owners and communication paths. Because active scanning can disrupt fragile devices, OT inventories are often built from engineering documentation, vendor records and passive network observation coordinated with operations staff."
+          - "Remote access deserves special attention because equipment vendors and integrators frequently need it. Good practice is to route remote sessions through a managed, monitored gateway with multifactor authentication, to grant access only when needed and for a limited time, and to record who connected and what they did."
+          - "Patching in OT is planned rather than automatic. Teams evaluate vendor guidance, test changes where possible, schedule updates during planned downtime and use compensating controls, such as segmentation and monitoring, when a device cannot be updated quickly."
+        key_terms:
+          - {term: Zones and conduits, definition: "An ISA/IEC 62443 concept that groups assets with similar security needs and controls communication paths between groups."}
+          - {term: IT/OT separation, definition: "Architectural separation of business and control networks to limit the spread of incidents."}
+          - {term: Compensating control, definition: "An alternative safeguard used when a primary control cannot be applied."}
+          - {term: Secure remote access, definition: "Controlled, authenticated and monitored remote connectivity for staff and vendors."}
+        see_also: [/cyber-defense/it-ot-separation, /cyber-defense/ot-asset-inventory, /cyber-defense/secure-remote-access, /cyber-defense/vendor-access-control]
+      - slug: detect-respond-recover-ot
+        title: Detecting, responding and recovering in OT
+        body:
+          - "Passive OT network monitoring can establish what normal communication looks like and alert on unexpected devices, new connections or unusual commands without interfering with the process. Logs from HMIs, engineering workstations and remote access gateways add context. Detection is most useful when operations and security staff agree in advance on what alerts mean and who acts on them."
+          - "OT incident response must put safety first. Decisions about isolating networks or shutting down lines should involve operations, food safety and engineering leaders, because an abrupt shutdown can itself create hazards or spoil product. Response plans should define these decision rights before an incident."
+          - "Recovery relies on preparation: known-good backups of controller programs and configurations, spare hardware for critical components, documented procedures for rebuilding HMIs and servers, and manual operating procedures that let critical functions continue safely or shut down in an orderly way. Product produced during an incident may need to be held and evaluated under the facility's food safety plan."
+          - "Exercises that bring together plant operations, food safety, IT and vendors reveal gaps that documents alone miss, such as a backup that cannot be restored or a manual procedure that no current employee has practiced."
+        key_terms:
+          - {term: Passive monitoring, definition: "Observing network traffic without sending packets to devices, reducing the risk of disruption."}
+          - {term: Manual operations fallback, definition: "Documented procedures to operate or safely shut down a process without normal automation."}
+          - {term: Known-good backup, definition: "A verified copy of a system or controller configuration that can be used to restore a trusted state."}
+        see_also: [/cyber-defense/ot-network-monitoring, /cyber-defense/manual-operations-fallback, /cyber/ot-disruption, /simulation]
+    quiz:
+      - q: Why can automatic patching be risky in OT environments?
+        options: [Patches are always malicious, Unexpected restarts or changes can disrupt processes and affect safety or product, OT systems never need updates, It is illegal]
+        answer: 1
+        explain: OT changes are planned and tested because unplanned restarts can spoil product or create safety hazards.
+      - q: What does the ISA/IEC 62443 concept of zones and conduits describe?
+        options: [Grouping assets by security needs and controlling communication between groups, Storage areas for raw materials, Shipping routes for finished goods, Employee break areas]
+        answer: 0
+        explain: Zones group assets with similar requirements; conduits are the controlled communication paths between them.
+      - q: Which approach to building an OT asset inventory reduces risk to fragile devices?
+        options: ["Aggressive active scanning during production", "Using documentation, vendor records and passive observation coordinated with operations", "Ignoring OT devices", "Asking only the finance department"]
+        answer: 1
+        explain: Passive and documentation-based methods avoid disturbing devices that may react poorly to active scans.
+      - q: Who should be involved in decisions to shut down a production line during an OT incident?
+        options: ["Only the IT help desk", "Operations, food safety and engineering leaders together with security", "Only external vendors", "Nobody; it should be automatic"]
+        answer: 1
+        explain: Shutdown decisions affect safety and product, so operational and food safety leaders must be part of them.
+      - q: Why are manual operating procedures important for OT recovery?
+        options: [They replace the need for backups, They let critical functions continue safely or shut down in an orderly way without automation, They are required for marketing, They speed up patching]
+        answer: 1
+        explain: Manual fallback procedures support safe operation or orderly shutdown while systems are restored.
+
+  # ------------------------------------------------------------------ RANSOMWARE
+  - slug: ransomware-preparedness
+    name: Ransomware preparedness for food and agriculture
+    category: Cybersecurity
+    level: intermediate
+    summary: "How food and agriculture organizations prepare for, respond to and recover from ransomware, using the CISA #StopRansomware Guide and lessons from public incidents in the sector."
+    details:
+      objectives:
+        - Explain why ransomware is especially disruptive for time-sensitive food and agriculture operations
+        - Describe preventive practices that reduce ransomware risk
+        - Describe the structure of a ransomware response checklist
+        - Explain how offline, tested backups and manual procedures enable recovery
+        - Identify reporting and support resources available to victims
+      further_reading:
+        - "CISA and partners: #StopRansomware Guide"
+        - "CISA Cross-Sector Cybersecurity Performance Goals (CPGs)"
+        - "NIST Cybersecurity Framework (CSF) 2.0"
+        - "FBI Private Industry Notification on ransomware attacks against agricultural cooperatives (2022)"
+    sources: [cisa-stopransomware, cisa-cpg, nist-csf-2, fbi-ic3-ag-pin, nist-sp-800-61]
+    related: ["threat:ransomware", "control:offline-backups", "control:backup-testing", "control:incident-response-plan", "control:recovery-plan", "control:mfa", "control:patch-management", "guidance:cyber-resilience-recovery", "incident:jbs-ransomware-2021", "incident:new-cooperative-ransomware-2021", "incident:crystal-valley-ransomware-2021", "course:cybersecurity-for-agriculture"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-ransomware-hits-hard
+        title: Why ransomware hits food and agriculture hard
+        body:
+          - "Ransomware encrypts files and systems and, increasingly, involves stealing data and threatening to publish it. The goal is to pressure the victim into paying. Food and agriculture is particularly sensitive to this pressure because many operations cannot wait: animals must be fed, perishable product must be kept cold and shipped, and harvests must be received and stored within narrow windows."
+          - "Public incidents illustrate the impact. The 2021 ransomware attack on JBS disrupted U.S. beef processing operations. Ransomware incidents in 2021 also affected agricultural cooperatives such as NEW Cooperative and Crystal Valley, and in 2023 Dole reported a ransomware incident that affected its operations. The FBI warned in 2022 that cooperatives may be targeted during planting and harvest seasons."
+          - "Ransomware usually reaches organizations through common weaknesses: phishing emails, stolen or weak passwords, exposed remote access services and unpatched internet-facing systems. That is encouraging, because the same basic practices that protect against these weaknesses substantially reduce ransomware risk."
+        key_terms:
+          - {term: Double extortion, definition: "A ransomware tactic combining encryption of systems with theft of data and a threat to publish it."}
+          - {term: Initial access, definition: "The way an attacker first gains a foothold in a network, such as through phishing or stolen credentials."}
+          - {term: Time-sensitive operation, definition: "A process, such as harvest intake or cold storage, where delay quickly causes loss."}
+        see_also: [/cyber/ransomware, /incidents/jbs-ransomware-2021, /incidents/crystal-valley-ransomware-2021, /incidents/dole-ransomware-2023]
+      - slug: preparing-before-an-attack
+        title: Preparing before an attack
+        body:
+          - "The #StopRansomware Guide, published by CISA and partner agencies, groups preparation into practices such as maintaining offline, encrypted backups of critical data and regularly testing restoration; creating and exercising an incident response plan; requiring multifactor authentication, especially for remote access and email; patching internet-facing systems promptly; limiting administrative privileges; and training staff to recognize phishing."
+          - "Backups are the cornerstone of recovery, but only if they survive the attack and can actually be restored. Keeping at least one copy offline or immutable, protecting backup credentials separately, and practicing restoration of the systems that matter most, such as scale-house software, feed formulation, order management and plant control configurations, turns backups from an assumption into a capability."
+          - "Planning should include business decisions, not just technical ones. Leaders should decide in advance which operations must continue, what manual workarounds exist, who can authorize shutting systems down, how employees and customers will be informed, and who will engage legal counsel, insurers and law enforcement."
+          - "Segmentation limits how far ransomware can spread. Separating business IT from plant OT, and separating critical systems from general user networks, can keep an incident in the office from stopping production."
+        key_terms:
+          - {term: Offline backup, definition: "A backup copy that is disconnected from the network so it cannot be reached and encrypted by attackers."}
+          - {term: Immutable backup, definition: "A backup that cannot be altered or deleted for a defined retention period."}
+          - {term: Restoration test, definition: "A practice exercise that confirms systems and data can actually be recovered from backup."}
+          - {term: Least privilege, definition: "Giving users and systems only the access they need to do their jobs."}
+        see_also: [/cyber-defense/offline-backups, /cyber-defense/backup-testing, /cyber-defense/incident-response-plan, /cyber-defense/network-segmentation]
+      - slug: responding-and-recovering
+        title: Responding and recovering
+        body:
+          - "The #StopRansomware Guide includes a response checklist organized around detection and analysis, containment and eradication, and recovery. Early steps include determining which systems are affected, isolating them to prevent spread, preserving evidence, and activating the incident response plan and communications plan."
+          - "Victims are encouraged to report incidents to CISA, the FBI or the U.S. Secret Service. Reporting can bring access to technical assistance and threat information, and it helps protect other organizations. U.S. government agencies do not encourage paying ransoms, because payment does not guarantee recovery and may fund further criminal activity."
+          - "Recovery proceeds in priority order: restore the systems that support safety and critical operations first, verify they are clean before reconnecting them, reset credentials and monitor closely for signs of reinfection. Food businesses must also consider food safety: product made or stored while monitoring systems were unavailable may need to be evaluated under the food safety plan."
+          - "After recovery, a lessons-learned review should capture what worked, what did not and what will change. The most common improvements are stronger authentication, better-tested backups, clearer decision rights and more practice."
+        key_terms:
+          - {term: Containment, definition: "Actions that limit the spread and impact of an incident."}
+          - {term: Eradication, definition: "Removing the cause of an incident, such as malware and attacker access, from the environment."}
+          - {term: Lessons learned, definition: "A structured review after an incident to improve future prevention and response."}
+        see_also: [/resilience/cyber-resilience-recovery, /cyber-defense/recovery-plan, /cyber-defense/lessons-learned, /simulation]
+    quiz:
+      - q: Why is ransomware particularly disruptive in food and agriculture?
+        options: [Food businesses have no computers, Many operations are time-sensitive and cannot wait for systems to return, Ransomware only affects farms, Food data is never stolen]
+        answer: 1
+        explain: Feeding animals, keeping product cold and receiving harvests are time-sensitive, which increases pressure during an outage.
+      - q: Which backup practice best supports ransomware recovery?
+        options: [Keeping backups only on the same server, Keeping at least one offline or immutable copy and testing restoration, Never testing backups to save time, Sharing backup passwords widely]
+        answer: 1
+        explain: Backups must survive the attack and be restorable, which requires offline or immutable copies and regular testing.
+      - q: Which is a common way ransomware actors gain initial access?
+        options: [Phishing emails and stolen credentials, Weather changes, Crop rotation, Commodity futures trading]
+        answer: 0
+        explain: Phishing, stolen or weak passwords and exposed remote access are common initial access routes.
+      - q: What is the position of U.S. government agencies on paying ransoms?
+        options: [They require payment, They do not encourage paying ransoms, They reimburse all ransoms, They have no guidance]
+        answer: 1
+        explain: Agencies do not encourage payment because it does not guarantee recovery and may fund further crime.
+      - q: What food-specific consideration applies during recovery?
+        options: [None; food safety is unaffected by IT incidents, Product made or stored while monitoring systems were down may need evaluation under the food safety plan, All product must be sold immediately, Recalls are never needed]
+        answer: 1
+        explain: Loss of monitoring or records can affect food safety decisions, so affected product may need to be evaluated.
+
+  # ------------------------------------------------------------------ PRECISION AG AND DATA
+  - slug: precision-agriculture-and-data
+    name: Precision agriculture, data and security
+    category: Cybersecurity
+    level: intermediate
+    summary: How GNSS guidance, sensors, telematics and cloud farm platforms create value from data, and how farmers and providers can protect the integrity, availability and confidentiality of that data and the equipment that depends on it.
+    details:
+      objectives:
+        - Describe the main precision agriculture technologies and the data they generate
+        - Explain the dependence of precision agriculture on GNSS, connectivity and cloud services
+        - Describe data governance questions farmers should ask providers
+        - Identify defensive practices for connected farm equipment and remote assets
+      further_reading:
+        - "NIST Cybersecurity Framework (CSF) 2.0"
+        - "CISA Positioning, Navigation and Timing (PNT) resilience resources"
+        - "CISA Cross-Sector Cybersecurity Performance Goals (CPGs)"
+        - "USDA resources on precision agriculture adoption"
+    sources: [nist-csf-2, gnss-pnt, cisa-cpg, usda]
+    related: ["technology:gnss-auto-guidance", "technology:variable-rate-application", "technology:farm-telematics", "technology:farm-management-information-systems", "technology:cloud-ag-platforms", "technology:iot-field-sensors", "control:precision-ag-data-governance", "control:gnss-resilience", "control:cloud-resilience", "threat:gnss-disruption", "threat:data-integrity-manipulation", "threat:third-party-cloud-outage"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: the-data-driven-farm
+        title: The data-driven farm
+        body:
+          - "Precision agriculture uses technology to manage variation within fields and herds. GNSS auto-guidance steers tractors along precise paths, reducing overlap. Yield monitors record harvest by location. Variable-rate application adjusts seed, fertilizer or crop protection rates across a field. Soil and weather sensors, drones and satellite imagery provide additional layers of information, and livestock sensors track animal health and behavior."
+          - "This data flows into farm management information systems and cloud platforms, often operated by equipment manufacturers, input suppliers or software companies. Agronomists, lenders, insurers and buyers may also use it. The value comes from combining data across seasons and sources to make better decisions about inputs, timing and risk."
+          - "Adoption varies widely by farm size, region and enterprise. USDA research has documented substantial adoption of technologies such as auto-guidance on large crop farms, with lower adoption on smaller operations. Learners should consult current USDA Economic Research Service publications for specific adoption figures."
+        key_terms:
+          - {term: Precision agriculture, definition: "Management that uses data and technology to respond to variation within fields or herds."}
+          - {term: GNSS, definition: "Global Navigation Satellite Systems, such as GPS, which provide positioning, navigation and timing signals."}
+          - {term: Variable-rate application, definition: "Adjusting the rate of seed, fertilizer or other inputs across a field based on data."}
+          - {term: FMIS, definition: "A farm management information system that records and analyzes farm operations data."}
+        see_also: [/technology/gnss-auto-guidance, /technology/variable-rate-application, /technology/farm-management-information-systems, /technology/cloud-ag-platforms]
+      - slug: dependencies-and-risks
+        title: Dependencies and risks
+        body:
+          - "Precision agriculture depends on services the farmer does not control. GNSS signals can be degraded by solar activity, terrain, interference or equipment faults. Rural connectivity can be limited. Cloud platforms can suffer outages. Equipment software and firmware come from vendors whose security practices determine much of the risk."
+          - "Security for agricultural data is about more than secrecy. Integrity matters because decisions such as application rates rely on data being accurate; corrupted prescription maps or sensor readings could lead to wasted inputs or crop damage. Availability matters because a platform outage during planting can stall work. Confidentiality matters because yield, financial and location data can be commercially sensitive."
+          - "Remote assets, such as irrigation controllers, grain bin monitors and weather stations, are often installed with default settings and rarely revisited. They can be overlooked in inventories and left unpatched for years. Simple steps, such as changing default passwords and keeping firmware current, address many of these issues."
+          - "CISA's positioning, navigation and timing resources encourage users of GNSS to understand their dependence and to plan for degraded operation, for example by knowing how equipment behaves when signals are lost and by having procedures to continue critical work."
+        key_terms:
+          - {term: Data integrity, definition: "Assurance that data is accurate, complete and has not been improperly changed."}
+          - {term: PNT, definition: "Positioning, navigation and timing services, most commonly provided by GNSS."}
+          - {term: Default credentials, definition: "Factory-set usernames and passwords that should be changed before a device is put into service."}
+        see_also: [/cyber/gnss-disruption, /cyber/data-integrity-manipulation, /cyber/third-party-cloud-outage, /physical-security/security-of-remote-farm-assets]
+      - slug: governance-and-defenses
+        title: Data governance and practical defenses
+        body:
+          - "Data governance starts with questions. Who owns and can use the data collected by equipment and platforms? Can the farmer export it and delete it? Is it shared with third parties or aggregated, and on what terms? How is it protected, and what happens if the provider is breached or goes out of business? Reading agreements with these questions in mind helps farmers make informed choices."
+          - "Practical defenses include multifactor authentication on farm platform and email accounts, unique passwords for each service, keeping equipment software and device firmware updated, keeping an inventory of connected devices, limiting who has access to accounts and removing access when employees or advisers leave."
+          - "Resilience planning asks how the operation would continue if a key platform, signal or device were unavailable at a critical time. Keeping local copies of essential data such as prescription maps and field boundaries, knowing manual procedures, and discussing service continuity with providers all reduce the impact of outages."
+        key_terms:
+          - {term: Data governance, definition: "The policies and agreements that define who can collect, access, use, share and delete data."}
+          - {term: Account lifecycle, definition: "Managing access from creation through change to removal when it is no longer needed."}
+          - {term: Degraded operation, definition: "Continuing critical work at reduced capability when a system or service is unavailable."}
+        see_also: [/cyber-defense/precision-ag-data-governance, /cyber-defense/gnss-resilience, /cyber-defense/cloud-resilience, /cyber-defense/account-lifecycle]
+    quiz:
+      - q: What does variable-rate application do?
+        options: [Applies the same rate everywhere, Adjusts input rates across a field based on data, Sets commodity prices, Measures rainfall only]
+        answer: 1
+        explain: Variable-rate technology adjusts seed, fertilizer or crop protection rates using field data.
+      - q: Why does data integrity matter in precision agriculture?
+        options: [It does not matter, Decisions such as application rates depend on accurate data, It only matters for social media, It affects only paper records]
+        answer: 1
+        explain: Inaccurate or altered data can lead to wrong application rates, wasted inputs or crop damage.
+      - q: Which is a sound data governance question to ask a farm platform provider?
+        options: ["What color is your logo?", "Can I export and delete my data, and is it shared with third parties?", "How many employees do you have?", "What is your stock price?"]
+        answer: 1
+        explain: Data ownership, portability, deletion and sharing terms are central governance questions.
+      - q: What simple step addresses many risks in remote farm devices?
+        options: [Leaving default passwords in place, Changing default passwords and keeping firmware current, Disconnecting power permanently, Posting passwords on the device]
+        answer: 1
+        explain: Default credentials and outdated firmware are common weaknesses in remote devices.
+      - q: What does planning for degraded operation mean for GNSS-dependent work?
+        options: [Assuming signals are never lost, Knowing how equipment behaves without signals and having procedures to continue critical work, Buying a second tractor, Stopping all work permanently]
+        answer: 1
+        explain: Resilience planning prepares for continuing essential work when PNT services are degraded.
+
+  # ------------------------------------------------------------------ SUPPLY CHAIN RESILIENCE
+  - slug: supply-chain-resilience
+    name: Food supply chain resilience
+    category: Resilience
+    level: intermediate
+    summary: How food supply chains absorb and recover from shocks such as disease outbreaks, input price spikes, plant closures and cyber incidents, and which strategies, from supplier diversification to inventory buffers and cold chain redundancy, build resilience.
+    details:
+      objectives:
+        - Describe the structure of food supply chains and where concentration creates vulnerability
+        - Explain the trade-off between efficiency and resilience
+        - Describe resilience strategies including diversification, buffers, redundancy and flexible capacity
+        - Use public case studies to illustrate how shocks propagate through food supply chains
+        - Explain how third-party and software supply chain risk fits into food supply chain resilience
+      further_reading:
+        - "CISA Food and Agriculture Sector resources"
+        - "NIST Cybersecurity Framework (CSF) 2.0: Govern function, cybersecurity supply chain risk management"
+        - "USDA Economic Research Service: food supply chain research"
+        - "FEMA National Preparedness resources"
+    sources: [cisa-food-ag-sector, nist-csf-2, fema-preparedness, applied-insight-editorial]
+    related: ["guidance:supplier-diversification", "guidance:inventory-buffers", "guidance:cold-chain-redundancy", "guidance:workforce-resilience", "guidance:input-price-risk-management", "control:supply-chain-risk-management", "control:third-party-risk", "threat:supply-chain-software-compromise", "incident:covid-19-meatpacking-2020", "incident:infant-formula-shortage-2022", "segment:cold-chain-logistics", "course:food-distribution-and-cold-chain"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: how-shocks-propagate
+        title: How shocks propagate through food supply chains
+        body:
+          - "A food supply chain links input suppliers, farms, aggregators, processors, distributors, retailers, food service and food assistance providers. Each link depends on others for materials, labor, energy, transportation and information. A disruption at one point can travel upstream, by leaving farmers without a buyer, or downstream, by leaving shelves empty."
+          - "Concentration can amplify shocks. When a large share of capacity for a product sits in a small number of plants, suppliers or locations, the loss of one can have national effects. Public examples include COVID-19 outbreaks in 2020 that led to temporary closures and slowdowns at meat processing plants, and the 2022 infant formula shortage that followed the closure of a major manufacturing facility amid a recall."
+          - "Shocks also come from inputs. Fertilizer, fuel, packaging, food-grade carbon dioxide and animal health products are produced by relatively few suppliers, and price spikes or shortages can quickly affect farm and processing decisions. Weather, animal disease and cyber incidents add further sources of disruption."
+          - "Understanding these pathways is the first step toward resilience. The Atlas Supply Chain and Cross-Sector views let learners trace how a disruption at one node reaches others."
+        key_terms:
+          - {term: Supply chain, definition: "The network of organizations, activities and resources involved in moving a product from inputs to consumers."}
+          - {term: Concentration, definition: "A situation in which a large share of supply depends on a small number of producers, plants or locations."}
+          - {term: Upstream and downstream, definition: "Directions in a supply chain toward inputs (upstream) or toward consumers (downstream)."}
+        see_also: [/supply-chain, /incidents/covid-19-meatpacking-2020, /incidents/infant-formula-shortage-2022, /inputs/food-grade-co2]
+      - slug: resilience-strategies
+        title: Strategies that build resilience
+        body:
+          - "Efficiency and resilience pull in different directions. Lean inventories, single suppliers and highly specialized plants reduce cost in normal times but leave less room to absorb disruption. Resilience strategies deliberately add some slack or flexibility where the consequences of disruption would be greatest."
+          - "Supplier diversification means qualifying more than one source for critical inputs or more than one location for critical production. Inventory buffers hold extra stock of items with long lead times or high disruption risk. Cold chain redundancy adds backup refrigeration, power and transport options for perishable products. Flexible capacity, such as lines that can switch between package sizes or channels, helps redirect product when demand shifts."
+          - "People are part of resilience. Cross-training, safe working conditions and plans for workforce absences help keep operations running when illness, weather or other events reduce staffing. The COVID-19 experience highlighted the importance of worker health to food supply continuity."
+          - "Financial tools, including crop insurance, forward contracting and hedging, help farms and firms manage price and yield risk so that a bad season does not end the business. These tools are covered in the Resilience module and the Agricultural Economics course."
+        key_terms:
+          - {term: Supplier diversification, definition: "Qualifying multiple sources so that the loss of one does not halt operations."}
+          - {term: Inventory buffer, definition: "Extra stock held to absorb supply disruptions or demand spikes."}
+          - {term: Redundancy, definition: "Backup capacity or components that can take over when primary ones fail."}
+          - {term: Flexible capacity, definition: "Production or distribution capacity that can be redirected to different products or channels."}
+        see_also: [/resilience/supplier-diversification, /resilience/inventory-buffers, /resilience/cold-chain-redundancy, /resilience/workforce-resilience]
+      - slug: third-party-and-digital-supply-chains
+        title: Third parties and digital supply chains
+        body:
+          - "Today's food supply chain is also a digital supply chain. Ordering, logistics, traceability, payments and plant control depend on software vendors, cloud platforms, managed service providers and equipment manufacturers. A cyber incident or outage at a shared provider can affect many food businesses at once."
+          - "The NIST Cybersecurity Framework 2.0 places cybersecurity supply chain risk management in its Govern function, emphasizing that organizations should know their critical suppliers, set security expectations in contracts, monitor supplier performance and plan for supplier incidents."
+          - "Practical steps include keeping a list of critical vendors and services, asking about their security and continuity practices, limiting and monitoring vendor access to systems, and having alternative ways to take orders, ship product and keep records if a key service is unavailable."
+        key_terms:
+          - {term: Third-party risk, definition: "Risk arising from reliance on vendors, service providers and partners."}
+          - {term: C-SCRM, definition: "Cybersecurity supply chain risk management, the practice of managing cyber risks from suppliers and their products."}
+          - {term: Managed service provider, definition: "A company that remotely manages a customer's IT infrastructure or systems."}
+        see_also: [/cyber-defense/supply-chain-risk-management, /cyber-defense/third-party-risk, /cyber/supply-chain-software-compromise, /cross-sector]
+    quiz:
+      - q: How can concentration amplify a supply chain shock?
+        options: [It never does, Losing one of a few large plants or suppliers can have national effects, It makes products cheaper during shocks, It eliminates the need for transport]
+        answer: 1
+        explain: When capacity is concentrated, the loss of a single node removes a large share of supply.
+      - q: Which public event illustrated how one facility closure can affect a national market?
+        options: [The 2022 infant formula shortage, The invention of the tractor, A routine price change, A seasonal holiday sale]
+        answer: 0
+        explain: The 2022 infant formula shortage followed the closure of a major manufacturing facility amid a recall.
+      - q: What is the main trade-off in resilience planning?
+        options: [Taste versus color, Efficiency versus resilience, Exports versus imports, Labels versus packaging]
+        answer: 1
+        explain: Lean, efficient systems reduce cost but leave less capacity to absorb disruption.
+      - q: Which is an example of cold chain redundancy?
+        options: [Backup refrigeration and power for perishable product, Removing thermometers, Using one truck for all deliveries, Storing frozen food at room temperature]
+        answer: 0
+        explain: Backup refrigeration, power and transport options protect perishable products when primary systems fail.
+      - q: Where does NIST CSF 2.0 place cybersecurity supply chain risk management?
+        options: [Detect, Recover, Govern, Respond]
+        answer: 2
+        explain: CSF 2.0 places cybersecurity supply chain risk management in the Govern function.
+
+  # ------------------------------------------------------------------ EMERGENCY PREPAREDNESS
+  - slug: emergency-preparedness
+    name: Emergency preparedness for food and agriculture
+    category: Resilience
+    level: beginner
+    summary: How farms, food businesses and communities prepare for and respond to emergencies such as severe weather, power outages, animal disease outbreaks, recalls and cyber incidents, using an all-hazards approach and public-private coordination.
+    details:
+      objectives:
+        - Explain the all-hazards approach and the preparedness cycle
+        - Describe the elements of continuity of operations planning for a food or agriculture business
+        - Describe how emergency food distribution and food assistance networks respond in disasters
+        - Explain the roles of public and private partners in emergency response
+      further_reading:
+        - "FEMA National Preparedness resources"
+        - "USDA APHIS: Foreign Animal Disease Preparedness and Response Plan (FAD PReP) materials"
+        - "USDA Food and Nutrition Service: disaster assistance resources"
+        - "CISA Food and Agriculture Sector resources"
+    sources: [fema-preparedness, usda-aphis, usda-fns, cisa-food-ag-sector]
+    related: ["guidance:continuity-of-operations", "guidance:power-outage-planning", "guidance:drought-and-severe-weather", "guidance:emergency-food-distribution", "guidance:recall-crisis-communication", "guidance:public-private-coordination", "guidance:workforce-safety-in-emergencies", "control:business-continuity", "control:communications-plan", "facility:food-bank", "course:food-security-and-nutrition-assistance"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: all-hazards-preparedness
+        title: All-hazards preparedness
+        body:
+          - "Food and agriculture faces many kinds of emergencies: hurricanes, floods, wildfires, drought, winter storms, power and fuel outages, animal disease outbreaks, contamination events and recalls, and cyber incidents. An all-hazards approach builds a common set of capabilities, such as communications, backup power, decision-making procedures and trained people, that help across all of them."
+          - "Preparedness is often described as a cycle: assess risks, plan, organize and equip, train, exercise, evaluate and improve. FEMA's national preparedness resources describe this approach and the common language used by emergency managers, which helps businesses coordinate with public agencies when an event occurs."
+          - "For agriculture, emergencies frequently involve living animals and perishable products. Plans must consider how to feed, water, shelter and, if needed, move animals; how to keep refrigeration running; and how to protect workers during extreme heat, cold or smoke."
+        key_terms:
+          - {term: All-hazards approach, definition: "Preparedness planning that builds capabilities useful across many types of emergencies."}
+          - {term: Preparedness cycle, definition: "The repeating process of planning, organizing, training, exercising and improving."}
+          - {term: Exercise, definition: "A planned activity that tests and practices plans, from discussion-based tabletops to full-scale drills."}
+        see_also: [/emergency, /emergency/drought-and-severe-weather, /emergency/power-outage-planning, /emergency/workforce-safety-in-emergencies]
+      - slug: continuity-of-operations
+        title: Continuity of operations for food businesses
+        body:
+          - "Continuity of operations planning identifies the essential functions a business must keep running, the resources each depends on and how to maintain them during disruption. For a dairy farm, essential functions include milking, cooling milk and feeding animals. For a processing plant, they may include refrigeration, sanitation and food safety monitoring. For a distribution center, receiving and shipping temperature-controlled product."
+          - "Plans typically address backup power and fuel, alternate suppliers and transport, minimum staffing and cross-training, communications with employees, customers and regulators, and the protection of records. They also define who has authority to make decisions if normal leaders are unavailable."
+          - "Communication is a capability in its own right. A recall or contamination event demands fast, accurate and coordinated messages to regulators, customers and the public. A prepared communications plan, with approved templates and clear roles, reduces confusion when time is short."
+          - "Continuity plans are only useful if they are current and practiced. Short, regular exercises, such as walking through a power outage during a heat wave, keep plans realistic and help staff know their roles."
+        key_terms:
+          - {term: Continuity of operations, definition: "Planning to keep essential functions running during and after a disruption."}
+          - {term: Essential function, definition: "An activity that must continue, or resume quickly, to avoid serious harm."}
+          - {term: Communications plan, definition: "A prepared approach to who communicates what, to whom and how during an incident."}
+        see_also: [/emergency/continuity-of-operations, /emergency/recall-crisis-communication, /cyber-defense/business-continuity, /cyber-defense/communications-plan]
+      - slug: community-response-and-partnerships
+        title: Community response and partnerships
+        body:
+          - "In disasters, food assistance networks become part of the response. Food banks and pantries, often supported by national networks, distribute food to affected residents. USDA's Food and Nutrition Service can support disaster feeding and disaster nutrition assistance when authorized. Planning for emergency food distribution covers warehousing, transport, volunteers and food safety."
+          - "Public-private coordination brings together owners and operators, local emergency management, state agriculture and health departments, federal agencies and nonprofit partners. Relationships built before an emergency make it much easier to share information, request help and coordinate decisions such as access to restricted areas or fuel priorities."
+          - "Animal disease emergencies follow specialized plans led by state animal health officials and USDA APHIS, which include movement controls and continuity-of-business arrangements for unaffected farms. Cyber emergencies involve CISA, the FBI and sector information-sharing organizations. Knowing which plan applies to which event helps everyone act faster."
+        key_terms:
+          - {term: Emergency food distribution, definition: "Organized provision of food to people affected by a disaster."}
+          - {term: Public-private coordination, definition: "Planned cooperation between government agencies and private owners and operators."}
+          - {term: Mutual aid, definition: "Agreements in which organizations share resources and personnel during emergencies."}
+        see_also: [/emergency/emergency-food-distribution, /emergency/public-private-coordination, /emergency/foreign-animal-disease-response, /food-security]
+    quiz:
+      - q: What is an all-hazards approach?
+        options: [Planning only for cyber attacks, Building common capabilities that help across many types of emergencies, Ignoring low-probability events, Buying insurance only]
+        answer: 1
+        explain: All-hazards planning builds shared capabilities, such as communications and backup power, useful in any emergency.
+      - q: Which is an essential function for a dairy farm during a power outage?
+        options: ["Updating the website", "Milking, cooling milk and feeding animals", "Ordering new office furniture", "Planning next year's marketing"]
+        answer: 1
+        explain: Animal care and keeping milk cold cannot wait, so they are essential functions.
+      - q: Why should a business prepare a communications plan before a recall?
+        options: ["It is only needed after the recall ends", "Fast, accurate, coordinated messages are needed when time is short", "Regulators prefer no communication", "It replaces the food safety plan"]
+        answer: 1
+        explain: Prepared templates and roles reduce confusion and speed accurate communication during a recall.
+      - q: Who leads response to a foreign animal disease emergency?
+        options: [Retail grocery chains, State animal health officials and USDA APHIS, The Securities and Exchange Commission, Local restaurants]
+        answer: 1
+        explain: Animal disease emergencies are led by state animal health officials and USDA APHIS under specialized plans.
+      - q: Why are relationships built before an emergency valuable?
+        options: [They are not valuable, They make it easier to share information and coordinate decisions during a crisis, They replace the need for plans, They are required to sell food]
+        answer: 1
+        explain: Pre-existing relationships speed information sharing and coordinated decision-making.
+
+  # ------------------------------------------------------------------ REGULATORY LANDSCAPE
+  - slug: regulatory-landscape
+    name: The food and agriculture regulatory landscape
+    category: Policy
+    level: intermediate
+    summary: A map of the laws, regulations, national policies and voluntary frameworks that shape food safety, animal and plant health, critical infrastructure protection and cybersecurity in U.S. food and agriculture.
+    details:
+      objectives:
+        - Identify the main federal agencies with food and agriculture responsibilities and their statutory bases
+        - Distinguish laws, regulations, guidance, national policy and voluntary standards
+        - Explain how national critical infrastructure policy designates Sector Risk Management Agencies for food and agriculture
+        - Describe how voluntary frameworks such as NIST CSF 2.0, the CISA CPGs and ISA/IEC 62443 complement regulation
+        - Use primary sources to confirm the current status of rules
+      further_reading:
+        - "FDA Food Safety Modernization Act (FSMA) overview"
+        - "Electronic Code of Federal Regulations (eCFR)"
+        - "Federal Register"
+        - "National Security Memorandum on Critical Infrastructure Security and Resilience (NSM-22)"
+        - "NIST Cybersecurity Framework (CSF) 2.0"
+    sources: [fda-fsma, ecfr, federal-register, congress-gov, cisa-sectors, nist-csf-2]
+    related: ["regulation:fdca", "regulation:fsma", "regulation:fmia", "regulation:ppia", "regulation:fifra", "regulation:hspd-9", "regulation:nsm-22", "regulation:circia", "regulation:bioterrorism-act-2002", "regulation:agricultural-bioterrorism-protection-act", "regulation:farm-bill", "course:fsma-overview"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: who-regulates-what
+        title: Who regulates what
+        body:
+          - "Food and agriculture oversight in the United States is shared among several agencies. FDA oversees the safety of most foods under the Federal Food, Drug, and Cosmetic Act and FSMA. USDA's Food Safety and Inspection Service inspects meat, poultry and certain egg products under the Federal Meat Inspection Act, the Poultry Products Inspection Act and the Egg Products Inspection Act. USDA APHIS protects animal and plant health under laws including the Animal Health Protection Act and the Plant Protection Act."
+          - "Other agencies play important roles. EPA registers pesticides under the Federal Insecticide, Fungicide, and Rodenticide Act and sets tolerances for residues on food. USDA's Agricultural Marketing Service administers marketing programs and laws such as the Perishable Agricultural Commodities Act. OSHA sets workplace safety rules, including standards relevant to grain handling. CDC leads investigation of foodborne illness in people with state and local health departments."
+          - "Congress shapes much of agricultural policy through periodic farm bills, which authorize programs in commodities, conservation, crop insurance, nutrition assistance, research and trade. Farm bill programs and their status change with each reauthorization or extension, so learners should consult Congress.gov for current information."
+          - "Bioterrorism-era laws also matter. The Public Health Security and Bioterrorism Preparedness and Response Act of 2002 created food facility registration and records requirements, and the Agricultural Bioterrorism Protection Act of 2002 underpins the regulation of agricultural select agents and toxins."
+        key_terms:
+          - {term: Statute, definition: "A law passed by Congress, such as the Federal Meat Inspection Act."}
+          - {term: Regulation, definition: "A binding rule issued by an agency under authority granted by a statute, published in the Code of Federal Regulations."}
+          - {term: Farm bill, definition: "Periodic omnibus legislation that authorizes many U.S. agriculture and nutrition programs."}
+          - {term: Pesticide tolerance, definition: "The maximum amount of a pesticide residue legally allowed on a food, set by EPA."}
+        see_also: [/regulations, /regulations/fdca, /regulations/fifra, /regulations/farm-bill]
+      - slug: critical-infrastructure-policy
+        title: Critical infrastructure policy for food and agriculture
+        body:
+          - "Food and agriculture is one of 16 U.S. critical infrastructure sectors. National Security Memorandum 22, issued in 2024, updated national policy on critical infrastructure security and resilience and continues to designate Sector Risk Management Agencies. For food and agriculture, the Sector Risk Management Agencies are USDA and the Department of Health and Human Services, acting through FDA."
+          - "Homeland Security Presidential Directive 9, issued in 2004, established a national policy to defend agriculture and food against terrorist attacks, major disasters and other emergencies, with emphasis on awareness, warning, vulnerability reduction, response and recovery. The National Infrastructure Protection Plan of 2013 and the Food and Agriculture Sector-Specific Plan of 2015 describe the partnership model through which government and industry coordinate."
+          - "Cyber incident reporting is an evolving area. The Cyber Incident Reporting for Critical Infrastructure Act of 2022 directs CISA to issue rules requiring covered entities to report certain cyber incidents and ransom payments. The scope and timing of those requirements are set through rulemaking, so organizations should check CISA's current status before drawing conclusions."
+        key_terms:
+          - {term: Sector Risk Management Agency, definition: "A federal agency designated to lead coordination for a critical infrastructure sector."}
+          - {term: NSM-22, definition: "National Security Memorandum 22 (2024) on critical infrastructure security and resilience."}
+          - {term: HSPD-9, definition: "Homeland Security Presidential Directive 9 (2004) on defending U.S. agriculture and food."}
+        see_also: [/regulations/nsm-22, /regulations/hspd-9, /regulations/circia, /regulations/food-ag-ssp-2015]
+      - slug: voluntary-frameworks
+        title: Voluntary frameworks and how to read the rules
+        body:
+          - "Much cybersecurity and resilience practice in food and agriculture is guided by voluntary frameworks rather than sector-specific mandates. The NIST Cybersecurity Framework 2.0 provides a common language for outcomes. CISA's Cross-Sector Cybersecurity Performance Goals offer a prioritized baseline. NIST SP 800-82 Revision 3 and the ISA/IEC 62443 series guide operational technology security. Food safety management standards such as ISO 22000 and schemes benchmarked by the Global Food Safety Initiative are widely used in commercial supply chains."
+          - "Voluntary does not mean unimportant. Customers, insurers and auditors increasingly expect organizations to show alignment with recognized frameworks, and the frameworks help organizations meet regulatory obligations efficiently."
+          - "Reading the rules well means checking primary sources. The Federal Register publishes proposed and final rules and notices of compliance date changes. The eCFR shows the current text of regulations. Agency pages explain guidance and enforcement priorities. The Atlas Regulatory Intelligence module records each document's legal status and dates and links to the official source, but users should always confirm current status there."
+        key_terms:
+          - {term: Voluntary framework, definition: "Guidance that organizations adopt by choice rather than by legal requirement."}
+          - {term: Federal Register, definition: "The daily publication of U.S. federal agency rules, proposed rules and notices."}
+          - {term: eCFR, definition: "The continuously updated online version of the Code of Federal Regulations."}
+        see_also: [/regulations/nist-csf-2, /regulations/cisa-cpg, /regulations/isa-iec-62443, /regulations/gfsi-benchmarking]
+    quiz:
+      - q: Which agency inspects meat, poultry and certain egg products?
+        options: [FDA, USDA Food Safety and Inspection Service, EPA, OSHA]
+        answer: 1
+        explain: FSIS administers the FMIA, PPIA and EPIA.
+      - q: Which agency registers pesticides and sets residue tolerances?
+        options: [EPA, USDA APHIS, CDC, CISA]
+        answer: 0
+        explain: EPA registers pesticides under FIFRA and sets tolerances for residues on food.
+      - q: Who are the Sector Risk Management Agencies for food and agriculture?
+        options: [DOE and DOT, USDA and HHS (through FDA), Treasury and SEC, DHS alone]
+        answer: 1
+        explain: USDA and HHS, acting through FDA, are the Sector Risk Management Agencies for food and agriculture.
+      - q: What is the difference between a statute and a regulation?
+        options: [There is none, A statute is passed by Congress; a regulation is issued by an agency under statutory authority, A regulation is passed by Congress; a statute is issued by an agency, Both are voluntary]
+        answer: 1
+        explain: Agencies issue binding regulations under authority granted by statutes passed by Congress.
+      - q: Where should you confirm the current text of a federal regulation?
+        options: [A social media post, The eCFR and Federal Register, An old textbook, A competitor's website]
+        answer: 1
+        explain: The eCFR shows current regulatory text and the Federal Register publishes rules and changes.
+
+  # ------------------------------------------------------------------ CROSS-SECTOR
+  - slug: cross-sector-dependencies
+    name: Cross-sector dependencies of food and agriculture
+    category: Resilience
+    level: intermediate
+    summary: How food and agriculture depends on energy, water, transportation, communications, chemicals, financial services and other sectors, how other sectors depend on food, and how to reason about cascading failures.
+    details:
+      objectives:
+        - Identify the critical infrastructure sectors on which food and agriculture most depends
+        - Explain the difference between a dependency and an interdependency
+        - Describe how a disruption can cascade across sectors using concrete examples
+        - Use dependency mapping to identify single points of failure and planning priorities
+      further_reading:
+        - "CISA Critical Infrastructure Sectors overview"
+        - "CISA Food and Agriculture Sector resources"
+        - "Food and Agriculture Sector-Specific Plan (2015)"
+        - "CISA Positioning, Navigation and Timing (PNT) resilience resources"
+    sources: [cisa-sectors, cisa-food-ag-sector, food-ag-ssp-2015, gnss-pnt]
+    related: ["sector:energy", "sector:water-and-wastewater", "sector:transportation-systems", "sector:communications", "sector:chemical", "sector:financial-services", "sector:healthcare-and-public-health", "material:natural-gas", "material:nitrogen-fertilizer", "material:electricity", "material:diesel-fuel", "course:supply-chain-resilience"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-food-depends-on
+        title: What food and agriculture depends on
+        body:
+          - "Food and agriculture is deeply connected to other critical infrastructure sectors. Energy powers irrigation, refrigeration, processing and grain drying, and diesel fuels tractors and trucks. Water and wastewater systems supply processing plants and treat their effluent. Transportation systems move inputs, animals, grain and finished food by truck, rail, barge and ship."
+          - "The Chemical sector supplies fertilizers, crop protection products, sanitizers and processing aids. Nitrogen fertilizer production depends heavily on natural gas, linking crop production costs to energy markets. Communications and information technology carry orders, payments, traceability data, GNSS corrections and remote monitoring. Financial services provide credit, payments and insurance that let farms plant and businesses operate."
+          - "These dependencies mean that a food business can be disrupted without anything going wrong inside its own walls. A regional power outage, a rail disruption, a water main break, a telecommunications failure or a payment system outage can each stop operations."
+        key_terms:
+          - {term: Dependency, definition: "A one-way reliance of one sector or system on another."}
+          - {term: Interdependency, definition: "A two-way reliance in which each sector needs goods or services from the other."}
+          - {term: Lifeline sector, definition: "A sector such as energy, water, transportation or communications whose services nearly all others depend on."}
+        see_also: [/cross-sector, /inputs/natural-gas, /inputs/nitrogen-fertilizer, /inputs/electricity]
+      - slug: who-depends-on-food
+        title: Who depends on food and agriculture
+        body:
+          - "Dependencies run in both directions. Healthcare facilities, schools, prisons and the military need reliable food supply. Emergency services rely on food distribution during disasters. The energy sector uses agricultural feedstocks for biofuels, and some chemical production uses agricultural raw materials. Food and agriculture is therefore part of other sectors' risk as well."
+          - "Food security connects food and agriculture to public health and social stability. Disruptions that raise prices or empty shelves fall hardest on households with limited resources, which is why food assistance networks are part of resilience planning."
+          - "Thinking in terms of interdependencies helps planners see feedback loops. For example, a prolonged power outage can affect water treatment, which can affect food processing, which can increase demand on emergency food distribution, which itself needs power, fuel and transport."
+        key_terms:
+          - {term: Feedback loop, definition: "A chain of effects in which a disruption ultimately affects its own source or amplifies itself."}
+          - {term: Food security, definition: "Access by all people at all times to enough food for an active, healthy life."}
+          - {term: Biofuel feedstock, definition: "An agricultural product, such as corn or soybean oil, used to produce fuel."}
+        see_also: [/food-security, /graph, /cross-sector, /journeys/corn-field-to-everything]
+      - slug: cascades-and-mapping
+        title: Cascading failures and dependency mapping
+        body:
+          - "A cascading failure occurs when a disruption in one system causes failures in others. Cascades can be geographic, as when a hurricane affects power, roads and communications at once; logical, as when a software outage at a shared provider affects many unrelated businesses; or physical, as when a loss of natural gas supply affects fertilizer production and, later, crop planting decisions."
+          - "Dependency mapping is a practical way to reason about cascades. An organization lists its essential functions, the resources each requires, the suppliers of those resources and the alternatives available. Resources with no alternative and long recovery times are single points of failure and deserve priority attention."
+          - "Mapping should include digital and service dependencies, such as cloud platforms, GNSS signals and payment processors, not just physical inputs. The Atlas knowledge graph and Cross-Sector view show these relationships visually, and the Simulation Laboratory lets learners explore how disruptions might propagate in fictional, seeded systems."
+          - "The result of mapping should be action: backup power, alternate suppliers, manual procedures, mutual aid agreements and coordination with providers in other sectors before an emergency."
+        key_terms:
+          - {term: Cascading failure, definition: "A disruption that spreads from one system to others that depend on it."}
+          - {term: Single point of failure, definition: "A component or supplier whose loss would stop an essential function because no alternative exists."}
+          - {term: Dependency mapping, definition: "Documenting essential functions, the resources they need, their suppliers and alternatives."}
+        see_also: [/cross-sector, /graph, /simulation, /resilience]
+    quiz:
+      - q: Why is nitrogen fertilizer production linked to energy markets?
+        options: [It depends heavily on natural gas, It is made from crude oil only, It uses no energy, It is produced by solar panels only]
+        answer: 0
+        explain: Nitrogen fertilizer production relies heavily on natural gas, linking fertilizer costs to energy markets.
+      - q: What is the difference between a dependency and an interdependency?
+        options: [They are identical, A dependency is one-way reliance; an interdependency is two-way, An interdependency is always legal, A dependency only applies to people]
+        answer: 1
+        explain: Interdependencies involve reliance in both directions between sectors or systems.
+      - q: Which is an example of a logical cascade?
+        options: [A hurricane damaging roads, A software outage at a shared provider affecting many businesses, A drought reducing yields, A fire in one barn]
+        answer: 1
+        explain: Logical cascades spread through shared systems or services rather than physical proximity.
+      - q: What is a single point of failure?
+        options: [A resource with several alternatives, A component or supplier with no alternative whose loss stops an essential function, A minor inconvenience, A backup generator]
+        answer: 1
+        explain: Single points of failure deserve priority because their loss halts essential functions.
+      - q: What should dependency mapping lead to?
+        options: ["A report that is filed and forgotten", "Actions such as backup power, alternate suppliers and coordination with providers", "Removing all suppliers", "Higher prices"]
+        answer: 1
+        explain: Mapping is valuable only when it drives concrete resilience actions.
+
+  # ------------------------------------------------------------------ SIMULATION AND RISK THINKING
+  - slug: simulation-and-risk-thinking
+    name: Simulation and risk thinking
+    category: Risk analysis
+    level: advanced
+    summary: How to use the Atlas Simulation Laboratory responsibly, with fictional, seeded systems, to build intuition about uncertainty, sensitivity, cascading disruption and the defensive levers that reduce consequences.
+    details:
+      objectives:
+        - Explain what the Atlas simulations model and why they run only on fictional, seeded systems
+        - Describe risk in terms of likelihood, consequence and uncertainty
+        - Interpret sensitivity analysis to identify which assumptions matter most
+        - Compare defensive levers such as backups, segmentation, buffers and manual fallbacks using scenario results
+        - Recognize the limits of models and avoid over-interpreting simulated numbers
+      further_reading:
+        - "NIST Cybersecurity Framework (CSF) 2.0"
+        - "CISA Cross-Sector Cybersecurity Performance Goals (CPGs)"
+        - "FEMA National Preparedness resources (exercise and planning guidance)"
+        - "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+    sources: [applied-insight-editorial, nist-csf-2, cisa-cpg, fema-preparedness]
+    related: ["control:risk-assessment", "control:tabletop-exercises", "control:recovery-plan", "control:offline-backups", "control:network-segmentation", "control:manual-operations-fallback", "guidance:inventory-buffers", "control:security-metrics", "course:cross-sector-dependencies", "course:ransomware-preparedness"]
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-the-simulations-are
+        title: What the Atlas simulations are, and are not
+        body:
+          - "The Atlas Simulation Laboratory lets learners explore how disruptions, such as a ransomware outage, a cold chain failure, a disease-related movement restriction or a loss of a key input, might propagate through a food system and how defensive choices change the outcome. Every simulation runs on fictional, seeded systems: invented farms, plants, warehouses and networks generated for teaching."
+          - "The simulations do not represent any real company, facility or network, and they are not predictions. Their numbers are produced by simplified models with stated assumptions and random variation controlled by a seed, so that the same inputs can be rerun and compared. They exist to build intuition, support discussion and practice decision-making, in the same spirit as a tabletop exercise."
+          - "Using fictional systems is deliberate. It keeps the focus on defensive learning, avoids revealing sensitive information about real infrastructure and makes clear that results describe patterns, such as how recovery time drives losses, rather than facts about the world."
+          - "When you use the Laboratory, read the assumptions panel first, change one thing at a time and record what you expected before you run a scenario. Comparing expectation with result is where most learning happens."
+        key_terms:
+          - {term: Simulation, definition: "A model run that imitates how a system might behave under stated assumptions."}
+          - {term: Seed, definition: "A starting value for random number generation that makes a simulated run reproducible."}
+          - {term: Fictional system, definition: "An invented set of facilities and connections created for teaching, not a model of any real organization."}
+          - {term: Assumption, definition: "A stated input or simplification that a model relies on."}
+        see_also: [/simulation, /assessment, /cyber-defense/tabletop-exercises]
+      - slug: uncertainty-and-sensitivity
+        title: Uncertainty and sensitivity
+        body:
+          - "Risk is often described as a combination of likelihood and consequence. In practice both are uncertain. We rarely know exactly how likely an event is, how long recovery will take or how customers and suppliers will react. Good risk thinking makes that uncertainty visible rather than hiding it behind a single number."
+          - "The Laboratory runs many trials with varied inputs and presents results as ranges and distributions. A median outcome shows what is typical, while the spread and the tail show how bad things could plausibly get. Decisions about resilience often hinge on the tail, because rare severe outcomes can threaten a business or a community."
+          - "Sensitivity analysis asks which inputs most change the result. If losses are highly sensitive to recovery time but barely sensitive to the initial outage duration, investments that shorten recovery, such as tested backups and practiced procedures, are likely to matter more. Tornado charts and similar views in the Laboratory display this ranking."
+          - "Models are only as good as their assumptions. When a result surprises you, check whether it follows from an assumption you disagree with. Treat simulated figures as aids to reasoning, never as estimates for a real operation."
+        key_terms:
+          - {term: Uncertainty, definition: "Lack of precise knowledge about inputs, behavior or outcomes."}
+          - {term: Sensitivity analysis, definition: "A method that measures how much a model's output changes when each input changes."}
+          - {term: Distribution, definition: "The range of possible outcomes and how often each occurs across many trials."}
+          - {term: Tail risk, definition: "The chance of rare but severe outcomes at the extreme of a distribution."}
+        see_also: [/simulation, /cross-sector, /resilience]
+      - slug: defensive-levers
+        title: Comparing defensive levers
+        body:
+          - "The purpose of the Laboratory is to compare defensive levers. Typical levers include offline and tested backups, network segmentation, multifactor authentication, inventory buffers, alternate suppliers, backup power, manual operating procedures and faster detection. Each changes the model in a different way: some reduce the chance of disruption, others limit its spread, and others shorten recovery."
+          - "Comparing levers side by side shows that prevention and recovery complement each other. A strong preventive control reduces how often disruption begins, while recovery capabilities reduce how much harm results when prevention fails. Resilient programs invest in both, guided by the functions of the NIST Cybersecurity Framework."
+          - "Levers have costs and trade-offs, and the Laboratory includes simple cost assumptions to encourage that discussion. The goal is not to find a single right answer but to practice explaining why one combination of measures is a reasonable choice for a given set of priorities and constraints."
+          - "Learners can carry insights from the Laboratory into the Self-Assessment and into tabletop exercises with their own teams, where real-world knowledge replaces fictional assumptions."
+        key_terms:
+          - {term: Defensive lever, definition: "A measure that reduces the likelihood, spread or duration of a disruption."}
+          - {term: Recovery time, definition: "The time needed to restore a function to acceptable operation after disruption."}
+          - {term: Trade-off, definition: "A balance between competing goals, such as cost and resilience."}
+        see_also: [/simulation, /cyber-defense/offline-backups, /cyber-defense/network-segmentation, /resilience/inventory-buffers]
+    quiz:
+      - q: What kind of systems do the Atlas simulations run on?
+        options: ["Live data from real food plants", "Fictional, seeded systems created for teaching", "Government classified networks", "Competitor facilities"]
+        answer: 1
+        explain: All simulations run on fictional, seeded systems and do not represent real organizations or facilities.
+      - q: Why is a seed used in simulations?
+        options: [To make runs reproducible so scenarios can be compared, To grow crops, To encrypt data, To hide assumptions]
+        answer: 0
+        explain: A seed fixes the random variation so the same inputs produce the same results for fair comparison.
+      - q: What does sensitivity analysis reveal?
+        options: [Which inputs most change the result, The exact future, The names of attackers, Market prices next year]
+        answer: 0
+        explain: Sensitivity analysis ranks inputs by how much they influence model outputs.
+      - q: Why pay attention to the tail of a distribution?
+        options: [It is always zero, Rare severe outcomes can threaten a business or community, It shows the average, It is the cheapest outcome]
+        answer: 1
+        explain: Resilience decisions often focus on rare but severe outcomes in the tail.
+      - q: How should simulated numbers from the Atlas be used?
+        options: [As precise forecasts for a real operation, As aids to reasoning about patterns and defensive choices, As regulatory compliance evidence, As financial statements]
+        answer: 1
+        explain: Simulated figures support reasoning and discussion; they are not estimates for any real operation.

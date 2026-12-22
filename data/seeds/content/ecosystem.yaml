@@ -1,0 +1,202 @@
+# Food and Agriculture Sector ecosystem categories, from farm inputs to the dinner table.
+# Crosswalk codes and titles follow the 2022 NAICS manual (https://www.census.gov/naics/).
+# A crosswalk entry means "businesses doing this activity are usually classified here". Several
+# listed industries also serve customers outside the food system, so their statistics are shown
+# separately and never added to farm or food manufacturing totals.
+table: industry_categories
+items:
+  - slug: farm-inputs-manufacturing
+    name: Farm inputs manufacturing
+    category: Inputs and services
+    summary: Makers of fertilizer, crop protection products, animal feed and farm machinery, the industrial base behind every harvest.
+    details:
+      role: Supplies the nutrients, protection, feed and equipment that farms buy each season. Much of it sits in other critical infrastructure sectors, especially Chemical and Critical Manufacturing.
+      examples: ["Nitrogen, phosphate and potash fertilizer", "Herbicides, insecticides and fungicides", Feed mills and premix makers, "Tractors, combines and sprayers"]
+      relationship_to_core_naics: Fertilizer and pesticide manufacturing (3253) belongs to chemical manufacturing; farm machinery (333111) belongs to machinery manufacturing. Animal food manufacturing (3111) is part of food manufacturing.
+    crosswalk:
+      - {system: NAICS2022, code: "325311", title: Nitrogenous Fertilizer Manufacturing, note: Part of the Chemical Sector.}
+      - {system: NAICS2022, code: "325312", title: Phosphatic Fertilizer Manufacturing, note: Part of the Chemical Sector.}
+      - {system: NAICS2022, code: "325320", title: Pesticide and Other Agricultural Chemical Manufacturing, note: Part of the Chemical Sector.}
+      - {system: NAICS2022, code: "333111", title: Farm Machinery and Equipment Manufacturing, note: Part of Critical Manufacturing.}
+      - {system: NAICS2022, code: "3111", title: Animal Food Manufacturing, note: Counted within food manufacturing (311).}
+    sources: [census-naics, ers-farm-income, applied-insight-editorial]
+    related: ["segment:agricultural-inputs", "material:nitrogen-fertilizer", "material:crop-protection-products", "material:animal-feed", "material:farm-machinery", "DEPENDS_ON_CATEGORY sector:chemical", "DEPENDS_ON_CATEGORY sector:critical-manufacturing", "industry:3111"]
+    last_verified: 2026-12-20
+
+  - slug: crop-farming
+    name: Crop farming
+    category: Farm production
+    summary: Farms growing grains, oilseeds, vegetables, fruit, nuts, greenhouse crops and forage.
+    details:
+      role: The starting point for most food, feed and fiber, and a major source of exports.
+      examples: [Grain and oilseed farms, Vegetable and fruit growers, Greenhouses and vertical farms, Hay producers]
+      relationship_to_core_naics: NAICS 111 is a core classification. CBP excludes it, so economic data come from USDA ERS, NASS and FAOSTAT.
+    crosswalk:
+      - {system: NAICS2022, code: "111", title: Crop Production, note: Core. Not covered by County Business Patterns.}
+    sources: [census-naics, ers-farm-income, faostat]
+    related: ["segment:crop-production", "industry:111", "commodity:corn", "commodity:soybeans", "commodity:wheat", "facility:greenhouse-cea"]
+    last_verified: 2026-12-20
+
+  - slug: animal-farming
+    name: Animal farming
+    category: Farm production
+    summary: Ranches and farms raising cattle, dairy cows, hogs, poultry and other animals.
+    details:
+      role: Produces meat, milk and eggs. It also turns forage and crop by-products into food, and needs constant biosecurity vigilance.
+      examples: [Cow-calf ranches and feedlots, Dairy farms, Swine operations, "Broiler, turkey and layer farms"]
+      relationship_to_core_naics: NAICS 112 is a core classification. CBP excludes it.
+    crosswalk:
+      - {system: NAICS2022, code: "112", title: Animal Production and Aquaculture, note: Core. Not covered by County Business Patterns.}
+    sources: [census-naics, ers-farm-income, faostat, usda-aphis]
+    related: ["segment:animal-production", "industry:112", "commodity:cattle", "commodity:dairy-milk", "commodity:hogs", "commodity:broilers", "facility:feedlot", "facility:dairy-farm"]
+    last_verified: 2026-12-20
+
+  - slug: aquaculture
+    name: Aquaculture
+    category: Farm production
+    summary: Farms raising fish and shellfish in ponds, raceways, tanks and coastal waters.
+    details:
+      role: Adds domestic seafood supply alongside wild-capture fisheries and imports.
+      examples: [Catfish ponds, Trout raceways, Oyster and clam farms, Recirculating aquaculture systems]
+      relationship_to_core_naics: NAICS 1125 sits within animal production (112). Commercial fishing (1141) is a separate industry.
+    crosswalk:
+      - {system: NAICS2022, code: "1125", title: Aquaculture, note: Core.}
+      - {system: NAICS2022, code: "3117", title: Seafood Product Preparation and Packaging, note: "Processing of farmed and wild seafood; counted within 311."}
+    sources: [census-naics, ers-farm-income]
+    related: ["segment:aquaculture-fisheries", "industry:1125", "commodity:aquaculture", "commodity:catfish", "industry:3117"]
+    last_verified: 2026-12-20
+
+  - slug: ag-support-services
+    name: Agricultural support services
+    category: Inputs and services
+    summary: Custom harvesters, applicators, cotton gins, labor contractors and other service providers that work for farms.
+    details:
+      role: Lets farms use specialised equipment and seasonal labor without owning or employing them year-round.
+      examples: [Custom planting and harvesting, Aerial application, Cotton ginning, Farm labor contracting, Breeding services]
+      relationship_to_core_naics: NAICS 1151 and 1152 are core classifications, and CBP covers them.
+    crosswalk:
+      - {system: NAICS2022, code: "1151", title: Support Activities for Crop Production, note: Core.}
+      - {system: NAICS2022, code: "1152", title: Support Activities for Animal Production, note: Core.}
+    sources: [census-naics, census-cbp]
+    related: ["segment:agricultural-services", "industry:1151", "industry:1152"]
+    last_verified: 2026-12-20
+
+  - slug: food-processing
+    name: Food processing and manufacturing
+    category: Processing and manufacturing
+    summary: Mills, packing plants, dairies, bakeries, canneries and food factories that turn farm products into food.
+    details:
+      role: Transforms perishable raw commodities into safe, shelf-stable or ready-to-eat products, and is the largest manufacturing employer tied to agriculture.
+      examples: [Flour mills, Meat and poultry plants, Dairy plants, Bakeries, Fruit and vegetable processors, Snack and prepared food makers]
+      relationship_to_core_naics: NAICS 311 is a core classification, and CBP covers it.
+    crosswalk:
+      - {system: NAICS2022, code: "311", title: Food Manufacturing, note: Core.}
+    sources: [census-naics, census-cbp, fda-fsma, usda-fsis]
+    related: ["segment:food-manufacturing", "industry:311", "facility:meat-poultry-processing-plant", "facility:dairy-processing-plant", "facility:flour-mill"]
+    last_verified: 2026-12-20
+
+  - slug: beverages
+    name: Beverages
+    category: Processing and manufacturing
+    summary: Soft drink, bottled water, juice, beer, wine and spirits makers.
+    details:
+      role: Converts water and agricultural ingredients into packaged beverages.
+      examples: [Bottlers, Breweries, Wineries, Distilleries]
+      relationship_to_core_naics: NAICS 3121 is core. Tobacco (3122) shares subsector 312 but is excluded.
+    crosswalk:
+      - {system: NAICS2022, code: "3121", title: Beverage Manufacturing, note: Core.}
+    sources: [census-naics, census-cbp]
+    related: ["segment:beverage-manufacturing", "industry:3121", "facility:beverage-plant"]
+    last_verified: 2026-12-20
+
+  - slug: wholesale-distribution
+    name: Wholesale distribution
+    category: Distribution
+    summary: Merchant wholesalers and broadline distributors that move food and farm products from producers to retailers, restaurants and processors.
+    details:
+      role: Aggregates products from many suppliers and delivers mixed orders, which is essential to every grocery store and restaurant.
+      examples: [Grocery wholesalers, Food service distributors, Produce terminal markets, Grain and livestock merchants, Farm supply wholesalers]
+      relationship_to_core_naics: Wholesale trade lies outside the core codes. These industries are shown separately and never added to farm or manufacturing totals.
+    crosswalk:
+      - {system: NAICS2022, code: "4244", title: Grocery and Related Product Merchant Wholesalers, note: Food distribution.}
+      - {system: NAICS2022, code: "4245", title: Farm Product Raw Material Merchant Wholesalers, note: "Grain, livestock and other farm product merchants."}
+      - {system: NAICS2022, code: "424910", title: Farm Supplies Merchant Wholesalers, note: "Fertilizer, seed, feed and chemicals to farms."}
+    sources: [census-naics, census-cbp]
+    related: ["segment:food-wholesale-distribution", "facility:food-distribution-center", "facility:grain-elevator", "sector:transportation-systems"]
+    last_verified: 2026-12-20
+
+  - slug: transport-warehousing
+    name: Transportation and cold storage
+    category: Distribution
+    summary: Trucks, railroads, barges, ocean carriers and refrigerated and farm-product warehouses.
+    details:
+      role: Moves bulk commodities to processors and ports and keeps perishable food in the cold chain.
+      examples: [Refrigerated trucking, Grain rail and barge shipping, Refrigerated warehouses, Farm product storage, Export terminals]
+      relationship_to_core_naics: Classified in transportation and warehousing (48-49), part of the Transportation Systems Sector. Shown separately.
+    crosswalk:
+      - {system: NAICS2022, code: "49312", title: Refrigerated Warehousing and Storage, note: Cold chain.}
+      - {system: NAICS2022, code: "49313", title: Farm Product Warehousing and Storage, note: Includes grain storage operated as a warehouse business.}
+      - {system: NAICS2022, code: "484", title: Truck Transportation, note: Serves all goods; only part is food.}
+    sources: [census-naics, census-cbp]
+    related: ["segment:cold-chain-logistics", "facility:cold-storage-warehouse", "facility:export-grain-terminal", "sector:transportation-systems", "material:refrigeration"]
+    last_verified: 2026-12-20
+
+  - slug: food-retail
+    name: Food retail
+    category: Retail and food service
+    summary: Supermarkets, grocery and convenience stores, warehouse clubs, supercenters and online grocers.
+    details:
+      role: The point of sale for food eaten at home, and where SNAP and WIC benefits are redeemed.
+      examples: [Supermarkets, Convenience stores, Warehouse clubs and supercenters, Specialty food stores, Online grocery]
+      relationship_to_core_naics: Classified in retail trade. Warehouse clubs and supercenters (455211) sell much food but are classified as general merchandise.
+    crosswalk:
+      - {system: NAICS2022, code: "445", title: Food and Beverage Retailers, note: Food retail.}
+      - {system: NAICS2022, code: "455211", title: Warehouse Clubs and Supercenters, note: General merchandise retailers with large grocery sales.}
+    sources: [census-naics, census-cbp, ers-food-expenditure]
+    related: ["segment:grocery-retail", "facility:grocery-store", "sector:commercial-facilities"]
+    last_verified: 2026-12-20
+
+  - slug: food-service
+    name: Food service
+    category: Retail and food service
+    summary: Restaurants, cafeterias, caterers, food trucks and institutional food service.
+    details:
+      role: Prepares food eaten away from home, a large share of household food spending.
+      examples: [Full-service restaurants, Limited-service restaurants, School and hospital food service, Caterers]
+      relationship_to_core_naics: Classified in accommodation and food services (722). Shown separately.
+    crosswalk:
+      - {system: NAICS2022, code: "722", title: Food Services and Drinking Places, note: Food away from home.}
+      - {system: NAICS2022, code: "722310", title: Food Service Contractors, note: Institutional and contract food service.}
+    sources: [census-naics, census-cbp, ers-food-expenditure]
+    related: ["segment:food-service", "facility:restaurant-kitchen", "sector:commercial-facilities"]
+    last_verified: 2026-12-20
+
+  - slug: food-assistance-network
+    name: Food assistance network
+    category: Food security
+    summary: Food banks, pantries, community meal programmes and the public nutrition programmes that support them.
+    details:
+      role: Connects households facing food insecurity with food, especially during economic downturns and disasters.
+      examples: [Regional food banks, Community pantries, Meal programmes, Disaster feeding operations]
+      relationship_to_core_naics: Community food services are classified in social assistance (624210). Federal programmes are government activities.
+    crosswalk:
+      - {system: NAICS2022, code: "624210", title: Community Food Services, note: Food banks and pantries.}
+    sources: [census-naics, usda-fns, fns-snap]
+    related: ["segment:food-assistance", "facility:food-bank", "org:feeding-america", "org:usda-fns"]
+    last_verified: 2026-12-20
+
+  - slug: research-extension
+    name: Research, extension and oversight
+    category: Knowledge and governance
+    summary: Land-grant universities, USDA research, extension educators, and federal and state regulators.
+    details:
+      role: Develops new varieties and practices, teaches producers, monitors disease and enforces food safety rules.
+      examples: [Land-grant universities and Cooperative Extension, USDA Agricultural Research Service, Veterinary and plant diagnostic laboratories, Federal and state food safety agencies]
+      relationship_to_core_naics: Classified in professional services, education and public administration.
+    crosswalk:
+      - {system: NAICS2022, code: "541714", title: Research and Development in Biotechnology (except Nanobiotechnology), note: Includes agricultural biotechnology.}
+      - {system: NAICS2022, code: "611310", title: "Colleges, Universities, and Professional Schools", note: Land-grant universities.}
+      - {system: NAICS2022, code: "926140", title: Regulation of Agricultural Marketing and Commodities, note: Government agencies.}
+    sources: [census-naics, usda-ars, usda-nifa]
+    related: ["org:usda-ars", "org:usda-nifa", "org:aplu", "org:usda-aphis", "org:fda"]
+    last_verified: 2026-12-20

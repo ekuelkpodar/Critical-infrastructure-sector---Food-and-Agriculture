@@ -1,0 +1,732 @@
+# Publicly documented organizations that shape the Food and Agriculture Sector: federal agencies,
+# international bodies, research networks and trade or membership associations. No private companies,
+# no financial figures, no rankings and no commentary on any organization's security posture.
+# `product_families` is interpreted as "focus areas"; `safety_commitments` as the organization's role in
+# food safety, food security and sector resilience. `parent` is set only where certain.
+table: organizations
+sources:
+  - {slug: usda-ers, name: USDA Economic Research Service, publisher: USDA ERS, url: "https://www.ers.usda.gov/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cdc, name: Centers for Disease Control and Prevention, publisher: CDC, url: "https://www.cdc.gov/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: epa, name: U.S. Environmental Protection Agency, publisher: EPA, url: "https://www.epa.gov/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: fbi, name: Federal Bureau of Investigation, publisher: FBI, url: "https://www.fbi.gov/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist, name: National Institute of Standards and Technology, publisher: NIST, url: "https://www.nist.gov/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: osha, name: Occupational Safety and Health Administration, publisher: OSHA, url: "https://www.osha.gov/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: wfp, name: World Food Programme, publisher: WFP, url: "https://www.wfp.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: cgiar, name: CGIAR, publisher: CGIAR, url: "https://www.cgiar.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: aplu, name: Association of Public and Land-grant Universities, publisher: APLU, url: "https://www.aplu.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: american-farm-bureau, name: American Farm Bureau Federation, publisher: AFBF, url: "https://www.fb.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: ngfa, name: National Grain and Feed Association, publisher: NGFA, url: "https://www.ngfa.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: meat-institute, name: Meat Institute, publisher: Meat Institute, url: "https://www.meatinstitute.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: idfa, name: International Dairy Foods Association, publisher: IDFA, url: "https://www.idfa.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: fmi, name: "FMI – The Food Industry Association", publisher: FMI, url: "https://www.fmi.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: national-restaurant-association, name: National Restaurant Association, publisher: National Restaurant Association, url: "https://restaurant.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: consumer-brands-association, name: Consumer Brands Association, publisher: Consumer Brands Association, url: "https://consumerbrandsassociation.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: feeding-america, name: Feeding America, publisher: Feeding America, url: "https://www.feedingamerica.org/", license: Facts summarised; no content reproduced, access_method: manual}
+  - {slug: nasda, name: National Association of State Departments of Agriculture, publisher: NASDA, url: "https://www.nasda.org/", license: Facts summarised; no content reproduced, access_method: manual}
+items:
+  # ---------------------------------------------------------------- USDA family
+  - slug: usda
+    name: U.S. Department of Agriculture (USDA)
+    category: Federal government
+    summary: Cabinet department responsible for farm, food, nutrition, forestry, rural development and agricultural research policy. USDA shares the Sector Risk Management Agency role for the Food and Agriculture Sector with the Food and Drug Administration.
+    website: https://www.usda.gov/
+    hq_country: United States
+    org_type: Federal department
+    parent: null
+    details:
+      industry_categories: [Crop and livestock production, Food safety for meat, poultry and egg products, Nutrition assistance, Agricultural trade, Conservation and natural resources, Agricultural research and statistics]
+      product_families: [Farm programs and credit, Crop insurance, Animal and plant health protection, Commodity markets and grading, Food and nutrition assistance, Agricultural statistics and economic analysis]
+      research_areas: [Agricultural production and productivity, Food safety and nutrition, Economic and market analysis, Animal and plant health, Natural resource conservation]
+      sustainability: USDA administers voluntary conservation programs, supports research on soil health, water quality and climate-related risk, and funds land-grant research and extension on sustainable production practices.
+      safety_commitments: As co-Sector Risk Management Agency, USDA coordinates with federal, state, local, tribal and private partners on the security and resilience of the food supply, including animal and plant disease response and meat, poultry and egg product inspection.
+      educational_resources: [World Agricultural Supply and Demand Estimates (WASDE), Census of Agriculture, Food Dollar Series, MyPlate]
+    sources: [usda, cisa-food-ag-sector, usda-oce-wasde]
+    related: ["sector:food-and-agriculture", "org:fda", "org:cisa", "regulation:farm-bill", "regulation:hspd-9", "regulation:food-ag-ssp-2015", "segment:crop-production", "segment:animal-production", "segment:food-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: usda-aphis
+    name: USDA Animal and Plant Health Inspection Service (APHIS)
+    category: Federal government
+    summary: USDA agency that protects U.S. agriculture from animal diseases and plant pests, regulates certain biotechnology products, and leads federal response to outbreaks such as highly pathogenic avian influenza.
+    website: https://www.aphis.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Animal health, Plant health, Agricultural biotechnology regulation, Animal welfare]
+      product_families: [Foreign animal disease surveillance and response, Plant pest and noxious weed exclusion, Import and export health certification, Animal disease traceability, Wildlife services]
+      research_areas: [Veterinary diagnostics through the National Veterinary Services Laboratories, Plant pest identification and risk assessment, Disease epidemiology]
+      sustainability: Plant pest and invasive species programs help protect crops, forests and natural ecosystems from damaging introductions.
+      safety_commitments: APHIS is the lead federal agency for detecting, containing and eradicating foreign animal diseases and plant pests, working with state animal health officials and producers on biosecurity and emergency response.
+      educational_resources: [Avian influenza information and confirmed detections, Animal Disease Traceability, Hungry Pests public outreach]
+    sources: [usda-aphis, usda-aphis-hpai]
+    related: ["org:usda", "regulation:animal-health-protection-act", "regulation:plant-protection-act", "regulation:agricultural-bioterrorism-protection-act", "threat:animal-disease-introduction", "threat:plant-pest-introduction", "safety:on-farm-biosecurity", "guidance:foreign-animal-disease-response", "incident:hpai-2022-present", "incident:hpai-2014-2015"]
+    last_verified: 2026-12-20
+
+  - slug: usda-fsis
+    name: USDA Food Safety and Inspection Service (FSIS)
+    category: Federal government
+    summary: USDA public health agency responsible for ensuring that the commercial supply of meat, poultry and egg products is safe, wholesome and correctly labeled.
+    website: https://www.fsis.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Meat inspection, Poultry inspection, Egg products inspection, Food safety public health]
+      product_families: [Continuous inspection at slaughter and processing establishments, Pathogen testing and verification, Recalls and public health alerts for regulated products, Import reinspection, Consumer food safety education]
+      research_areas: [Microbiological risk assessment, Pathogen reduction performance standards, Foodborne illness investigation support]
+      sustainability: Not a primary mission area; FSIS focuses on public health protection.
+      safety_commitments: FSIS enforces the Federal Meat Inspection Act, the Poultry Products Inspection Act and the Egg Products Inspection Act, verifies HACCP and sanitation programs, and issues recalls and public health alerts.
+      educational_resources: [USDA Meat and Poultry Hotline, FoodKeeper App, Safe minimum internal temperature guidance]
+    sources: [usda-fsis]
+    related: ["org:usda", "regulation:fmia", "regulation:ppia", "regulation:epia", "safety:haccp", "safety:pathogen-reduction-meat-poultry", "safety:sanitation-ssops", "safety:recall-readiness", "facility:meat-poultry-processing-plant", "incident:boars-head-listeria-2024"]
+    last_verified: 2026-12-20
+
+  - slug: usda-ams
+    name: USDA Agricultural Marketing Service (AMS)
+    category: Federal government
+    summary: USDA agency that supports fair and competitive agricultural markets through market news, grading and standards, commodity purchasing, organic certification oversight and enforcement of marketing laws.
+    website: https://www.ams.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Agricultural marketing, Commodity grading and standards, Organic certification, Federal food purchasing]
+      product_families: [Market News price and volume reporting, Grading and verification services, National Organic Program, Commodity procurement for nutrition programs, Perishable Agricultural Commodities Act and Packers and Stockyards enforcement]
+      research_areas: [Pesticide residue monitoring through the Pesticide Data Program, Market transparency]
+      sustainability: AMS administers the National Organic Program, which sets and enforces the USDA organic standards.
+      safety_commitments: AMS purchases food for nutrition assistance programs and emergency feeding, and its residue monitoring data informs pesticide risk assessments.
+      educational_resources: [Market News, National Organic Program, Pesticide Data Program]
+    sources: [usda-ams]
+    related: ["org:usda", "regulation:paca", "regulation:packers-stockyards-act", "safety:pesticide-residue-management", "segment:food-wholesale-distribution", "segment:food-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: usda-ers
+    name: USDA Economic Research Service (ERS)
+    category: Federal government
+    summary: USDA's principal economic research agency and a federal statistical agency, producing analysis and data on farms, food prices, food security, trade, rural economies and the food dollar.
+    website: https://www.ers.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Agricultural economics, Food economics, Food security measurement, Agricultural trade analysis]
+      product_families: [Farm income and wealth statistics, Food Dollar Series, Food Price Outlook, Food expenditure series, Household food security reports, Foreign agricultural trade data]
+      research_areas: [Farm economy, Food markets and prices, Food and nutrition assistance, Resource and rural economics, Global agricultural markets]
+      sustainability: ERS analyses conservation programs, agricultural resource use and environmental outcomes.
+      safety_commitments: ERS produces the official U.S. household food security statistics and analysis of food price and supply conditions that inform policy and resilience planning.
+      educational_resources: [Ag and Food Statistics - Charting the Essentials, Food Dollar Series, Food Price Outlook, Household Food Security in the United States]
+    sources: [usda-ers, ers-food-dollar, ers-farm-income, ers-food-security, ers-food-price-outlook]
+    related: ["org:usda", "org:usda-nass", "course:understanding-the-food-dollar", "course:agricultural-economics", "course:reading-agricultural-statistics", "segment:food-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: usda-nass
+    name: USDA National Agricultural Statistics Service (NASS)
+    category: Federal government
+    summary: Federal statistical agency that conducts the Census of Agriculture and hundreds of surveys each year on crops, livestock, prices, farm labor and agricultural practices.
+    website: https://www.nass.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Agricultural statistics, Census of Agriculture, Crop and livestock estimates]
+      product_families: [Census of Agriculture, Crop Production and Acreage reports, Crop Progress, Livestock inventory reports, Agricultural prices, Quick Stats database]
+      research_areas: [Survey methodology, Remote sensing for crop estimation, Statistical estimation]
+      sustainability: Census and survey data include conservation practices and land use, used by researchers and policymakers.
+      safety_commitments: Timely, impartial statistics support market transparency and help government and industry understand supply conditions during disruptions.
+      educational_resources: [Census of Agriculture, Quick Stats, Crop Progress]
+    sources: [usda-nass, nass-quickstats, nass-census-ag]
+    related: ["org:usda", "org:usda-ers", "course:reading-agricultural-statistics", "segment:crop-production", "segment:animal-production"]
+    last_verified: 2026-12-20
+
+  - slug: usda-ars
+    name: USDA Agricultural Research Service (ARS)
+    category: Research and extension
+    summary: USDA's chief in-house scientific research agency, conducting research on crops, livestock, food safety, nutrition and natural resources at laboratories across the country.
+    website: https://www.ars.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Agricultural research, Food and nutrition research, Natural resources research]
+      product_families: [Crop and livestock genetics, Plant and animal protection, Food safety research, Human nutrition research, Germplasm conservation, National Agricultural Library]
+      research_areas: [Animal disease and vaccines, Plant pests and pathogens, Soil and water, Food composition and nutrition, Precision agriculture]
+      sustainability: ARS research covers soil health, water management, integrated pest management and climate adaptation.
+      safety_commitments: ARS science underpins diagnostics, countermeasures and practices that help prevent and respond to animal disease, plant pest and food safety threats.
+      educational_resources: [FoodData Central, National Agricultural Library]
+    sources: [usda-ars]
+    related: ["org:usda", "org:usda-nifa", "category:research-extension", "technology:gene-editing-crops", "technology:biological-crop-inputs", "safety:one-health"]
+    last_verified: 2026-12-20
+
+  - slug: usda-nifa
+    name: USDA National Institute of Food and Agriculture (NIFA)
+    category: Research and extension
+    summary: USDA agency that funds agricultural research, education and extension, largely through land-grant universities and the Cooperative Extension System.
+    website: https://www.nifa.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Research funding, Agricultural education, Cooperative extension]
+      product_families: [Competitive research grants, Capacity funding for land-grant institutions, Cooperative Extension System support, Youth programs including 4-H]
+      research_areas: [Food security, Plant and animal systems, Food safety and nutrition, Bioenergy and natural resources, Agricultural economics and rural communities]
+      sustainability: NIFA funds research and extension on sustainable agriculture, including the Sustainable Agriculture Research and Education program.
+      safety_commitments: NIFA supports networks that connect research to producers and communities, including diagnostic and extension networks used in emergencies.
+      educational_resources: [Agriculture and Food Research Initiative (AFRI), Cooperative Extension System]
+    sources: [usda-nifa]
+    related: ["org:usda", "org:aplu", "org:usda-ars", "category:research-extension"]
+    last_verified: 2026-12-20
+
+  - slug: usda-fns
+    name: USDA Food and Nutrition Service (FNS)
+    category: Food assistance
+    summary: USDA agency that administers the federal nutrition assistance programs, including SNAP, WIC and the school meal programs, in partnership with states and local organizations.
+    website: https://www.fns.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Nutrition assistance, Child nutrition, Emergency food assistance]
+      product_families: [Supplemental Nutrition Assistance Program (SNAP), "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC)", National School Lunch and School Breakfast Programs, The Emergency Food Assistance Program (TEFAP), Disaster nutrition assistance]
+      research_areas: [Program participation and costs, Diet quality and dietary guidance]
+      sustainability: Not a primary mission area.
+      safety_commitments: FNS programs are central to household food security and to emergency feeding after disasters, working with state agencies, food banks and retailers.
+      educational_resources: [SNAP program data, MyPlate, Dietary Guidelines for Americans]
+    sources: [usda-fns, fns-snap]
+    related: ["org:usda", "org:feeding-america", "segment:food-assistance", "category:food-assistance-network", "facility:food-bank", "guidance:emergency-food-distribution", "course:food-security-and-nutrition-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: usda-fas
+    name: USDA Foreign Agricultural Service (FAS)
+    category: Federal government
+    summary: USDA agency that works to expand export opportunities for U.S. agriculture, gathers global market intelligence and administers international food assistance and capacity-building programs.
+    website: https://www.fas.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Agricultural trade, Market access, International food assistance]
+      product_families: [Global market reporting by overseas attachés, Export promotion programs, Trade policy and market access support, International food aid programs]
+      research_areas: [Global production and supply analysis, Foreign market conditions]
+      sustainability: Not a primary mission area.
+      safety_commitments: FAS monitors global supply conditions and supports international food security programs.
+      educational_resources: [Global Agricultural Information Network (GAIN) reports, "Production, Supply and Distribution (PSD) Online", Global Agricultural Trade System (GATS)]
+    sources: [usda-fas]
+    related: ["org:usda", "org:usda-ers", "facility:export-grain-terminal", "commodity:soybeans", "commodity:corn", "commodity:wheat"]
+    last_verified: 2026-12-20
+
+  - slug: usda-fsa
+    name: USDA Farm Service Agency (FSA)
+    category: Federal government
+    summary: USDA agency that delivers farm commodity, credit, conservation and disaster assistance programs through a network of county offices.
+    website: https://www.fsa.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Farm programs, Farm credit, Disaster assistance, Conservation]
+      product_families: [Direct and guaranteed farm loans, Commodity price and revenue support programs, Disaster assistance programs, Conservation Reserve Program, Marketing assistance loans]
+      research_areas: []
+      sustainability: FSA administers the Conservation Reserve Program, which pays producers to take environmentally sensitive land out of production.
+      safety_commitments: FSA disaster and credit programs help farms recover from drought, severe weather and other losses, supporting the continuity of production.
+      educational_resources: [Farm Loan Programs, Conservation Reserve Program, Disaster assistance programs]
+    sources: [usda-fsa]
+    related: ["org:usda", "regulation:farm-bill", "material:agricultural-credit", "guidance:drought-and-severe-weather", "guidance:crop-insurance-and-risk-tools"]
+    last_verified: 2026-12-20
+
+  - slug: usda-rma
+    name: USDA Risk Management Agency (RMA)
+    category: Federal government
+    summary: USDA agency that administers the Federal Crop Insurance Corporation and the federal crop insurance program, delivered through approved private insurance companies.
+    website: https://www.rma.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Crop insurance, Agricultural risk management]
+      product_families: [Federal crop insurance policies, Livestock and whole-farm revenue products, Risk management education]
+      research_areas: [Actuarial methods, Product development]
+      sustainability: RMA works with conservation compliance requirements tied to premium support.
+      safety_commitments: Crop insurance is a primary financial resilience tool for producers facing yield and price losses.
+      educational_resources: [Federal Crop Insurance Program, Summary of Business reports]
+    sources: [usda-rma]
+    related: ["org:usda", "org:usda-fsa", "guidance:crop-insurance-and-risk-tools", "guidance:input-price-risk-management", "regulation:farm-bill"]
+    last_verified: 2026-12-20
+
+  - slug: usda-nrcs
+    name: USDA Natural Resources Conservation Service (NRCS)
+    category: Federal government
+    summary: USDA agency that provides technical and financial assistance to help farmers, ranchers and forest landowners conserve soil, water and other natural resources on private land.
+    website: https://www.nrcs.usda.gov/
+    hq_country: United States
+    org_type: USDA agency
+    parent: usda
+    details:
+      industry_categories: [Conservation, Soil and water resources]
+      product_families: [Environmental Quality Incentives Program (EQIP), Conservation Stewardship Program, Conservation easements, Soil survey, Snow survey and water supply forecasting]
+      research_areas: [Soil science, Conservation practice standards]
+      sustainability: Conservation of soil, water, air, plants and animals on working lands is NRCS's core mission.
+      safety_commitments: Soil and water conservation supports long-term productive capacity and drought resilience.
+      educational_resources: [Web Soil Survey, Environmental Quality Incentives Program, Conservation Stewardship Program]
+    sources: [usda-nrcs]
+    related: ["org:usda", "guidance:water-resilience", "guidance:drought-and-severe-weather", "material:irrigation-water"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- other federal
+  - slug: fda
+    name: U.S. Food and Drug Administration (FDA)
+    category: Federal government
+    summary: Federal agency within the Department of Health and Human Services that regulates the safety of most of the U.S. food supply (other than meat, poultry and certain egg products) and animal food, and that shares the Sector Risk Management Agency role with USDA.
+    website: https://www.fda.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Human food safety, Animal food and feed safety, Food labeling, Food defense]
+      product_families: [FSMA rules and guidance, Inspections and compliance, Import screening, Recalls and outbreak investigations, Food Code for retail and food service]
+      research_areas: [Food microbiology and chemistry, Risk assessment, Outbreak investigation methods]
+      sustainability: Not a primary mission area; FDA focuses on public health protection.
+      safety_commitments: FDA implements the FDA Food Safety Modernization Act, including preventive controls, produce safety, foreign supplier verification, sanitary transportation, intentional adulteration and food traceability rules.
+      educational_resources: [Food Code, Food Defense Plan Builder, FSMA rules and guidance]
+    sources: [fda, fda-fsma, fda-food-defense, fda-recalls, fda-outbreaks]
+    related: ["sector:food-and-agriculture", "org:usda", "org:cdc", "regulation:fsma", "regulation:fdca", "regulation:bioterrorism-act-2002", "regulation:fsma-intentional-adulteration", "regulation:fsma-food-traceability", "safety:preventive-controls-human-food", "safety:food-defense-plans", "incident:infant-formula-shortage-2022"]
+    last_verified: 2026-12-20
+
+  - slug: cdc
+    name: Centers for Disease Control and Prevention (CDC)
+    category: Federal government
+    summary: Federal public health agency that tracks foodborne illness, detects and investigates multistate outbreaks with FDA, USDA FSIS and state health departments, and studies zoonotic diseases.
+    website: https://www.cdc.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Public health surveillance, Foodborne disease, Zoonotic disease]
+      product_families: [Foodborne illness surveillance, Multistate outbreak investigations, Laboratory networks for pathogen subtyping, Food safety guidance for consumers]
+      research_areas: [Foodborne pathogen epidemiology, Antimicrobial resistance, One Health]
+      sustainability: Not a primary mission area.
+      safety_commitments: CDC surveillance networks connect illness reports to food sources, enabling recalls and prevention measures by regulators and industry.
+      educational_resources: [PulseNet, FoodNet, Foodborne outbreak notices]
+    sources: [cdc, cdc-foodsafety, cdc-outbreaks]
+    related: ["org:fda", "org:usda-fsis", "safety:one-health", "incident:romaine-ecoli-2018", "incident:peanut-corporation-salmonella-2008", "incident:jensen-farms-listeria-2011"]
+    last_verified: 2026-12-20
+
+  - slug: epa
+    name: U.S. Environmental Protection Agency (EPA)
+    category: Federal government
+    summary: Federal agency that registers pesticides, sets pesticide residue tolerances on food, and administers environmental programs that affect farms, food plants and agricultural water use.
+    website: https://www.epa.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Pesticide regulation, Environmental protection, Agricultural water and air quality]
+      product_families: [Pesticide registration and reevaluation, Residue tolerances, Agricultural Worker Protection Standard, Livestock manure and nutrient programs, Food waste reduction resources]
+      research_areas: [Pesticide risk assessment, Water quality, Air emissions from agriculture]
+      sustainability: EPA programs address nutrient runoff, water quality, greenhouse gas emissions, wasted food and anaerobic digestion.
+      safety_commitments: Through FIFRA and food residue tolerances, EPA helps ensure pesticides used on crops do not pose unreasonable risks to people or the environment.
+      educational_resources: [Pesticides program information, Agriculture topic resources, Worker Protection Standard]
+    sources: [epa, epa-pesticides, epa-ag]
+    related: ["regulation:fifra", "material:crop-protection-products", "safety:pesticide-residue-management", "regulation:sb-1383-style-food-waste-laws"]
+    last_verified: 2026-12-20
+
+  - slug: cisa
+    name: Cybersecurity and Infrastructure Security Agency (CISA)
+    category: Federal government
+    summary: Federal agency within the Department of Homeland Security that coordinates national efforts to reduce cyber and physical risk to critical infrastructure, including the Food and Agriculture Sector.
+    website: https://www.cisa.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Critical infrastructure security and resilience, Cybersecurity guidance, Industrial control system security]
+      product_families: [Cross-Sector Cybersecurity Performance Goals, Industrial control system advisories, "#StopRansomware resources", Sector partnership coordination]
+      research_areas: [Cross-sector dependencies, Vulnerability coordination]
+      sustainability: Not a primary mission area.
+      safety_commitments: CISA works with the Food and Agriculture Sector Risk Management Agencies (USDA and FDA) and sector councils on security and resilience, and leads implementation of cyber incident reporting requirements under CIRCIA.
+      educational_resources: [Food and Agriculture Sector page, Cross-Sector Cybersecurity Performance Goals, "#StopRansomware Guide"]
+    sources: [cisa-food-ag-sector, cisa-cpg, cisa-stopransomware, cisa-ics]
+    related: ["sector:food-and-agriculture", "org:usda", "org:fda", "regulation:cisa-cpg", "regulation:circia", "regulation:nsm-22", "regulation:nipp-2013", "threat:ransomware", "course:cybersecurity-for-agriculture"]
+    last_verified: 2026-12-20
+
+  - slug: fbi
+    name: Federal Bureau of Investigation (FBI)
+    category: Federal government
+    summary: Federal law enforcement and domestic intelligence agency that investigates cybercrime and threats to the food supply and issues advisories to the private sector, including on ransomware targeting agricultural cooperatives.
+    website: https://www.fbi.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Law enforcement, Cybercrime investigation, Counterterrorism]
+      product_families: [Private Industry Notifications, Internet Crime Complaint Center, Field office private-sector engagement]
+      research_areas: []
+      sustainability: Not a primary mission area.
+      safety_commitments: The FBI investigates intentional contamination, agroterrorism and cyber intrusions affecting food and agriculture, and encourages victims to report incidents.
+      educational_resources: [Internet Crime Complaint Center (IC3), Private Industry Notification on ransomware targeting agricultural cooperatives (2022)]
+    sources: [fbi, fbi-ic3-ag-pin]
+    related: ["org:cisa", "threat:ransomware", "threat:business-email-compromise", "threat:intentional-adulteration", "control:incident-reporting", "incident:new-cooperative-ransomware-2021"]
+    last_verified: 2026-12-20
+
+  - slug: nist
+    name: National Institute of Standards and Technology (NIST)
+    category: Federal government
+    summary: Non-regulatory federal agency in the Department of Commerce that develops measurement science, standards and cybersecurity frameworks used across critical infrastructure sectors.
+    website: https://www.nist.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Standards and measurement, Cybersecurity frameworks]
+      product_families: [Cybersecurity Framework, Operational technology security guidance, Reference materials for food measurement]
+      research_areas: [Industrial control system security, Supply chain risk management, Food and nutrient measurement science]
+      sustainability: Not a primary mission area.
+      safety_commitments: NIST frameworks give food and agriculture organizations a common, voluntary structure to manage cybersecurity risk in both IT and OT.
+      educational_resources: [Cybersecurity Framework 2.0, SP 800-82 Rev. 3 Guide to Operational Technology Security]
+    sources: [nist, nist-csf-2, nist-sp-800-82r3]
+    related: ["regulation:nist-csf-2", "regulation:nist-sp-800-82", "control:risk-assessment", "control:supply-chain-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: osha
+    name: Occupational Safety and Health Administration (OSHA)
+    category: Federal government
+    summary: Federal agency within the Department of Labor that sets and enforces workplace safety and health standards, including the grain handling standard and requirements applying to food processing workplaces.
+    website: https://www.osha.gov/
+    hq_country: United States
+    org_type: Federal agency
+    parent: null
+    details:
+      industry_categories: [Occupational safety and health]
+      product_families: [Grain handling standard, Combustible dust guidance, Agricultural operations resources, Meat and poultry processing worker safety guidance]
+      research_areas: []
+      sustainability: Not a primary mission area.
+      safety_commitments: OSHA protects workers in farming, grain handling, meat and poultry processing and other food sector jobs through standards, enforcement, outreach and training.
+      educational_resources: [Grain Handling safety and health topic, Agricultural Operations safety and health topic]
+    sources: [osha, osha-grain, osha-ag]
+    related: ["safety:grain-handling-safety", "facility:grain-elevator", "incident:imperial-sugar-dust-explosion-2008", "incident:covid-19-meatpacking-2020", "guidance:workforce-safety-in-emergencies"]
+    last_verified: 2026-12-20
+
+  - slug: food-ag-isac
+    name: Food and Agriculture Information Sharing and Analysis Center (Food and Ag-ISAC)
+    category: Information sharing
+    summary: Member-driven information sharing and analysis center for food and agriculture companies that shares threat intelligence and security best practices among members and with government partners.
+    website: https://www.foodandag-isac.org/
+    hq_country: United States
+    org_type: Information sharing and analysis center
+    parent: null
+    details:
+      industry_categories: [Cyber threat intelligence sharing, Sector security collaboration]
+      product_families: [Threat intelligence sharing among members, Member working groups, Exercises and education]
+      research_areas: [Cyber threats to food and agriculture]
+      sustainability: Not a primary mission area.
+      safety_commitments: Helps food and agriculture organizations detect and respond to cyber threats faster by sharing indicators, alerts and lessons learned.
+      educational_resources: [Member threat intelligence and alerts]
+    sources: [food-ag-isac]
+    related: ["sector:food-and-agriculture", "org:cisa", "control:threat-intelligence-sharing", "threat:ransomware", "guidance:public-private-coordination"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- international
+  - slug: fao
+    name: Food and Agriculture Organization of the United Nations (FAO)
+    category: International
+    summary: Specialized agency of the United Nations, headquartered in Rome, that leads international efforts to defeat hunger and improve nutrition, agriculture, fisheries and forestry, and publishes global food and agriculture statistics.
+    website: https://www.fao.org/
+    hq_country: Italy
+    org_type: International organization
+    parent: null
+    details:
+      industry_categories: [Global food security, Agricultural development, Fisheries and aquaculture, Forestry, Agricultural statistics]
+      product_families: [FAOSTAT statistics, Food Price Index, Technical assistance, Transboundary pest and disease programs, Joint standard setting with WHO through Codex]
+      research_areas: [Food security and nutrition, Sustainable production, Plant and animal health, Climate and natural resources]
+      sustainability: FAO promotes sustainable agriculture, fisheries and forestry and tracks progress on food-related Sustainable Development Goals.
+      safety_commitments: FAO monitors global food security, supports emergency agricultural response and hosts the Codex Alimentarius Commission secretariat jointly with WHO.
+      educational_resources: [FAOSTAT, The State of Food Security and Nutrition in the World, FAO Food Price Index]
+    sources: [fao, faostat]
+    related: ["org:codex", "org:woah", "org:wfp", "org:ifpri", "course:food-security-and-nutrition-assistance", "safety:one-health"]
+    last_verified: 2026-12-20
+
+  - slug: codex
+    name: Codex Alimentarius Commission
+    category: International
+    summary: Joint FAO/WHO intergovernmental body that develops international food standards, guidelines and codes of practice to protect consumer health and promote fair practices in food trade.
+    website: https://www.fao.org/fao-who-codexalimentarius/en/
+    hq_country: Italy
+    org_type: International standards body
+    parent: null
+    details:
+      industry_categories: [International food standards, Food hygiene, Food labeling, Contaminant and residue limits]
+      product_families: [Commodity standards, General Principles of Food Hygiene, Maximum residue limits, Labeling standards]
+      research_areas: [Scientific advice through joint FAO/WHO expert bodies]
+      sustainability: Not a primary mission area.
+      safety_commitments: Codex standards are reference points for food safety in international trade and inform national food safety systems, including HACCP principles.
+      educational_resources: [General Principles of Food Hygiene (CXC 1-1969), Codex standards list]
+    sources: [codex]
+    related: ["org:fao", "regulation:codex-food-hygiene", "safety:haccp"]
+    last_verified: 2026-12-20
+
+  - slug: woah
+    name: World Organisation for Animal Health (WOAH)
+    category: International
+    summary: Intergovernmental organization, headquartered in Paris and formerly known as OIE, that sets international standards for animal health and zoonoses and collects official animal disease reports from member countries.
+    website: https://www.woah.org/
+    hq_country: France
+    org_type: International organization
+    parent: null
+    details:
+      industry_categories: [Animal health, Veterinary public health, Animal disease reporting]
+      product_families: [Terrestrial and Aquatic Animal Health Codes, Manual of diagnostic tests and vaccines, World Animal Health Information System, Official disease status recognition]
+      research_areas: [Animal disease control, Antimicrobial resistance, One Health]
+      sustainability: WOAH promotes animal welfare and sustainable livestock systems.
+      safety_commitments: WOAH standards and disease reporting underpin safe international trade in animals and animal products and coordinated response to transboundary diseases.
+      educational_resources: [Terrestrial Animal Health Code, World Animal Health Information System (WAHIS)]
+    sources: [woah]
+    related: ["org:fao", "org:usda-aphis", "threat:animal-disease-introduction", "safety:one-health", "incident:hpai-2022-present"]
+    last_verified: 2026-12-20
+
+  - slug: wfp
+    name: World Food Programme (WFP)
+    category: International
+    summary: United Nations humanitarian organization, headquartered in Rome, that delivers food assistance in emergencies and works with communities to improve nutrition and build resilience.
+    website: https://www.wfp.org/
+    hq_country: Italy
+    org_type: International organization
+    parent: null
+    details:
+      industry_categories: [Humanitarian food assistance, Emergency logistics, Nutrition]
+      product_families: [Emergency food distribution, Cash-based transfers, School meals programs, Humanitarian supply chain and logistics services]
+      research_areas: [Food security monitoring and analysis]
+      sustainability: WFP resilience programs support communities in adapting to climate shocks.
+      safety_commitments: WFP is a principal global responder to food emergencies and monitors hunger conditions worldwide.
+      educational_resources: [HungerMap LIVE]
+    sources: [wfp]
+    related: ["org:fao", "guidance:emergency-food-distribution", "course:food-security-and-nutrition-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: ifpri
+    name: International Food Policy Research Institute (IFPRI)
+    category: Research and extension
+    summary: Research center, headquartered in Washington, D.C., and part of CGIAR, that provides research-based policy solutions to reduce poverty and end hunger and malnutrition.
+    website: https://www.ifpri.org/
+    hq_country: United States
+    org_type: Research institute
+    parent: cgiar
+    details:
+      industry_categories: [Food policy research, Agricultural economics, Nutrition policy]
+      product_families: [Policy research and analysis, Food security data and portals, Capacity strengthening]
+      research_areas: [Food systems and markets, Trade and food prices, Nutrition and diets, Resilience to shocks]
+      sustainability: IFPRI research addresses climate-resilient food systems and natural resource management.
+      safety_commitments: IFPRI analysis of food price shocks and trade restrictions informs global food security policy.
+      educational_resources: [Global Food Policy Report, Food Security Portal]
+    sources: [ifpri]
+    related: ["org:cgiar", "org:fao", "course:agricultural-economics", "course:food-security-and-nutrition-assistance"]
+    last_verified: 2026-12-20
+
+  - slug: cgiar
+    name: CGIAR
+    category: Research and extension
+    summary: Global research partnership of agricultural research centers working on food, land and water systems, including crop breeding, livestock, policy research and the conservation of crop genetic resources in genebanks.
+    website: https://www.cgiar.org/
+    hq_country: France
+    org_type: Research network
+    parent: null
+    details:
+      industry_categories: [International agricultural research, Crop improvement, Genetic resources conservation]
+      product_families: [Improved crop varieties, Genebank collections, Policy and systems research, Livestock and fisheries research]
+      research_areas: [Crop breeding, Climate adaptation, Nutrition, Water and land management, Food policy]
+      sustainability: CGIAR research focuses on climate adaptation and mitigation, environmental health and biodiversity in food systems.
+      safety_commitments: Genebanks and breeding programs conserve and improve the genetic diversity on which future food production and resilience depend.
+      educational_resources: [CGIAR research portfolio]
+    sources: [cgiar]
+    related: ["org:ifpri", "org:fao", "category:research-extension", "technology:gene-editing-crops"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- associations and nonprofits
+  - slug: aplu
+    name: Association of Public and Land-grant Universities (APLU)
+    category: Research and extension
+    summary: Membership organization of public research universities, land-grant institutions and state university systems; its agricultural members carry out much of the nation's agricultural research, teaching and Cooperative Extension.
+    website: https://www.aplu.org/
+    hq_country: United States
+    org_type: University association
+    parent: null
+    details:
+      industry_categories: [Higher education, Agricultural research and extension]
+      product_families: [Land-grant university advocacy and coordination, Food and agriculture research policy]
+      research_areas: [Agricultural research priorities, Extension and outreach]
+      sustainability: Member institutions conduct research and extension on sustainable agriculture and food systems.
+      safety_commitments: Land-grant institutions operate diagnostic laboratories and extension services that support producers during animal disease, plant pest and weather emergencies.
+      educational_resources: [Land-grant university and Cooperative Extension resources]
+    sources: [aplu]
+    related: ["org:usda-nifa", "category:research-extension"]
+    last_verified: 2026-12-20
+
+  - slug: american-farm-bureau
+    name: American Farm Bureau Federation (AFBF)
+    category: Industry association
+    summary: National general farm organization representing state Farm Bureaus and their farmer and rancher members on agricultural policy and rural issues.
+    website: https://www.fb.org/
+    hq_country: United States
+    org_type: Membership organization
+    parent: null
+    details:
+      industry_categories: [Crop production, Livestock production, Rural communities]
+      product_families: [Agricultural policy advocacy, Economic analysis, Agricultural literacy and education]
+      research_areas: [Farm economy and markets]
+      sustainability: Represents farmers' perspectives on conservation and environmental policy.
+      safety_commitments: Shares information with members on farm safety, biosecurity and disaster recovery.
+      educational_resources: [Market Intel economic analysis]
+    sources: [american-farm-bureau]
+    related: ["segment:crop-production", "segment:animal-production", "regulation:farm-bill"]
+    last_verified: 2026-12-20
+
+  - slug: ngfa
+    name: National Grain and Feed Association (NGFA)
+    category: Industry association
+    summary: Trade association representing companies that handle, store, process and export grain and oilseeds and that manufacture animal feed.
+    website: https://www.ngfa.org/
+    hq_country: United States
+    org_type: Trade association
+    parent: null
+    details:
+      industry_categories: [Grain handling and storage, Feed manufacturing, Grain processing, Grain export]
+      product_families: [Trade rules and arbitration, Safety and regulatory compliance education, Policy advocacy]
+      research_areas: []
+      sustainability: Engages on transportation efficiency and sustainability topics in the grain supply chain.
+      safety_commitments: Promotes grain handling safety, feed safety under FSMA animal food rules, and emergency preparedness for grain facilities.
+      educational_resources: [NGFA Trade Rules and Arbitration]
+    sources: [ngfa]
+    related: ["facility:grain-elevator", "facility:export-grain-terminal", "safety:grain-handling-safety", "safety:preventive-controls-animal-food", "material:animal-feed"]
+    last_verified: 2026-12-20
+
+  - slug: meat-institute
+    name: Meat Institute
+    category: Industry association
+    summary: Trade association representing U.S. packers and processors of beef, pork, lamb, veal and turkey and their suppliers.
+    website: https://www.meatinstitute.org/
+    hq_country: United States
+    org_type: Trade association
+    parent: null
+    details:
+      industry_categories: [Meat packing and processing]
+      product_families: [Food safety and animal welfare guidance, Worker safety resources, Policy advocacy]
+      research_areas: [Meat safety research through its foundation]
+      sustainability: Supports industry work on environmental performance and sustainability reporting.
+      safety_commitments: Publishes recommended animal handling guidelines and shares food and worker safety practices across member companies.
+      educational_resources: [Recommended Animal Handling Guidelines and Audit Guide]
+    sources: [meat-institute]
+    related: ["facility:meat-poultry-processing-plant", "regulation:fmia", "commodity:cattle", "commodity:hogs"]
+    last_verified: 2026-12-20
+
+  - slug: idfa
+    name: International Dairy Foods Association (IDFA)
+    category: Industry association
+    summary: Trade association representing the U.S. dairy manufacturing and marketing industry, including makers of milk, cheese, yogurt, ice cream and dairy ingredients.
+    website: https://www.idfa.org/
+    hq_country: United States
+    org_type: Trade association
+    parent: null
+    details:
+      industry_categories: [Dairy processing, Dairy ingredients, Dairy trade]
+      product_families: [Policy advocacy, Food safety and regulatory education, Trade and market access]
+      research_areas: []
+      sustainability: Engages members on dairy sustainability initiatives.
+      safety_commitments: Provides members with food safety and regulatory compliance education for dairy processing.
+      educational_resources: [Food safety and regulatory education programs]
+    sources: [idfa]
+    related: ["facility:dairy-processing-plant", "commodity:dairy-milk", "journey:milk-farm-to-fridge"]
+    last_verified: 2026-12-20
+
+  - slug: fmi
+    name: "FMI – The Food Industry Association"
+    category: Industry association
+    summary: Trade association representing food retailers, wholesalers and product suppliers; it also owns the Safe Quality Food (SQF) certification program.
+    website: https://www.fmi.org/
+    hq_country: United States
+    org_type: Trade association
+    parent: null
+    details:
+      industry_categories: [Grocery retail, Food wholesale, Consumer packaged food suppliers]
+      product_families: [Safe Quality Food (SQF) certification program, Food safety and recall resources, Shopper research, Policy advocacy]
+      research_areas: [Shopper behavior and grocery trends]
+      sustainability: Supports retailer and supplier work on food waste reduction and sustainable sourcing.
+      safety_commitments: Shares food safety, food defense, recall and business continuity resources for retailers and wholesalers.
+      educational_resources: [Safe Quality Food (SQF) program, U.S. Grocery Shopper Trends]
+    sources: [fmi, gfsi]
+    related: ["segment:grocery-retail", "facility:grocery-store", "regulation:gfsi-benchmarking", "safety:recall-readiness"]
+    last_verified: 2026-12-20
+
+  - slug: national-restaurant-association
+    name: National Restaurant Association
+    category: Industry association
+    summary: Trade association representing the U.S. restaurant and food service industry; it operates the ServSafe food safety training and certification program.
+    website: https://restaurant.org/
+    hq_country: United States
+    org_type: Trade association
+    parent: null
+    details:
+      industry_categories: [Restaurants, Food service]
+      product_families: [ServSafe training and certification, Workforce development, Policy advocacy, Industry research]
+      research_areas: [Restaurant industry trends]
+      sustainability: Shares resources on food waste reduction and sustainable operations for restaurants.
+      safety_commitments: ServSafe programs train food service workers and managers in safe food handling and allergen awareness.
+      educational_resources: [ServSafe]
+    sources: [national-restaurant-association]
+    related: ["segment:food-service", "facility:restaurant-kitchen", "safety:allergen-control"]
+    last_verified: 2026-12-20
+
+  - slug: consumer-brands-association
+    name: Consumer Brands Association
+    category: Industry association
+    summary: Trade association representing makers of consumer packaged goods, including many packaged food and beverage manufacturers.
+    website: https://consumerbrandsassociation.org/
+    hq_country: United States
+    org_type: Trade association
+    parent: null
+    details:
+      industry_categories: [Packaged foods and beverages, Consumer packaged goods]
+      product_families: [Policy advocacy, Supply chain and regulatory initiatives, Product information transparency]
+      research_areas: [Supply chain performance]
+      sustainability: Engages members on packaging recyclability and sustainability policy.
+      safety_commitments: Works with members and regulators on product safety, labeling and supply chain resilience.
+      educational_resources: [SmartLabel product information initiative]
+    sources: [consumer-brands-association]
+    related: ["segment:food-manufacturing", "segment:beverage-manufacturing", "material:packaging"]
+    last_verified: 2026-12-20
+
+  - slug: feeding-america
+    name: Feeding America
+    category: Food assistance
+    summary: National nonprofit network of member food banks that secures and distributes food to local pantries and meal programs and studies food insecurity at the local level.
+    website: https://www.feedingamerica.org/
+    hq_country: United States
+    org_type: Nonprofit
+    parent: null
+    details:
+      industry_categories: [Charitable food assistance, Food recovery]
+      product_families: [Food bank network support, Food rescue from farms, manufacturers and retailers, Disaster food relief, Food insecurity research]
+      research_areas: [Local food insecurity estimates, Charitable food system operations]
+      sustainability: Food rescue diverts surplus food from waste to people in need.
+      safety_commitments: Member food banks are a core part of community emergency feeding, coordinating with government programs such as TEFAP during disasters.
+      educational_resources: [Map the Meal Gap]
+    sources: [feeding-america]
+    related: ["org:usda-fns", "facility:food-bank", "segment:food-assistance", "category:food-assistance-network", "guidance:emergency-food-distribution"]
+    last_verified: 2026-12-20
+
+  - slug: nasda
+    name: National Association of State Departments of Agriculture (NASDA)
+    category: Industry association
+    summary: Nonpartisan association representing the elected and appointed commissioners, secretaries and directors of state departments of agriculture.
+    website: https://www.nasda.org/
+    hq_country: United States
+    org_type: Membership association
+    parent: null
+    details:
+      industry_categories: [State agricultural government, Regulatory cooperation]
+      product_families: [Federal-state policy coordination, Cooperative agreement programs, Member education]
+      research_areas: []
+      sustainability: Represents state perspectives on conservation and environmental programs.
+      safety_commitments: State departments of agriculture carry out food safety inspection, produce safety outreach, pesticide regulation and animal health response in cooperation with federal agencies.
+      educational_resources: [State agriculture department policy resources]
+    sources: [nasda]
+    related: ["org:usda", "org:fda", "regulation:fsma-produce-safety", "guidance:public-private-coordination"]
+    last_verified: 2026-12-20
